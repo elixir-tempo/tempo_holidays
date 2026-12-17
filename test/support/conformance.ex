@@ -15,6 +15,13 @@ defmodule Tempo.Holidays.Conformance do
   alias Tempo.Interval
   alias Tempo.IntervalSet
 
+  # What each divergent category is, as the summary reports it.
+  @divergence_labels %{
+    islamic: "Islamic holidays where Tempo is more correct than date-holidays",
+    stale_subdivision_fixture: "Fixtures for subdivisions the data no longer defines",
+    removed_by_subdivision: "Rules a subdivision removes that its fixture still lists"
+  }
+
   @type stats :: %{
           rules: non_neg_integer(),
           matched: non_neg_integer(),
@@ -337,8 +344,22 @@ defmodule Tempo.Holidays.Conformance do
     matched:           #{stats.matched}
     unsupported:       #{unsupported}  #{inspect(sorted(stats.unsupported))}
     mismatched:        #{mismatched}  #{inspect(sorted(stats.mismatched))}
-    divergent:         #{divergent}  #{inspect(sorted(stats.divergent))}  (accepted reference differences)
+    divergent:         #{divergent}  (accepted reference differences)
+    #{divergent_lines(stats.divergent)}
     """
+  end
+
+  # One line a divergent category, largest first: its count and what it is.
+  defp divergent_lines(divergent) do
+    divergent
+    |> sorted()
+    |> Enum.map_join("\n", fn {category, count} ->
+      "  " <> String.pad_trailing(Integer.to_string(count), 7) <> divergence_label(category)
+    end)
+  end
+
+  defp divergence_label(category) do
+    Map.get(@divergence_labels, category, inspect(category))
   end
 
   defp sorted(map), do: Enum.sort_by(map, fn {_k, v} -> -v end)
