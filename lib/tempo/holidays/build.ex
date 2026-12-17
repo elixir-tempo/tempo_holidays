@@ -42,7 +42,7 @@ defmodule Tempo.Holidays.Build do
           | {:download_failed, String.t(), term()}
           | {atom(), term()}
 
-  @pinned_version "3.38.0"
+  @pinned_version "4.0.1"
   @language "en"
   @version_format ~r/\A\d+\.\d+\.\d+\z/
 
@@ -56,7 +56,7 @@ defmodule Tempo.Holidays.Build do
   ### Examples
 
       iex> Tempo.Holidays.Build.pinned_version()
-      "3.38.0"
+      "4.0.1"
 
   """
   @spec pinned_version() :: String.t()
@@ -74,7 +74,7 @@ defmodule Tempo.Holidays.Build do
   ### Examples
 
       iex> Tempo.Holidays.Build.source_url()
-      "https://cdn.jsdelivr.net/npm/date-holidays@3.38.0/data/holidays.json"
+      "https://cdn.jsdelivr.net/npm/date-holidays@4.0.1/data/holidays.json"
 
   """
   @spec source_url() :: String.t()
