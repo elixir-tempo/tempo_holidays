@@ -8,6 +8,8 @@
 
 ### Changed
 
+* Requires ex_tempo 2.8, which reads the rules date-holidays 4.0.1 adds.
+
 * The data is date-holidays 4.0.1 (1,812 rules, from 1,719), redistributed under CC-BY-SA-4.0 as date-holidays now licenses it.
 
 * New Zealand's Timaru region is `CAN-TIMARU` in a set's metadata, as the data now spells it; a subdivision is still found in any case.

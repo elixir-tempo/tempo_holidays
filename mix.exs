@@ -125,10 +125,10 @@ defmodule Tempo.Holidays.MixProject do
       # Bengali calendar's among them, and whose Tempo.day_start/1 places a
       # day of a sunset calendar. It requires Calendrical 2.5, whose Bangla
       # calendar and day_bounds/1 those rest on, and Astro 2.10, whose
-      # sunsets they are. A path dependency until the Tempo release that
-      # reads date-holidays 4.0.1's Julian year filters and stepped solar
-      # terms is published; then `~> 2.8` or the version it ships as.
-      {:ex_tempo, path: "../tempo", override: true},
+      # sunsets they are. 2.8 reads date-holidays 4.0.1's Julian year
+      # filters, stepped solar terms and "every N years since" within an
+      # `active` window.
+      {:ex_tempo, "~> 2.8"},
       {:calendrical, "~> 2.5"},
       {:astro, "~> 2.10"},
       # Tz, which Tempo brings and asks where nothing else is configured: an
