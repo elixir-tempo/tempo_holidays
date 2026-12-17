@@ -278,12 +278,14 @@ defmodule Tempo.Holidays.Conformance do
     end
   end
 
-  # Islamic civil dates diverge because date-holidays uses a fixed lookup table
-  # with a 6pm (sunset-approximation) day-start converted to the country's
-  # timezone, while Calendrical uses the authoritative Umm al-Qura anchored at
-  # midnight. This is a reference-model difference, not a defect; pending a
-  # decision on whether to offer a sunset day-start, these are recorded as
-  # divergent rather than mismatched.
+  # Islamic holidays where Tempo is more correct than date-holidays. Calendrical's
+  # Umm al-Qura takes KACST's official month lengths, and date-holidays takes its
+  # months from moment-hijri's older table. Across the fixtures' years the two
+  # split the days of two pairs of months the other way (Jumada al-awwal and
+  # al-thani 1446, Jumada al-thani and Rajab 1451), so a holiday in the later
+  # month is a day apart. And where a rule's `disable` moves one of a year's two
+  # occurrences (Guyana's Mawlid in 2015), date-holidays drops the other with
+  # it. These are recorded as divergent rather than mismatched.
   defp accepted_divergence?(:islamic), do: true
   defp accepted_divergence?(_feature), do: false
 

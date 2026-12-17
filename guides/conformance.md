@@ -26,7 +26,7 @@ It downloads and caches the pinned date-holidays tarball. Then, for each territo
 
 Two kinds of difference are counted as divergent:
 
-* **Islamic dates** — date-holidays derives them from a fixed 1969–2077 lookup table with a day that begins at 18:00; `tempo_holidays` derives them from Calendrical's Umm al-Qura calendar. The two agree in the large majority of cases and differ by a day in a handful, a disagreement between two determinations of the same calendar. Chasing the table would mean vendoring it and abandoning the authoritative source.
+* **Islamic holidays where Tempo is more correct than date-holidays** — `tempo_holidays` reads them in Calendrical's Umm al-Qura calendar, which takes KACST's official month lengths; date-holidays takes its months from moment-hijri's older 1969–2077 table. Across the fixtures' years the two agree except in two pairs of months, Jumada al-awwal and al-thani 1446 and Jumada al-thani and Rajab 1451, whose days each splits the other way, so a holiday in the later month falls a day apart. date-holidays also drops a year's other occurrence of a holiday when its data moves one, as with Guyana's Youman Nabi on 3 January 2015. Chasing the table would mean abandoning the authoritative source.
 
 * **A fixture for a subdivision the data does not define** — the fixtures for Mauritius' districts were generated from an older release of the data, which the current one no longer holds.
 

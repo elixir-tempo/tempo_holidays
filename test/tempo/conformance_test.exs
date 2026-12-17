@@ -7,9 +7,10 @@ defmodule Tempo.Holidays.ConformanceTest do
   #
   # One bucket holds *accepted* non-defects, excluded from the gate:
   #
-  #   * `divergent` — the Islamic civil dates, where date-holidays uses a fixed
-  #     table with a 6pm/timezone day-start and Calendrical uses the
-  #     midnight-anchored Umm al-Qura; a rule a region's data removes with
+  #   * `divergent` — the Islamic holidays where Tempo is more correct than
+  #     date-holidays, whose moment-hijri table differs from KACST's official
+  #     Umm al-Qura months, which Calendrical uses, and which drops a year's
+  #     other occurrence of a holiday when its data moves one; a rule a region's data removes with
   #     `false` which its fixture lists all the same (Timaru, Buller: their
   #     fixtures give the state's holidays, not the region's); and a fixture
   #     for a subdivision the data does not define (Mauritius' districts),
