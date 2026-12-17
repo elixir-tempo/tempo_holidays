@@ -217,7 +217,7 @@ defmodule Tempo.Holidays.Data do
 
   * A list of CLDR territory codes as strings, such as `["AD", "AE", …]`.
 
-  ### Examples
+  ### Example
 
       iex> "US" in Tempo.Holidays.Data.territories()
       true
@@ -316,7 +316,7 @@ defmodule Tempo.Holidays.Data do
 
   * `{:error, :no_data}` when there is no data to load.
 
-  ### Examples
+  ### Example
 
       iex> {:ok, version} = Tempo.Holidays.Data.version()
       iex> version =~ ~r/^\\d+\\.\\d+\\.\\d+$/

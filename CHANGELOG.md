@@ -1,6 +1,6 @@
 # Changelog
 
-## [v0.4.0] — Unreleased
+## [v0.4.0] — 2026-12-17
 
 ### Breaking changes
 
@@ -8,7 +8,7 @@
 
 ### Changed
 
-* Requires ex_tempo 2.8, which reads the rules date-holidays 4.0.1 adds.
+* Requires ex_tempo 2.8, which reads the rules date-holidays 4.0.1 adds, with Calendrical 2.6 and Localize 1.12 as it does.
 
 * The data is date-holidays 4.0.1 (1,812 rules, from 1,719), redistributed under CC-BY-SA-4.0 as date-holidays now licenses it.
 

@@ -85,7 +85,7 @@ defmodule Tempo.Holidays.Names do
 
   * The message id, a string.
 
-  ### Examples
+  ### Example
 
       iex> {:ok, [new_year | _]} = Tempo.Holidays.Data.for_territory("AT")
       iex> Tempo.Holidays.Names.msgid(new_year, ["de-at"])
@@ -106,7 +106,7 @@ defmodule Tempo.Holidays.Names do
 
   * `"holidays"`.
 
-  ### Examples
+  ### Example
 
       iex> Tempo.Holidays.Names.domain()
       "holidays"

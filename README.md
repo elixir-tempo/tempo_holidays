@@ -4,7 +4,7 @@ Public holidays for every territory as [Tempo](https://hexdocs.pm/ex_tempo) recu
 
 ## Features
 
-* **Names in a locale's language** — the dataset's names in seventy-seven languages, a Gettext catalog of MF2 messages for the rest, then English, then the territory's own (`locale: "de-AT"` gives `"Neujahr"`).
+* **Names in a locale's language** — the dataset's names in seventy-one languages, a Gettext catalog of MF2 messages for the rest, then English, then the territory's own (`locale: "de-AT"` gives `"Neujahr"`).
 
 * **Every territory and subdivision** — a CLDR territory code (`:AU`) or a BCP 47 locale (`"en-US-u-sd-usca"`), with a subdivision found at whichever level the data holds it: a state, or a region within it.
 
@@ -35,7 +35,7 @@ Add `tempo_holidays` to the dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:tempo_holidays, "~> 0.3"}
+    {:tempo_holidays, "~> 0.4"}
   ]
 end
 ```
@@ -87,4 +87,4 @@ Full API documentation is available on [HexDocs](https://hexdocs.pm/tempo_holida
 
 ## License
 
-The code is licensed under the Apache License 2.0, and the holiday data, which derives from [date-holidays](https://github.com/commenthol/date-holidays), is redistributed under CC-BY-SA-4.0; [LICENSE.md](https://github.com/elixir-tempo/tempo_holidays/blob/v0.3.0/LICENSE.md) gives both.
+The code is licensed under the Apache License 2.0, and the holiday data, which derives from [date-holidays](https://github.com/commenthol/date-holidays), is redistributed under CC-BY-SA-4.0; [LICENSE.md](https://github.com/elixir-tempo/tempo_holidays/blob/v0.4.0/LICENSE.md) gives both.

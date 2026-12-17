@@ -905,7 +905,7 @@ defmodule Tempo.Holidays do
     string, `{:invalid_option, option}`, or a reason `compile/2` returns for
     an option.
 
-  ### Examples
+  ### Example
 
       iex> import Tempo.Sigils
       iex> {:ok, holidays} = Tempo.Holidays.holidays(:AU, include: :public)
@@ -964,7 +964,7 @@ defmodule Tempo.Holidays do
     not a set of holidays, or `{:invalid_name, name}` for an id or name that
     is not a string.
 
-  ### Examples
+  ### Example
 
       iex> import Tempo.Sigils
       iex> {:ok, holidays} = Tempo.Holidays.holidays(:AU, include: :public)
@@ -1023,7 +1023,7 @@ defmodule Tempo.Holidays do
     set of occurrences, or the error `Tempo.day_start/1` returns for an
     occurrence it cannot place.
 
-  ### Examples
+  ### Example
 
       iex> import Tempo.Sigils
       iex> {:ok, holidays} = Tempo.Holidays.holidays(:SA, include: :public)

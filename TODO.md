@@ -12,6 +12,8 @@ Work on `tempo_holidays`. Design notes live in `plans/` once a topic needs more 
 
 ## Done
 
+* [x] **Release 0.4.0** — the date-holidays 4.0.1 data on ex_tempo 2.8 from hex, with Calendrical 2.6 and Localize 1.12. 2026-12-17, v0.4.0.
+
 * [x] **ex_tempo from hex again** — `{:ex_tempo, "~> 2.8"}` in place of the `../tempo` path dependency; 2.8.0 reads the 4.0.1 rules 2.7.0 did not. Data rebuilt with no rule unread; 255 tests pass and conformance is unchanged. 2026-12-17.
 
 * [x] **date-holidays 4.0.1** — the pin moved from 3.38.0; names in typographic apostrophes, the template regenerated, the data under CC-BY-SA-4.0. `Build` lists a rule left out for its `active`, `disable` or `enable` dates. Conformance 173,349 matched, 0 mismatched, 0 unsupported, on Tempo `main`. 2026-12-17.

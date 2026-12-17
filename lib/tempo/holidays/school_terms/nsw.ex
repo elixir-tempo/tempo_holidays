@@ -152,7 +152,7 @@ defmodule Tempo.Holidays.SchoolTerms.NSW do
 
   * `{:error, reason}` as for `terms/2`.
 
-  ### Examples
+  ### Example
 
       iex> {:ok, holidays} = Tempo.Holidays.SchoolTerms.NSW.holidays(~o"2027")
       iex> holidays |> Tempo.IntervalSet.members() |> Enum.map(&Tempo.to_iso8601!/1)
@@ -203,7 +203,7 @@ defmodule Tempo.Holidays.SchoolTerms.NSW do
   * `{:error, reason}` as for `terms/2`, or `{:unpublished_development_days,
     year}` for a year before 2023.
 
-  ### Examples
+  ### Example
 
       iex> {:ok, days} = Tempo.Holidays.SchoolTerms.NSW.development_days(~o"2027")
       iex> days |> Tempo.IntervalSet.members() |> Enum.map(&Tempo.to_iso8601!/1)

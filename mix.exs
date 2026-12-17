@@ -1,7 +1,7 @@
 defmodule Tempo.Holidays.MixProject do
   use Mix.Project
 
-  @version "0.3.0"
+  @version "0.4.0"
   @source_url "https://github.com/elixir-tempo/tempo_holidays"
 
   def project do
@@ -53,8 +53,13 @@ defmodule Tempo.Holidays.MixProject do
     [mod: {Tempo.Holidays.Application, []}, extra_applications: [:logger]]
   end
 
-  defp elixirc_paths(:test), do: ["lib", "test/support"]
-  defp elixirc_paths(_env), do: ["lib"]
+  defp elixirc_paths(:test) do
+    ["lib", "test/support"]
+  end
+
+  defp elixirc_paths(_env) do
+    ["lib"]
+  end
 
   defp description do
     "Public holidays for every territory as Tempo recurrences, for any window: " <>
@@ -123,13 +128,13 @@ defmodule Tempo.Holidays.MixProject do
     [
       # Tempo, whose Tempo.DateRule reads the dataset's rules, the
       # Bengali calendar's among them, and whose Tempo.day_start/1 places a
-      # day of a sunset calendar. It requires Calendrical 2.5, whose Bangla
-      # calendar and day_bounds/1 those rest on, and Astro 2.10, whose
-      # sunsets they are. 2.8 reads date-holidays 4.0.1's Julian year
-      # filters, stepped solar terms and "every N years since" within an
-      # `active` window.
+      # day of a sunset calendar. Tempo 2.8 requires Calendrical 2.6, whose
+      # Bangla calendar and day_bounds/1 those rest on, Astro 2.10, whose
+      # sunsets they are, and Localize 1.12. 2.8 reads date-holidays
+      # 4.0.1's Julian year filters, stepped solar terms and "every N years
+      # since" within an `active` window.
       {:ex_tempo, "~> 2.8"},
-      {:calendrical, "~> 2.5"},
+      {:calendrical, "~> 2.6"},
       {:astro, "~> 2.10"},
       # Tz, which Tempo brings and asks where nothing else is configured: an
       # equinox or solstice in a named IANA zone (Chile's solstice `in
@@ -138,7 +143,7 @@ defmodule Tempo.Holidays.MixProject do
       {:tz, "~> 0.28"},
       # LanguageTag resolution (territory + language in one tag), locale-aware
       # date/time formatting, and MF2 for any templated holiday notes.
-      {:localize, "~> 1.6"},
+      {:localize, "~> 1.12"},
       # Holiday names the data lacks in a language come from a Gettext
       # catalog of MF2 messages, read through Localize's interpolator.
       {:gettext, "~> 1.0"},

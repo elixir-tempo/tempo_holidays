@@ -53,7 +53,7 @@ defmodule Tempo.Holidays.Build do
 
   * The release, a version string.
 
-  ### Examples
+  ### Example
 
       iex> Tempo.Holidays.Build.pinned_version()
       "4.0.1"
@@ -71,7 +71,7 @@ defmodule Tempo.Holidays.Build do
 
   * The URL, a string.
 
-  ### Examples
+  ### Example
 
       iex> Tempo.Holidays.Build.source_url()
       "https://cdn.jsdelivr.net/npm/date-holidays@4.0.1/data/holidays.json"
@@ -93,7 +93,7 @@ defmodule Tempo.Holidays.Build do
 
   * The URL, a string.
 
-  ### Examples
+  ### Example
 
       iex> Tempo.Holidays.Build.source_url("4.0.1")
       "https://cdn.jsdelivr.net/npm/date-holidays@4.0.1/data/holidays.json"
@@ -111,7 +111,7 @@ defmodule Tempo.Holidays.Build do
 
   * The directory, a path.
 
-  ### Examples
+  ### Example
 
       iex> Path.basename(Tempo.Holidays.Build.default_directory())
       "holidays"
@@ -136,7 +136,7 @@ defmodule Tempo.Holidays.Build do
 
   * `{:error, reason}` as `build/1` returns it.
 
-  ### Examples
+  ### Example
 
   It reads the network only where the data is not yet built, so it is
   shown rather than run:
@@ -192,7 +192,7 @@ defmodule Tempo.Holidays.Build do
     directory, posix}`, `{:download_failed, url, reason}`, or an application
     that cannot be started. `message/1` says each in words.
 
-  ### Examples
+  ### Example
 
   It downloads a release's bundle, so it is shown rather than run:
 
@@ -234,7 +234,7 @@ defmodule Tempo.Holidays.Build do
 
   * The message, a string.
 
-  ### Examples
+  ### Example
 
       iex> Tempo.Holidays.Build.message({:directory, "/x", :enotdir})
       "could not make /x: not a directory"
@@ -272,7 +272,7 @@ defmodule Tempo.Holidays.Build do
 
   * The rules, sorted and without repeats, a list of strings.
 
-  ### Examples
+  ### Example
 
       iex> bundle = %{"holidays" => %{"XX" => %{"days" => %{
       ...>   "12-25" => %{"name" => %{"en" => "Christmas Day"}},

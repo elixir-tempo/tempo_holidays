@@ -41,7 +41,7 @@ A subdivision is found at whichever level the data holds it: a state, or a regio
 
 ## Names in a locale's language
 
-A holiday's `:name` is in the language of the request's locale: the `:locale` option's, or the process's (`Localize.get_locale/0`). date-holidays names holidays in seventy-seven languages, and where it has no name in the locale's language the name comes from the Gettext catalog of holiday names, then English, then the territory's own languages, so a holiday the dataset names only in German reads in German. `Tempo.Holidays.Names` gives the order in full.
+A holiday's `:name` is in the language of the request's locale: the `:locale` option's, or the process's (`Localize.get_locale/0`). date-holidays names holidays in seventy-one languages, and where it has no name in the locale's language the name comes from the Gettext catalog of holiday names, then English, then the territory's own languages, so a holiday the dataset names only in German reads in German. `Tempo.Holidays.Names` gives the order in full.
 
 ```elixir
 iex> {:ok, austria} = Tempo.Holidays.holidays(locale: "de-AT")
@@ -131,7 +131,7 @@ Calendrical.Islamic.UmmAlQura
 
 ## A holiday from a rule
 
-Every holiday in the data is a rule in the date-holidays grammar, which Tempo reads with `Tempo.DateRule`. The grammar covers fixed and weekday dates, Islamic/Hebrew/Persian/Julian/Bengali, Chinese/Korean/Vietnamese lunisolar and Chinese solar terms, equinox and solstice dates, Easter, observed-date substitution ("if it falls on a weekend, observe the Monday"), and inter-holiday bridge days; [its reference](https://hexdocs.pm/ex_tempo/date-rule-grammar.html) gives every form. `Tempo.Holidays.compile/2` reads a rule of your own into a holiday, tagged as the dataset's holidays are.
+Every holiday in the data is a rule in the date-holidays grammar, which Tempo reads with `Tempo.DateRule`. The grammar covers fixed and weekday dates, Islamic/Hebrew/Persian/Julian/Bengali, Chinese/Korean/Vietnamese lunisolar dates and solar terms, equinox and solstice dates, Easter, observed-date substitution ("if it falls on a weekend, observe the Monday"), and inter-holiday bridge days; [its reference](https://hexdocs.pm/ex_tempo/date-rule-grammar.html) gives every form. `Tempo.Holidays.compile/2` reads a rule of your own into a holiday, tagged as the dataset's holidays are.
 
 ```elixir
 iex> import Tempo.Sigils

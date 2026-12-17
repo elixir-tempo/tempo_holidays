@@ -59,7 +59,7 @@ defmodule Tempo.Holidays.DateHolidays do
   * A list of `t:Tempo.Holidays.Holiday.t/0`, one per entry whose rule
     `Tempo.DateRule` reads. The others are omitted.
 
-  ### Examples
+  ### Example
 
       iex> days = %{
       ...>   "12-25" => %{"name" => %{"en" => "Christmas Day"}},
