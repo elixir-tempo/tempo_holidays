@@ -184,7 +184,7 @@ defmodule Tempo.Holidays do
 
       iex> {:ok, holidays} = Tempo.Holidays.holidays(:AU)
       iex> holidays |> Tempo.RecurrenceSet.members() |> Enum.map(&Tempo.metadata(&1).name) |> Enum.take(2)
-      ["New Year's Day", "Australia Day"]
+      ["New Year’s Day", "Australia Day"]
       iex> Tempo.metadata(holidays)
       %{territory: "AU", dates: :substitute}
 

@@ -12,7 +12,7 @@ iex> {:ok, holidays} = Tempo.Holidays.holidays(:AU)
 iex> {:ok, this_year} = Tempo.to_interval(holidays, within: ~o"2026")
 iex> new_year = Tempo.IntervalSet.first(this_year)
 iex> Tempo.metadata(new_year)
-%{id: "01-01 and if saturday,sunday then next monday", name: "New Year's Day", type: :public}
+%{id: "01-01 and if saturday,sunday then next monday", name: "New Year’s Day", type: :public}
 ```
 
 > *"Australia's **holidays** are a set of recurrences; **this year's** are the days they fall on in 2026, the first of them New Year's Day."*
@@ -231,7 +231,7 @@ config :tempo_holidays, data_dir: {:my_app, "holidays"}
 ```
 
 ```bash
-mix tempo.holidays.update --version 3.38.0
+mix tempo.holidays.update --version 4.0.1
 ```
 
 The task writes the data to `priv/holidays` of your project, which goes into a release with your application and can be committed with it, and tempo_holidays reads it from there. `Tempo.Holidays.Data.version/0` says which date-holidays release is loaded. The task lists any rule of the release that `Tempo.DateRule` does not read yet; those holidays are left out of the data. Data built by a release of tempo_holidays with another data format is not read: the package's own data is, until the task is run again.

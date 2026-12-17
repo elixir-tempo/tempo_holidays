@@ -19,7 +19,7 @@ defmodule Mix.Tasks.Tempo.Holidays.Update do
 
   then build it from the release you want:
 
-      mix tempo.holidays.update --version 3.38.0
+      mix tempo.holidays.update --version 4.0.1
 
   The data is written to `priv/holidays` of your project, so it goes into a
   release with your application and can be committed with it.
@@ -39,12 +39,12 @@ defmodule Mix.Tasks.Tempo.Holidays.Update do
   ## Usage
 
       mix tempo.holidays.update
-      mix tempo.holidays.update --version 3.38.0
+      mix tempo.holidays.update --version 4.0.1
       mix tempo.holidays.update --language es
 
   ## Options
 
-  * `--version` — the date-holidays release, three numbers such as `3.38.0`.
+  * `--version` — the date-holidays release, three numbers such as `4.0.1`.
     The default is the release `tempo_holidays` pins.
 
   * `--language` — the ISO 639-1 code for holiday names. The default is `en`.

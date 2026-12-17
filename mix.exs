@@ -66,9 +66,9 @@ defmodule Tempo.Holidays.MixProject do
     [
       maintainers: ["Kip Cole"],
       # Apache-2.0 covers the code. The compiled holiday data derives from
-      # commenthol/date-holidays and is redistributed under CC-BY-SA-3.0, so
+      # commenthol/date-holidays and is redistributed under CC-BY-SA-4.0, so
       # both licences are declared, and LICENSE.md, in the tarball, gives both.
-      licenses: ["Apache-2.0", "CC-BY-SA-3.0"],
+      licenses: ["Apache-2.0", "CC-BY-SA-4.0"],
       links: links(),
       files: [
         "lib",
@@ -121,12 +121,14 @@ defmodule Tempo.Holidays.MixProject do
 
   defp deps do
     [
-      # Tempo 2.4, whose Tempo.DateRule reads the dataset's rules, the
+      # Tempo, whose Tempo.DateRule reads the dataset's rules, the
       # Bengali calendar's among them, and whose Tempo.day_start/1 places a
       # day of a sunset calendar. It requires Calendrical 2.5, whose Bangla
       # calendar and day_bounds/1 those rest on, and Astro 2.10, whose
-      # sunsets they are.
-      {:ex_tempo, "~> 2.4"},
+      # sunsets they are. A path dependency until the Tempo release that
+      # reads date-holidays 4.0.1's Julian year filters and stepped solar
+      # terms is published; then `~> 2.8` or the version it ships as.
+      {:ex_tempo, path: "../tempo", override: true},
       {:calendrical, "~> 2.5"},
       {:astro, "~> 2.10"},
       # Tz, which Tempo brings and asks where nothing else is configured: an

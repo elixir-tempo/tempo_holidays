@@ -89,7 +89,7 @@ defmodule Tempo.Holidays.Names do
 
       iex> {:ok, [new_year | _]} = Tempo.Holidays.Data.for_territory("AT")
       iex> Tempo.Holidays.Names.msgid(new_year, ["de-at"])
-      "New Year's Day"
+      "New Year’s Day"
 
   """
   @spec msgid(Holiday.t(), [String.t()]) :: String.t()

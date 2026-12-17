@@ -20,9 +20,9 @@ Public holidays for every territory as [Tempo](https://hexdocs.pm/ex_tempo) recu
 
 * **Day starts** — `Tempo.Holidays.day_start/1` places an Islamic or Hebrew holiday from the sunset of the evening before to its own, at its calendar's place (Mecca, Jerusalem), through `Tempo.day_start/1`.
 
-* **Conformance** — 169,919 of the 170,818 checks of date-holidays' own fixture corpus agree, none disagree, and the rest are accepted reference differences; every rule of the dataset is read, Bangladesh's Bengali-calendar days among them.
+* **Conformance** — 173,349 of the 174,218 checks of date-holidays' own fixture corpus agree, none disagree, and the rest are accepted reference differences; every rule of the dataset is read.
 
-* **Data you can update** — the data of date-holidays 3.38.0 ships in the package, and `mix tempo.holidays.update` builds a newer release into an application.
+* **Data you can update** — the data of date-holidays 4.0.1 ships in the package, and `mix tempo.holidays.update` builds a newer release into an application.
 
 ## Supported Elixir and OTP versions
 
@@ -54,7 +54,7 @@ iex> Tempo.IntervalSet.count(this_year)
 9
 iex> names = Tempo.IntervalSet.map(this_year, &Tempo.metadata(&1).name)
 iex> Enum.take(names, 3)
-["New Year's Day", "Australia Day", "Good Friday"]
+["New Year’s Day", "Australia Day", "Good Friday"]
 ```
 
 > *"Australia's **public holidays** are rules; **this year's** are the nine days they fall on in 2026, the first of them New Year's Day."*
@@ -87,4 +87,4 @@ Full API documentation is available on [HexDocs](https://hexdocs.pm/tempo_holida
 
 ## License
 
-The code is licensed under the Apache License 2.0, and the holiday data, which derives from [date-holidays](https://github.com/commenthol/date-holidays), is redistributed under CC-BY-SA-3.0; [LICENSE.md](https://github.com/elixir-tempo/tempo_holidays/blob/v0.3.0/LICENSE.md) gives both.
+The code is licensed under the Apache License 2.0, and the holiday data, which derives from [date-holidays](https://github.com/commenthol/date-holidays), is redistributed under CC-BY-SA-4.0; [LICENSE.md](https://github.com/elixir-tempo/tempo_holidays/blob/v0.3.0/LICENSE.md) gives both.

@@ -48,7 +48,7 @@ defmodule Tempo.Holidays.Data do
   ### Examples
 
       iex> {:ok, holidays} = Tempo.Holidays.Data.for_territory(:AU)
-      iex> Enum.any?(holidays, &(&1.name == "New Year's Day"))
+      iex> Enum.any?(holidays, &(&1.name == "New Year’s Day"))
       true
 
       iex> Tempo.Holidays.Data.for_territory(:ZZ)
@@ -180,8 +180,8 @@ defmodule Tempo.Holidays.Data do
   defp regions_of(%{regions: regions}) when is_map(regions), do: regions
   defp regions_of(_state), do: %{}
 
-  # A key matched without regard to case: the data spells a few regions in
-  # mixed case (New Zealand's `Timaru`).
+  # A key matched without regard to case, so a caller need not know how the
+  # data spells it (New Zealand's `CAN-Timaru` until date-holidays 3.38.1).
   defp find_key(map, code) do
     Enum.find_value(Map.keys(map), fn key -> if String.upcase(key) == code, do: {:ok, key} end)
   end
@@ -312,7 +312,7 @@ defmodule Tempo.Holidays.Data do
 
   ### Returns
 
-  * `{:ok, version}`, such as `{:ok, "3.38.0"}`, or
+  * `{:ok, version}`, such as `{:ok, "4.0.1"}`, or
 
   * `{:error, :no_data}` when there is no data to load.
 
@@ -333,7 +333,7 @@ defmodule Tempo.Holidays.Data do
 
   @doc false
   # The `VERSION` file a build writes beside the data: the date-holidays
-  # release and the data format, `"3.38.0+4"`.
+  # release and the data format, `"4.0.1+6"`.
   @spec marker(String.t()) :: String.t()
   def marker(version) do
     "#{version}+#{@data_format}"

@@ -1,7 +1,7 @@
 defmodule Tempo.Holidays.BuildTest do
   use ExUnit.Case, async: true
 
-  alias Tempo.Holidays.{Build, Data}
+  alias Tempo.Holidays.{Build, Data, DateHolidays}
 
   describe "holidays_from_bundle/3" do
     setup do
@@ -108,6 +108,50 @@ defmodule Tempo.Holidays.BuildTest do
       [holiday] = Build.holidays_from_bundle(bundle, "CX", "en")
       assert holiday.rule == "chinese 5-01 solarterm"
       assert Tempo.to_iso8601!(Tempo.DateRule.parse!(holiday.rule)) == "R/../P1Y/FL(qingming)eN"
+    end
+  end
+
+  describe "unread_rules/1" do
+    test "lists a rule Tempo.DateRule does not read, at any level, and no read or disabled one" do
+      bundle = %{
+        "holidays" => %{
+          "XX" => %{
+            "days" => %{"12-25" => %{}, "1st monday in May" => false},
+            "states" => %{
+              "A" => %{
+                "days" => %{
+                  "2nd sunday after 05-01 if equal easter 49 then 3rd sunday after 05-01" => %{}
+                }
+              }
+            }
+          }
+        }
+      }
+
+      assert Build.unread_rules(bundle) == [
+               "2nd sunday after 05-01 if equal easter 49 then 3rd sunday after 05-01"
+             ]
+    end
+
+    test "reads each rule with its active, disable and enable dates, as the data is compiled" do
+      # Mexico's Change of Federal Government in date-holidays 4.0.1: each
+      # cadence has an `active` window, which a rule read alone does not see.
+      days = %{
+        "12-01 every 6 years since 1934" => %{"active" => [%{"to" => "2024-10-01"}]},
+        "10-01 every 6 years since 2024" => %{"active" => [%{"from" => "2024-10-01"}]},
+        "05-01" => %{"active" => [%{"from" => 2020}], "disable" => ["2021-05-01"]},
+        # Read alone, but its window (from after it ends) leaves it no day.
+        "12-25" => %{"active" => [%{"from" => 2025, "to" => 2020}]}
+      }
+
+      left_out =
+        for {rule, meta} <- days, match?([], DateHolidays.compile_day(rule, meta, "en")), do: rule
+
+      assert Build.unread_rules(%{"holidays" => %{"MX" => %{"days" => days}}}) ==
+               Enum.sort(left_out)
+
+      assert "12-25" in left_out
+      refute "05-01" in left_out
     end
   end
 end

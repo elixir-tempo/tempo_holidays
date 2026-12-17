@@ -2,6 +2,10 @@
 
 Work on `tempo_holidays`. Design notes live in `plans/` once a topic needs more than a line here. Conformance against the full date-holidays fixture corpus (`mix test --include conformance`) holds every rule `Tempo.DateRule` reads to correct dates (zero mismatched), with the `divergent` differences the Conformance guide lists.
 
+## Blocked
+
+* [ ] **ex_tempo from hex again** — `ex_tempo` is a path dependency on `../tempo`, whose `main` reads the 11 date-holidays 4.0.1 rules 2.7.0 did not (Ethiopian and Eritrean Julian year filters, Taiwan's Children's Day, Vietnam's Thanh Minh) and Mexico's cadences within an `active` window. Blocked on the ex_tempo release that carries them; then `~> 2.8` or its version, and a conformance run.
+
 ## Deferred
 
 * [ ] **NSW Term 1 of 2031** — the 2030 calendar implies Term 1 of 2031 starts after Australia Day, on Tuesday 28 January, where the rules keep the six-week start, Thursday 30 January, with 199 school days. Left as is (user, 2026-09-30): the NSW module is not in good shape for its purpose as a showcase.
@@ -11,6 +15,8 @@ Work on `tempo_holidays`. Design notes live in `plans/` once a topic needs more 
 * [ ] **NSW Anzac Day on a Saturday before 2026** — the date-holidays data gives NSW an additional day for a Saturday Anzac Day before 2026 (Monday 27 April 2020), but Term 2 of 2020 started that Monday. Not reported upstream (user, 2026-09-30).
 
 ## Done
+
+* [x] **date-holidays 4.0.1** — the pin moved from 3.38.0; names in typographic apostrophes, the template regenerated, the data under CC-BY-SA-4.0. `Build` lists a rule left out for its `active`, `disable` or `enable` dates. Conformance 173,349 matched, 0 mismatched, 0 unsupported, on Tempo `main`. 2026-12-17.
 
 * [x] **Bengali (`bengali-revised`) calendar dates** — Bangladesh's eight national days, read in Calendrical's `Calendrical.Bangla.Revised1987` through Tempo's reader; conformance has no unsupported rule left. 2026-11-01, v0.3.0, on Calendrical 2.5 and Tempo 2.4.
 

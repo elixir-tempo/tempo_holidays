@@ -173,7 +173,7 @@ defmodule Tempo.HolidaysTest do
     test "returns the AU holidays as a recurrence set, one member per holiday" do
       assert {:ok, %Tempo{} = holidays} = Holidays.holidays(:AU)
 
-      assert "New Year's Day" in member_names(holidays)
+      assert "New Year’s Day" in member_names(holidays)
       assert "Christmas Day" in member_names(holidays)
       assert length(RecurrenceSet.members(holidays)) == length(territory_holidays(:AU))
 
@@ -191,7 +191,7 @@ defmodule Tempo.HolidaysTest do
 
     test "a territory code string is accepted, case-insensitively" do
       assert {:ok, holidays} = Holidays.holidays("au")
-      assert "New Year's Day" in member_names(holidays)
+      assert "New Year’s Day" in member_names(holidays)
     end
 
     test "a value that is neither atom nor string is an invalid locale, not a crash" do
@@ -270,7 +270,7 @@ defmodule Tempo.HolidaysTest do
     for {territory, name, rule, span} <- [
           {:CX, "Chinese New Year", "chinese 01-0-01 P2D", "2026-02-17..2026-02-18"},
           {:SA, "End of Ramadan (Eid al-Fitr)", "30 Ramadan P4D", "2026-03-19..2026-03-22"},
-          {:KR, "Korean New Year", "korean 01-0-01 P3D", "2026-02-17..2026-02-19"}
+          {:KR, "Korean New Year", "1 day before korean 01-0-01 P3D", "2026-02-16..2026-02-18"}
         ] do
       test "#{territory} #{name} keeps its multi-day span and its name" do
         {:ok, holidays} = Holidays.holidays(unquote(territory))
@@ -437,10 +437,10 @@ defmodule Tempo.HolidaysTest do
     test "an added holiday with a holiday's id replaces it" do
       id = "01-01 and if saturday,sunday then next monday"
       {:ok, holidays} = Holidays.holidays(:AU)
-      {:ok, holidays} = Holidays.add(holidays, "01-02", id: id, name: "New Year's Day")
+      {:ok, holidays} = Holidays.add(holidays, "01-02", id: id, name: "New Year’s Day")
       {:ok, australia} = holidays_in(holidays, ~o"2026")
 
-      assert dates_of(australia, "New Year's Day") == [~o"2026Y1M2D"]
+      assert dates_of(australia, "New Year’s Day") == [~o"2026Y1M2D"]
     end
 
     test "an added bridge day is decided against the holidays in the set" do
@@ -466,8 +466,8 @@ defmodule Tempo.HolidaysTest do
       {:ok, holidays} = Holidays.add(holidays, "06-15", name: "Office Day")
       {:ok, norfolk} = holidays_in(holidays, ~o"2026")
 
-      assert dates_of(before, "King's Birthday") == [~o"2026Y6M15D"]
-      assert dates_of(norfolk, "King's Birthday") == [~o"2026Y6M22D"]
+      assert dates_of(before, "King’s Birthday") == [~o"2026Y6M15D"]
+      assert dates_of(norfolk, "King’s Birthday") == [~o"2026Y6M22D"]
     end
 
     test "invalid input is an error, not a crash" do
@@ -533,8 +533,8 @@ defmodule Tempo.HolidaysTest do
       {:ok, holidays} = Holidays.remove(holidays, "Respect-for-the-Aged Day")
       {:ok, japan} = holidays_in(holidays, ~o"2026")
 
-      assert dates_of(before, "Citizens' Holiday") == [~o"2026Y9M22D"]
-      assert dates_of(japan, "Citizens' Holiday") == []
+      assert dates_of(before, "Citizens’ Holiday") == [~o"2026Y9M22D"]
+      assert dates_of(japan, "Citizens’ Holiday") == []
     end
 
     test "invalid input is an error, not a crash" do
@@ -555,7 +555,7 @@ defmodule Tempo.HolidaysTest do
     test "every AU holiday in 2026" do
       assert {:ok, holidays} = holidays_in(:AU, ~o"2026")
 
-      assert ~o"2026Y1M1D" in dates_of(holidays, "New Year's Day")
+      assert ~o"2026Y1M1D" in dates_of(holidays, "New Year’s Day")
       assert ~o"2026Y1M26D" in dates_of(holidays, "Australia Day")
       assert ~o"2026Y4M3D" in dates_of(holidays, "Good Friday")
       assert ~o"2026Y4M25D" in dates_of(holidays, "Anzac Day")
@@ -568,11 +568,11 @@ defmodule Tempo.HolidaysTest do
       {:ok, holidays} = holidays_in(:AU, ~o"2026")
       names = occurrence_names(holidays)
 
-      assert hd(names) == "New Year's Day"
+      assert hd(names) == "New Year’s Day"
       assert "Boxing Day" in names
       assert Tempo.metadata(holidays) == %{territory: "AU", dates: :substitute}
 
-      new_year = Enum.find(territory_holidays(:AU), &(&1.name == "New Year's Day"))
+      new_year = Enum.find(territory_holidays(:AU), &(&1.name == "New Year’s Day"))
       assert Tempo.metadata(IntervalSet.first(holidays))[:id] == new_year.rule
     end
 
@@ -582,8 +582,8 @@ defmodule Tempo.HolidaysTest do
       {:ok, holidays} = holidays_in(:AU, ~o"2026-07/2027-07")
 
       assert ~o"2026Y12M25D" in dates_of(holidays, "Christmas Day")
-      assert ~o"2027Y1M1D" in dates_of(holidays, "New Year's Day")
-      refute ~o"2026Y1M1D" in dates_of(holidays, "New Year's Day")
+      assert ~o"2027Y1M1D" in dates_of(holidays, "New Year’s Day")
+      refute ~o"2026Y1M1D" in dates_of(holidays, "New Year’s Day")
     end
 
     test "a diary's clashes with the holidays are labelled with the holiday hit" do
@@ -667,7 +667,7 @@ defmodule Tempo.HolidaysTest do
     test "a holiday on a Saturday is observed the following Monday" do
       # New Year's Day 2028 falls on Saturday the 1st; Monday the 3rd observed.
       {:ok, holidays} = holidays_in(:AU, ~o"2028")
-      assert dates_of(holidays, "New Year's Day") == [~o"2028Y1M3D"]
+      assert dates_of(holidays, "New Year’s Day") == [~o"2028Y1M3D"]
     end
 
     test "a weekday holiday is not shifted" do
@@ -734,7 +734,7 @@ defmodule Tempo.HolidaysTest do
       # Children's Day and Buddha's Birthday share Monday 5 May 2025; the
       # substitute day, Tuesday the 6th, is a day off beside them.
       {:ok, korea} = holidays_in(:KR, ~o"2025")
-      assert dates_of(korea, "Children's Day") == [~o"2025Y5M5D", ~o"2025Y5M6D"]
+      assert dates_of(korea, "Children’s Day") == [~o"2025Y5M5D", ~o"2025Y5M6D"]
     end
 
     test "a moved holiday is on its own date only when gazetted dates are asked for" do
@@ -761,10 +761,10 @@ defmodule Tempo.HolidaysTest do
       # its `since 2021` filter.
       assert {:ok, holidays} = holidays_in(:US, ~o"2026")
 
-      assert ~o"2026Y1M1D" in dates_of(holidays, "New Year's Day")
+      assert ~o"2026Y1M1D" in dates_of(holidays, "New Year’s Day")
       assert ~o"2026Y6M19D" in dates_of(holidays, "Juneteenth")
       assert ~o"2026Y1M19D" in dates_of(holidays, "Martin Luther King Jr. Day")
-      assert ~o"2026Y2M16D" in dates_of(holidays, "Washington's Birthday")
+      assert ~o"2026Y2M16D" in dates_of(holidays, "Washington’s Birthday")
       assert ~o"2026Y5M25D" in dates_of(holidays, "Memorial Day")
       # 4 July 2026 is a Saturday, so Friday the 3rd is observed alongside it.
       assert ~o"2026Y7M3D" in dates_of(holidays, "Independence Day")
@@ -793,10 +793,10 @@ defmodule Tempo.HolidaysTest do
       # New Year's Day 2023 is Sunday 1 January, observed on Monday the 2nd; both
       # days are separate occurrences when both are asked for.
       {:ok, holidays} = holidays_in(:US, ~o"2023")
-      assert dates_of(holidays, "New Year's Day") == [~o"2023Y1M2D"]
+      assert dates_of(holidays, "New Year’s Day") == [~o"2023Y1M2D"]
 
       {:ok, both} = holidays_in(:US, ~o"2023", dates: :both)
-      assert dates_of(both, "New Year's Day") == [~o"2023Y1M1D", ~o"2023Y1M2D"]
+      assert dates_of(both, "New Year’s Day") == [~o"2023Y1M1D", ~o"2023Y1M2D"]
     end
   end
 
@@ -1389,12 +1389,12 @@ defmodule Tempo.HolidaysTest do
       # Equinox (the 23rd) flank the 22nd, so the Citizens' Holiday falls between
       # them — date-holidays' bridge.
       {:ok, holidays_2026} = holidays_in(:JP, ~o"2026")
-      assert ~o"2026Y9M22D" in dates_of(holidays_2026, "Citizens' Holiday")
+      assert ~o"2026Y9M22D" in dates_of(holidays_2026, "Citizens’ Holiday")
 
       # 2025: Respect-for-the-Aged Day is the 15th, so the 22nd is not flanked
       # and the bridge does not occur.
       {:ok, holidays_2025} = holidays_in(:JP, ~o"2025")
-      assert dates_of(holidays_2025, "Citizens' Holiday") == []
+      assert dates_of(holidays_2025, "Citizens’ Holiday") == []
     end
 
     test "Glarus moves its Thursday off Maundy Thursday to the next Thursday" do
@@ -1455,13 +1455,13 @@ defmodule Tempo.HolidaysTest do
       {:ok, national} = Holidays.holidays(:US)
       {:ok, california} = Holidays.holidays(locale: "en-US-u-sd-usca")
 
-      refute "Presidents' Day" in member_names(national)
-      assert "Presidents' Day" in member_names(california)
+      refute "Presidents’ Day" in member_names(national)
+      assert "Presidents’ Day" in member_names(california)
     end
 
     test "the subdivision option selects a state — NSW carries King's Birthday" do
       {:ok, nsw} = holidays_in(:AU, ~o"2026", subdivision: "NSW")
-      assert "King's Birthday" in occurrence_names(nsw)
+      assert "King’s Birthday" in occurrence_names(nsw)
       assert Tempo.metadata(nsw) == %{territory: "AU", subdivision: "NSW", dates: :substitute}
     end
 
@@ -1473,7 +1473,8 @@ defmodule Tempo.HolidaysTest do
             {:US, "LA", "LA"},
             {:US, "CA-LA", "CA-LA"},
             {:DE, "A", "BY-A"},
-            {:NZ, "timaru", "CAN-Timaru"}
+            {:NZ, "timaru", "CAN-TIMARU"},
+            {:NZ, "CAN-Timaru", "CAN-TIMARU"}
           ] do
         {:ok, holidays} = Holidays.holidays(territory, subdivision: code)
 

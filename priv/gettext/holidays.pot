@@ -82,7 +82,7 @@ msgid "Africa Day"
 msgstr ""
 
 #. LS: 05-25
-msgid "Africa Day/ Heroes' Day"
+msgid "Africa Day/ Heroes’ Day"
 msgstr ""
 
 #. ZM: 05-25 and if sunday then next monday
@@ -106,11 +106,11 @@ msgid "Aliyah Day"
 msgstr ""
 
 #. AD, AT, BA, BE, BF, BI, BJ, BL, BO, CF, CG, CH, CI, CL, CO, CV, DE, ES, FI, FR, GA, GF, GP, GT, HR, HT, HU, IC, IT, LI, LT, LU, MC, ME, MF, MG, MK, MQ, MU, NC, NL, NO, PE, PF, PH, PL, PM, PT, RE, SC, SE, SJ, SK, SM, SN, TD, TG, VA, VE, WF, YT: 11-01
-msgid "All Saints' Day"
+msgid "All Saints’ Day"
 msgstr ""
 
 #. AO, BA, BE, BO, BR, DE, EC, EE, GT, GU, HT, LT, MX, NL, PH, SV, UY, VA, VE: 11-02
-msgid "All Souls' Day"
+msgid "All Souls’ Day"
 msgstr ""
 
 #. AL: 11-22
@@ -121,7 +121,7 @@ msgstr ""
 msgid "Alusivo ao Dia Internacional da Mulher"
 msgstr ""
 
-#. DZ: 01-12
+#. DZ, MA: 01-12
 msgid "Amazigh New Year"
 msgstr ""
 
@@ -186,7 +186,7 @@ msgid "Anniversary of Prime Minister Patrice Emery Lumumba"
 msgstr ""
 
 #. BF: 01-03
-msgid "Anniversary of the 1966 Upper Voltan coup d'état"
+msgid "Anniversary of the 1966 Upper Voltan coup d’état"
 msgstr ""
 
 #. SM: 03-25
@@ -197,12 +197,8 @@ msgstr ""
 msgid "Anniversary of the Coronation of H.M. King George Tupou I"
 msgstr ""
 
-#. MA: 11-06
-msgid "Anniversary of the Green March"
-msgstr ""
-
-#. MA: 01-11
-msgid "Anniversary of the Independence Manifesto"
+#. CN: 07-01
+msgid "Anniversary of the Founding of the Communist Party of China"
 msgstr ""
 
 #. AR: 08-17 if tuesday,wednesday then previous monday if thursday,friday then next monday
@@ -215,14 +211,6 @@ msgstr ""
 
 #. AR: 06-17 if tuesday,wednesday then previous monday if thursday,friday then next monday
 msgid "Anniversary of the Passing to Immortality of General Martín Miguel de Güemes"
-msgstr ""
-
-#. MA: 08-14
-msgid "Anniversary of the Recovery Oued Ed-Dahab"
-msgstr ""
-
-#. MA: 08-20
-msgid "Anniversary of the Revolution of the King and the People"
 msgstr ""
 
 #. PL: 09-17
@@ -278,7 +266,7 @@ msgid "Anzac Day"
 msgstr ""
 
 #. AL, NO, SJ: 04-01
-msgid "April Fools' Day"
+msgid "April Fools’ Day"
 msgstr ""
 
 #. BH, DJ, ES, LY, MY: 9 Dhu al-Hijjah
@@ -329,10 +317,6 @@ msgstr ""
 msgid "Ascension Day"
 msgstr ""
 
-#. CY: orthodox -48
-msgid "Ash Sunday"
-msgstr ""
-
 #. BL, CV, DE, FR, HT, IS, JM, KY, NL, NO, PL, SJ, UG: easter -46
 msgid "Ash Wednesday"
 msgstr ""
@@ -373,7 +357,7 @@ msgstr ""
 msgid "August Revolution Commemoration Day"
 msgstr ""
 
-#. AI: 1st thursday in August
+#. AI: thursday after 1st monday in August
 msgid "August Thursday"
 msgstr ""
 
@@ -393,12 +377,20 @@ msgstr ""
 msgid "Autonomy Day"
 msgstr ""
 
+#. CN: chinese 16-01 solarterm
+msgid "Autumn Equinox"
+msgstr ""
+
 #. HU: 2023-11-02
 msgid "Autumn school holiday"
 msgstr ""
 
 #. JP: september equinox in +09:00
 msgid "Autumnal Equinox Day"
+msgstr ""
+
+#. CN: chinese 3-01 solarterm
+msgid "Awakening of Insects"
 msgstr ""
 
 #. AZ: 06-26 and if saturday,sunday then next monday
@@ -489,6 +481,10 @@ msgstr ""
 msgid "Bengali New Year"
 msgstr ""
 
+#. BD: bengali-revised 1-1
+msgid "Bengali New Year’s Day"
+msgstr ""
+
 #. BO: 11-18
 msgid "Beni Day"
 msgstr ""
@@ -498,7 +494,7 @@ msgid "Beni Day (substitutes)"
 msgstr ""
 
 #. MX: 03-21
-msgid "Benito Juárez's birthday"
+msgid "Benito Juárez’s birthday"
 msgstr ""
 
 #. US: 3rd monday in August
@@ -522,7 +518,7 @@ msgid "Betico Croes Day"
 msgstr ""
 
 #. IN: 07-13
-msgid "Bhanu Jayanti / Martyrs' Day"
+msgid "Bhanu Jayanti / Martyrs’ Day"
 msgstr ""
 
 #. AR: 2013-01-31
@@ -646,7 +642,7 @@ msgid "Boganda Day"
 msgstr ""
 
 #. BO: 10-11
-msgid "Bolivian Woman's Day"
+msgid "Bolivian Woman’s Day"
 msgstr ""
 
 #. IS: easter -48
@@ -669,15 +665,15 @@ msgstr ""
 msgid "Botswana Day"
 msgstr ""
 
-#. AD, AG, AI, AT, AU, AW, AX, BA, BB, BE, BG, BM, BQ, BS, BZ, CA, CC, CH, CK, CW, CX, CY, CZ, DE, DK, DM, EE, FI, FJ, FO, FR, GB, GD, GG, GH, GI, GL, GR, GY, HR, HU, IM, IS, IT, JE, JM, KE, KN, KY, LC, LI, LS, LT, LU, LV, ME, MS, NF, NG, NL, NO, NZ, PL, RO, RW, SE, SH, SJ, SK, SL, SM, SR, SX, SZ, TC, TO, TT, UG, US, VA, VC, VG, ZW: 12-26
+#. AD, AG, AI, AT, AU, AW, AX, BA, BB, BE, BG, BM, BQ, BS, BZ, CA, CC, CH, CK, CW, CX, CY, CZ, DE, DK, DM, EE, FI, FJ, FO, FR, GB, GD, GG, GH, GI, GL, GR, GY, HR, HU, IM, IS, IT, JE, JM, KE, KN, KY, LC, LI, LS, LT, LU, LV, ME, MS, NF, NG, NL, NO, NZ, PL, RO, RW, SE, SH, SJ, SK, SL, SM, SR, SX, SZ, TC, TO, TT, TZ, UG, US, VA, VC, VG, ZW: 12-26
 msgid "Boxing Day"
 msgstr ""
 
 #. PL: 09-30
-msgid "Boy's Day"
+msgid "Boy’s Day"
 msgstr ""
 
-#. AR: 2022-11-21
+#. AR, HU: 2022-11-21
 msgid "Bridge Day"
 msgstr ""
 
@@ -690,7 +686,7 @@ msgid "Bronze medal of the Latvian hockey team at the 2023 World Hockey Champion
 msgstr ""
 
 #. BD, KR, TW, VN: 05-19
-msgid "Buddha's Birthday"
+msgid "Buddha’s Birthday"
 msgstr ""
 
 #. TH: 2014-07-12
@@ -750,7 +746,7 @@ msgid "Capital Liberation Day"
 msgstr ""
 
 #. MD: 10-14
-msgid "Capital's Day"
+msgid "Capital’s Day"
 msgstr ""
 
 #. NL: 04-01
@@ -821,7 +817,7 @@ msgstr ""
 msgid "Chakri Memorial Day"
 msgstr ""
 
-#. MX: 12-01 every 6 years since 1934
+#. MX: 10-01 every 6 years since 2024
 msgid "Change of Federal Government"
 msgstr ""
 
@@ -830,11 +826,39 @@ msgid "Cheikh Al Maarouf Day"
 msgstr ""
 
 #. TW: chinese 05-0-13 #1
-msgid "Cheng Huang's Birthday"
+msgid "Cheng Huang’s Birthday"
 msgstr ""
 
 #. AL, BO, CN, CV, HN, JP, KR, NG, NI, PL, RO, TW: 06-01
-msgid "Children's Day"
+msgid "Children’s Day"
+msgstr ""
+
+#. CN: 05-10
+msgid "China Brand Day"
+msgstr ""
+
+#. CN: 09-05
+msgid "China Charity Day"
+msgstr ""
+
+#. CN: 07-11
+msgid "China Maritime Day"
+msgstr ""
+
+#. CN: 04-24
+msgid "China Space Day"
+msgstr ""
+
+#. CN: 05-19
+msgid "China Tourism Day"
+msgstr ""
+
+#. CN: 08-19
+msgid "Chinese Doctors' Day"
+msgstr ""
+
+#. CN: chinese 16-01 solarterm #1
+msgid "Chinese Farmers' Harvest Festival"
 msgstr ""
 
 #. BN, CC, CX, ID, MY, PH, SG, SR, TW: chinese 01-0-01
@@ -845,12 +869,16 @@ msgstr ""
 msgid "Chinese New Year (2nd Day)"
 msgstr ""
 
-#. TW: chinese 01-0-01 if Monday then next Friday if Tuesday then next Saturdayif Wednesday then next Sunday if Thursday then next Monday if Friday then next Tuesday if Saturday then next Wednesday if Sunday then next Thursday
-msgid "Chinese New Year Holiday"
+#. CN: chinese 01-0-00
+msgid "Chinese New Year's Eve"
 msgstr ""
 
 #. TW: chinese 01-0-00
-msgid "Chinese New Year's Eve"
+msgid "Chinese New Year’s Eve"
+msgstr ""
+
+#. CN: 01-10
+msgid "Chinese People's Police Day"
 msgstr ""
 
 #. MU: chinese 01-0-01
@@ -861,11 +889,15 @@ msgstr ""
 msgid "Ching Ming Festival"
 msgstr ""
 
+#. CN: chinese 09-0-09
+msgid "Chongyang Festival"
+msgstr ""
+
 #. NZ: friday after 2nd tuesday in November
 msgid "Christchurch Show Day"
 msgstr ""
 
-#. AD, AG, AI, AL, AM, AO, AR, AS, AT, AU, AW, AX, BA, BB, BE, BF, BG, BI, BJ, BL, BM, BN, BO, BQ, BR, BS, BW, BY, BZ, CA, CC, CD, CF, CG, CH, CI, CK, CL, CM, CO, CR, CU, CV, CW, CX, CY, CZ, DE, DJ, DK, DM, DO, EC, EE, EG, ER, ES, ET, FI, FJ, FO, FR, GA, GB, GD, GF, GG, GH, GI, GL, GM, GN, GP, GQ, GR, GT, GU, GW, GY, HK, HN, HR, HT, HU, IC, ID, IE, IM, IN, IS, IT, JE, JM, JP, KE, KN, KR, KY, LC, LI, LK, LR, LS, LT, LU, LV, MC, MD, ME, MF, MG, MK, ML, MQ, MS, MT, MU, MW, MX, MY, NA, NC, NE, NF, NG, NI, NL, NO, NZ, PA, PE, PF, PH, PL, PM, PR, PT, PY, RE, RO, RS, RU, RW, SC, SD, SE, SG, SH, SI, SJ, SK, SL, SM, SN, SR, SS, ST, SV, SX, SZ, TC, TD, TG, TO, TT, TZ, UA, UG, US, UY, VA, VC, VE, VG, VI, VU, WF, XK, YT, ZA, ZM, ZW: 12-25
+#. AD, AG, AI, AL, AM, AO, AR, AS, AT, AU, AW, AX, BA, BB, BD, BE, BF, BG, BI, BJ, BL, BM, BN, BO, BQ, BR, BS, BW, BY, BZ, CA, CC, CD, CF, CG, CH, CI, CK, CL, CM, CO, CR, CU, CV, CW, CX, CY, CZ, DE, DJ, DK, DM, DO, EC, EE, EG, ER, ES, ET, FI, FJ, FO, FR, GA, GB, GD, GF, GG, GH, GI, GL, GM, GN, GP, GQ, GR, GT, GU, GW, GY, HK, HN, HR, HT, HU, IC, ID, IE, IM, IN, IS, IT, JE, JM, JP, KE, KN, KR, KY, LC, LI, LK, LR, LS, LT, LU, LV, MC, MD, ME, MF, MG, MK, ML, MQ, MS, MT, MU, MW, MX, MY, NA, NC, NE, NF, NG, NI, NL, NO, NZ, PA, PE, PF, PH, PL, PM, PR, PT, PY, RE, RO, RS, RU, RW, SC, SD, SE, SG, SH, SI, SJ, SK, SL, SM, SN, SR, SS, ST, SV, SX, SZ, TC, TD, TG, TO, TT, TZ, UA, UG, US, UY, VA, VC, VE, VG, VI, VU, WF, XK, YT, ZA, ZM, ZW: 12-25
 msgid "Christmas Day"
 msgstr ""
 
@@ -890,7 +922,7 @@ msgid "Chuquisaca Day (substitutes)"
 msgstr ""
 
 #. JP: 09-22 if 09-21 and 09-23 is public holiday
-msgid "Citizens' Holiday"
+msgid "Citizens’ Holiday"
 msgstr ""
 
 #. BR: 01-25
@@ -901,7 +933,7 @@ msgstr ""
 msgid "Civic Holiday"
 msgstr ""
 
-#. CY, GR: orthodox -47
+#. CY, GR: orthodox -48
 msgid "Clean Monday"
 msgstr ""
 
@@ -911,6 +943,14 @@ msgstr ""
 
 #. BO: substitutes 09-14 if sunday then next monday
 msgid "Cochabamba Day (substitutes)"
+msgstr ""
+
+#. CN: chinese 17-01 solarterm
+msgid "Cold Dew"
+msgstr ""
+
+#. VN: vietnamese 3-0-3
+msgid "Cold Food Festival"
 msgstr ""
 
 #. AS, CL, CO, CR, GU, HN, PR, US, UY: 2nd monday in October
@@ -930,7 +970,7 @@ msgid "Commemoration Day"
 msgstr ""
 
 #. US: 2026-02-16
-msgid "Commemoration of America's 250th Birthday"
+msgid "Commemoration of America’s 250th Birthday"
 msgstr ""
 
 #. TR: 05-19
@@ -971,6 +1011,10 @@ msgstr ""
 
 #. US: monday before 05-01
 msgid "Confederate Memorial Day"
+msgstr ""
+
+#. TW: 09-28 and if Saturday then previous Friday if Sunday then next Monday
+msgid "Confucius’ Birthday / Teachers’ Day"
 msgstr ""
 
 #. AD, AI, AM, AZ, CK, DK, DO, FJ, FO, GH, GQ, JP, KR, KY, KZ, MX, NO, PH, PL, RO, SJ, SK, SX, TH, TW, UA, UY, UZ, VU, XK: 03-14
@@ -1021,6 +1065,10 @@ msgstr ""
 msgid "Criação do estado"
 msgstr ""
 
+#. CN: 2nd Saturday in June
+msgid "Cultural and Natural Heritage Day"
+msgstr ""
+
 #. KN: 1st Tuesday in August
 msgid "Culturama Day"
 msgstr ""
@@ -1058,7 +1106,7 @@ msgid "Day after Christmas"
 msgstr ""
 
 #. CK, NZ: 01-02 and if Saturday then next Monday if Monday, Sunday then next Tuesday
-msgid "Day after New Year's Day"
+msgid "Day after New Year’s Day"
 msgstr ""
 
 #. US: friday after 4th thursday in November
@@ -1071,6 +1119,10 @@ msgstr ""
 
 #. CU: 07-27
 msgid "Day after the Commemoration of the Assault of the Moncada garrison"
+msgstr ""
+
+#. TW: 1 day before chinese 01-0-00
+msgid "Day before Chinese New Year’s Eve"
 msgstr ""
 
 #. LK: 04-13
@@ -1190,7 +1242,7 @@ msgid "Day of Restoration of the State of Lithuania"
 msgstr ""
 
 #. RU: 03-18
-msgid "Day of Sevastopol's Return to Russia"
+msgid "Day of Sevastopol’s Return to Russia"
 msgstr ""
 
 #. PL: 08-31 since 2005
@@ -1275,6 +1327,10 @@ msgstr ""
 
 #. AR: 05-25
 msgid "Day of the May Revolution"
+msgstr ""
+
+#. NA: 12-10
+msgid "Day of the Namibian Women and International Human Rights Day"
 msgstr ""
 
 #. MK: 08-02 and if sunday then next monday
@@ -1381,7 +1437,7 @@ msgstr ""
 msgid "Deepavali Festival Day"
 msgstr ""
 
-#. ZW: 2nd tuesday in August
+#. ZW: tuesday after 2nd monday in August
 msgid "Defence Forces Day"
 msgstr ""
 
@@ -1481,7 +1537,7 @@ msgstr ""
 msgid "Dien Bien Phu Victory Day"
 msgstr ""
 
-#. CA, HT, KY: 06-24
+#. BS, CA, HT, KY: 10-12 and if saturday,sunday then next monday prior to 2013
 msgid "Discovery Day"
 msgstr ""
 
@@ -1514,15 +1570,19 @@ msgid "Dr. Martin Luther King Jr./ Civil Rights Day"
 msgstr ""
 
 #. US: 3rd monday in January
-msgid "Dr. Martin Luther King Jr./Robert E. Lee's Birthdays"
+msgid "Dr. Martin Luther King Jr./Robert E. Lee’s Birthdays"
 msgstr ""
 
 #. CN, TW: 2021-06-13
 msgid "Dragon Boat Festival"
 msgstr ""
 
+#. CN: chinese 02-0-02
+msgid "Dragon Head-raising Festival"
+msgstr ""
+
 #. DO: 01-26 if tuesday,wednesday then previous monday if thursday,friday then next monday
-msgid "Duarte's Birthday"
+msgid "Duarte’s Birthday"
 msgstr ""
 
 #. BD: 10-08
@@ -1561,12 +1621,20 @@ msgstr ""
 msgid "Día de la Comunidad de Madrid"
 msgstr ""
 
+#. ES: 10-09
+msgid "Día de la Comunitat Valenciana"
+msgstr ""
+
 #. ES, IC: 12-06
 msgid "Día de la Constitución Española"
 msgstr ""
 
 #. SV: 03-08
 msgid "Día de la Mujer"
+msgstr ""
+
+#. ES: 06-09
+msgid "Día de la Región de Murcia"
 msgstr ""
 
 #. VE: 11-18
@@ -1602,7 +1670,7 @@ msgid "Early May bank holiday (VE day)"
 msgstr ""
 
 #. TW: chinese 02-0-02
-msgid "Earth God's Birthday"
+msgid "Earth God’s Birthday"
 msgstr ""
 
 #. AM: 12-07
@@ -1617,7 +1685,7 @@ msgstr ""
 msgid "Easter Saturday"
 msgstr ""
 
-#. AD, AG, AI, AO, AS, AT, AU, AW, AX, BA, BB, BE, BF, BG, BJ, BL, BQ, BR, BS, BW, BY, BZ, CH, CL, CO, CR, CV, CW, CY, CZ, DE, DK, DM, EC, EE, ES, ET, FI, FJ, FO, FR, GB, GD, GE, GG, GH, GI, GL, GM, GR, GT, GU, HN, HR, HT, HU, IC, IE, IM, IS, IT, JE, JM, KE, KN, KY, LI, LT, LU, LV, MC, MD, ME, MG, MW, NA, NG, NL, NO, NZ, PE, PH, PL, PR, PT, RO, RS, SC, SE, SH, SI, SJ, SK, SM, SR, SV, SX, SZ, TC, TT, TZ, UG, US, UY, VA, VC, VE, VG, VI, XK, ZA, ZW: easter
+#. AD, AG, AI, AO, AS, AT, AU, AW, AX, BA, BB, BE, BF, BG, BJ, BL, BQ, BR, BS, BW, BY, BZ, CH, CL, CO, CR, CV, CW, CY, CZ, DE, DK, DM, EC, EE, ES, ET, FI, FJ, FO, FR, GB, GD, GE, GG, GH, GI, GL, GM, GR, GT, GU, HN, HR, HT, HU, IC, ID, IE, IM, IS, IT, JE, JM, KE, KN, KY, LI, LT, LU, LV, MC, MD, ME, MG, MW, NA, NG, NL, NO, NZ, PE, PH, PL, PR, PT, RO, RS, SC, SE, SH, SI, SJ, SK, SM, SR, SV, SX, SZ, TC, TT, TZ, UG, US, UY, VA, VC, VE, VG, VI, XK, ZA, ZW: easter
 msgid "Easter Sunday"
 msgstr ""
 
@@ -1698,11 +1766,15 @@ msgid "Emancipação política do estado do Paraná"
 msgstr ""
 
 #. JP: 12-23 and if sunday then next monday
-msgid "Emperor's Birthday"
+msgid "Emperor’s Birthday"
 msgstr ""
 
 #. AD: 06-20 since 2026 and prior to 2027
 msgid "Encamp Town Festival"
+msgstr ""
+
+#. CN: chinese 14-01 solarterm
+msgid "End of Heat"
 msgstr ""
 
 #. AE, AL, AZ, BA, BD, BF, BH, BI, BJ, BN, CF, CI, CM, CX, DJ, DZ, EG, EH, ER, ES, ET, GA, GH, GN, GW, HR, ID, IR, KE, KM, LY, MA, ME, MG, MK, ML, MR, MY, NE, PH, PK, RS, RW, SA, SD, SN, SO, SR, SS, TD, TG, TN, TR, TT, TZ, UG, XK: 1 Shawwal P3D
@@ -1745,16 +1817,16 @@ msgstr ""
 msgid "Family Day"
 msgstr ""
 
-#. TW: 02-04
-msgid "Farmer's Day"
-msgstr ""
-
 #. GH: 1st Friday in December since 1988
 msgid "Farmers Day"
 msgstr ""
 
 #. ZM: 1st monday in August
-msgid "Farmers' Day"
+msgid "Farmers’ Day"
+msgstr ""
+
+#. TW: 02-04
+msgid "Farmer’s Day"
 msgstr ""
 
 #. LR: 2nd Friday in April
@@ -1778,7 +1850,7 @@ msgid "Fat Thursday"
 msgstr ""
 
 #. AS, AU, BO, BQ, BR, CA, CW, EE, FI, GB, GG, GI, GT, GU, HN, IE, IM, JE, LT, NF, NI, NL, NO, PL, PR, SJ, SV, TW, US, VI, ZA, ZW: 3rd sunday in June
-msgid "Father's Day"
+msgid "Father’s Day"
 msgstr ""
 
 #. SM: 02-05
@@ -1786,7 +1858,7 @@ msgid "Feast of Saint Agatha"
 msgstr ""
 
 #. MT: 02-10
-msgid "Feast of Saint Paul's Shipwreck in Malta"
+msgid "Feast of Saint Paul’s Shipwreck in Malta"
 msgstr ""
 
 #. IN: 12-03
@@ -1805,12 +1877,12 @@ msgstr ""
 msgid "Feast of the Sacrifice (Eid al-Adha)"
 msgstr ""
 
-#. MA: 07-30
-msgid "Feast of the Throne"
-msgstr ""
-
 #. BO: 02-02
 msgid "Feast of the Virgin of Candelaria"
+msgstr ""
+
+#. CN: 02-07
+msgid "February 7th Memorial Day"
 msgstr ""
 
 #. CH: 3rd sunday after 09-01
@@ -1849,7 +1921,7 @@ msgstr ""
 msgid "Fiji Day"
 msgstr ""
 
-#. ET: 09-27 in non-leap years
+#. ET: julian 09-14 every 4 years since 1901
 msgid "Finding of the True Cross"
 msgstr ""
 
@@ -1858,7 +1930,7 @@ msgid "Firma de los Acuerdos de Paz"
 msgstr ""
 
 #. PL: 03-21
-msgid "First Day of Spring / Truant's Day"
+msgid "First Day of Spring / Truant’s Day"
 msgstr ""
 
 #. IS: thursday after 04-18
@@ -1894,7 +1966,7 @@ msgid "First Philippine Republic Day"
 msgstr ""
 
 #. KZ: 12-01 and if saturday,sunday then next monday since 2012 and prior to 2022
-msgid "First President's Day"
+msgid "First President’s Day"
 msgstr ""
 
 #. NO, SJ: 4th sunday before 12-25
@@ -1910,7 +1982,7 @@ msgid "Flag Day"
 msgstr ""
 
 #. HT: 05-18
-msgid "Flag and Universities' Day"
+msgid "Flag and Universities’ Day"
 msgstr ""
 
 #. AT: 05-04
@@ -1923,6 +1995,14 @@ msgstr ""
 
 #. JP, NF: 02-11
 msgid "Foundation Day"
+msgstr ""
+
+#. EC: 04-12
+msgid "Foundation of Cuenca"
+msgstr ""
+
+#. EC: 07-25
+msgid "Foundation of Guayaquil"
 msgstr ""
 
 #. EC: 12-06
@@ -1965,6 +2045,10 @@ msgstr ""
 msgid "Friday before Pentecost"
 msgstr ""
 
+#. CN: chinese 18-01 solarterm
+msgid "Frost's Descent"
+msgstr ""
+
 #. BR: 07-26
 msgid "Fundação da Cidade de Goiás"
 msgstr ""
@@ -1993,7 +2077,7 @@ msgstr ""
 msgid "Gawai Dayak"
 msgstr ""
 
-#. ER: 09-11 in non-leap years
+#. ER: julian 08-29 every 4 years since 1901
 msgid "Geez New Year"
 msgstr ""
 
@@ -2026,18 +2110,18 @@ msgid "George Washington Day"
 msgstr ""
 
 #. US: 3rd monday in February
-msgid "George Washington's Birthday/Daisy Gatson Bates Day"
+msgid "George Washington/Thomas Jefferson Birthday"
 msgstr ""
 
 #. US: 3rd monday in February
-msgid "George Washington/Thomas Jefferson Birthday"
+msgid "George Washington’s Birthday/Daisy Gatson Bates Day"
 msgstr ""
 
 #. CR: 04-11
 msgid "Gesta Heroica de Juan Santamaría"
 msgstr ""
 
-#. TW, VN: chinese 07-0-15
+#. TW: chinese 07-0-15
 msgid "Ghost Festival"
 msgstr ""
 
@@ -2050,7 +2134,7 @@ msgid "Goa Liberation Day"
 msgstr ""
 
 #. TW: chinese 03-0-15
-msgid "God of Medicine's Birthday"
+msgid "God of Medicine’s Birthday"
 msgstr ""
 
 #. CA: 3rd friday after 08-01
@@ -2061,12 +2145,24 @@ msgstr ""
 msgid "Good Friday"
 msgstr ""
 
+#. CN: chinese 8-01 solarterm
+msgid "Grain Full"
+msgstr ""
+
+#. CN: chinese 6-01 solarterm
+msgid "Grain Rain"
+msgstr ""
+
+#. CN: chinese 9-01 solarterm
+msgid "Grain in Ear"
+msgstr ""
+
 #. PL: 01-22
-msgid "Grandfather's Day"
+msgid "Grandfather’s Day"
 msgstr ""
 
 #. PL: 01-21
-msgid "Grandmother's Day"
+msgid "Grandmother’s Day"
 msgstr ""
 
 #. EE: 2nd sunday in September
@@ -2077,12 +2173,20 @@ msgstr ""
 msgid "Granny March Day"
 msgstr ""
 
+#. VN: 11-18
+msgid "Great National Unity Day"
+msgstr ""
+
 #. FO: easter 26
 msgid "Great Prayer Day"
 msgstr ""
 
 #. PL: 12-27 since 2021
 msgid "Greater Poland Uprising Remebrence Day"
+msgstr ""
+
+#. MA: 11-06
+msgid "Green March Day"
 msgstr ""
 
 #. JP: 04-29 and if sunday then next monday #1
@@ -2118,7 +2222,7 @@ msgid "Gustavus Adolphus Day"
 msgstr ""
 
 #. MC: 11-19 and if sunday then next monday
-msgid "H.S.H. the Sovereign Prince's Day"
+msgid "H.S.H. the Sovereign Prince’s Day"
 msgstr ""
 
 #. AS, CA, GU, NL, PR, SE, US, VI: 10-31 18:00
@@ -2161,15 +2265,11 @@ msgstr ""
 msgid "Heritage Day"
 msgstr ""
 
-#. GW, RW: 01-20
+#. GW, NA, RW: 01-20
 msgid "Heroes Day"
 msgstr ""
 
-#. CV, NA, PY, ZM, ZW: 01-20
-msgid "Heroes' Day"
-msgstr ""
-
-#. MZ: 02-03
+#. CV, MZ, PY, ZM, ZW: 01-20
 msgid "Heroes’ Day"
 msgstr ""
 
@@ -2183,6 +2283,10 @@ msgstr ""
 
 #. IN: 04-15
 msgid "Himachal Day"
+msgstr ""
+
+#. VN: 03-26
+msgid "Ho Chi Minh Communist Youth Union Foundation Anniversary"
 msgstr ""
 
 #. SR: 2019-03-21
@@ -2217,7 +2321,7 @@ msgstr ""
 msgid "Hong Kong Special Administrative Region Establishment Day"
 msgstr ""
 
-#. NA, ZA: 12-10
+#. ZA: 03-21
 msgid "Human Rights Day"
 msgstr ""
 
@@ -2270,7 +2374,7 @@ msgid "Il Full Moon Poya Day"
 msgstr ""
 
 #. IR: 14 Khordad
-msgid "Imam Khomeini's Demise"
+msgid "Imam Khomeini’s Demise"
 msgstr ""
 
 #. AD, AT, BR, CH, CL, CO, ES, GQ, GT, IC, IT, LI, MC, MT, NI, PE, PT, SC, SM, VA, VE: 12-08
@@ -2297,7 +2401,7 @@ msgstr ""
 msgid "Incwala Festival"
 msgstr ""
 
-#. AG, AL, AM, AO, AR, AS, AX, AZ, BA, BB, BF, BG, BI, BO, BR, BS, BY, BZ, CD, CF, CI, CO, CR, CU, CV, DJ, DM, DO, DZ, EE, EH, ER, FI, GA, GD, GE, GH, GM, GN, GQ, GT, GU, GW, GY, HN, HR, HT, ID, IN, JM, KM, KN, KZ, LC, LR, LS, LY, MA, MD, ME, MG, MK, ML, MR, MT, MW, MX, MY, MZ, NA, NE, NG, NI, PA, PE, PH, PK, PL, PR, PY, RW, SC, SD, SL, SO, SR, SS, ST, SV, SZ, TD, TG, TT, TZ, UA, UG, US, UY, UZ, VC, VE, VI, VU, XK, ZM, ZW: 11-01 if saturday,sunday then next monday
+#. AG, AL, AM, AO, AR, AS, AX, AZ, BA, BB, BD, BF, BG, BI, BO, BR, BS, BY, BZ, CD, CF, CI, CO, CR, CU, CV, DJ, DM, DO, DZ, EE, EH, ER, FI, GA, GD, GE, GH, GM, GN, GQ, GT, GU, GW, GY, HN, HR, HT, ID, IN, JM, KM, KN, KZ, LC, LR, LS, LY, MA, MD, ME, MG, MK, ML, MR, MT, MW, MX, MY, MZ, NA, NE, NG, NI, PA, PE, PH, PK, PL, PR, PY, RW, SC, SD, SL, SO, SR, SS, ST, SV, SZ, TD, TG, TT, TZ, UA, UG, US, UY, UZ, VC, VE, VI, VU, XK, ZM, ZW: 11-01 if saturday,sunday then next monday
 msgid "Independence Day"
 msgstr ""
 
@@ -2329,7 +2433,7 @@ msgstr ""
 msgid "Independence of Cuenca"
 msgstr ""
 
-#. EC: 09-10
+#. EC: 10-09
 msgid "Independence of Guayaquil"
 msgstr ""
 
@@ -2349,12 +2453,12 @@ msgstr ""
 msgid "Indigenous Faith Day"
 msgstr ""
 
-#. CL, SR: 06-21 since 2021 prior to 2022
-msgid "Indigenous People's Day"
+#. US: 08-09
+msgid "Indigenous Peoples’ Day"
 msgstr ""
 
-#. US: 08-09
-msgid "Indigenous Peoples' Day"
+#. CL, SR: 06-21 since 2021 prior to 2022
+msgid "Indigenous People’s Day"
 msgstr ""
 
 #. BZ: 10-12 if friday,saturday,sunday then next monday if tuesday,wednesday,thursday then previous monday
@@ -2370,7 +2474,7 @@ msgid "Internal Autonomy Day"
 msgstr ""
 
 #. DE, VN: 09-20
-msgid "International Children's Day"
+msgid "International Children’s Day"
 msgstr ""
 
 #. MK: 09-28
@@ -2390,11 +2494,11 @@ msgid "International Solidarity Day of Azerbaijanis"
 msgstr ""
 
 #. AO: 03-08
-msgid "International Woman's Day"
+msgid "International Woman’s Day"
 msgstr ""
 
 #. AM, AZ, BF, BG, BJ, BY, CN, DE, ER, GE, GT, GW, HR, HU, KZ, MD, MG, NL, NO, PL, RU, SI, SJ, SL, SS, TW, UA, UG, UZ, VN: 03-08
-msgid "International Women's Day"
+msgid "International Women’s Day"
 msgstr ""
 
 #. PK: 11-09
@@ -2417,12 +2521,8 @@ msgstr ""
 msgid "Islander Day"
 msgstr ""
 
-#. AG: 08-01
-msgid "J'Ouvert Morning"
-msgstr ""
-
 #. LR: 03-15
-msgid "J. J. Robert's Day"
+msgid "J. J. Robert’s Day"
 msgstr ""
 
 #. IL: 29 Tamuz if Saturday then next Sunday
@@ -2454,7 +2554,7 @@ msgid "January 3rd"
 msgstr ""
 
 #. US: 1st monday in June
-msgid "Jefferson Davis' birthday"
+msgid "Jefferson Davis’ birthday"
 msgstr ""
 
 #. IL: 28 Iyyar
@@ -2466,19 +2566,27 @@ msgid "John Chilembwe Day"
 msgstr ""
 
 #. PH: 2011-06-19
-msgid "José Rizal's birthday"
+msgid "José Rizal’s birthday"
 msgstr ""
 
 #. NC: 01-01
 msgid "Jour de l'an"
 msgstr ""
 
+#. CN: 11-08
+msgid "Journalists' Day"
+msgstr ""
+
 #. TW: 09-01
-msgid "Journalist' Day"
+msgid "Journalist’ Day"
 msgstr ""
 
 #. CG: 11-28
 msgid "Journée nationale de la République"
+msgstr ""
+
+#. CN: 07-07
+msgid "July 7th Incident Memorial Day"
 msgstr ""
 
 #. MT: 06-07
@@ -2491,6 +2599,10 @@ msgstr ""
 
 #. CH: 06-23
 msgid "Jura Plebiscite"
+msgstr ""
+
+#. AG: 08-01
+msgid "J’Ouvert Morning"
 msgstr ""
 
 #. BB: 1st monday in August
@@ -2521,6 +2633,10 @@ msgstr ""
 msgid "Kashmir Day"
 msgstr ""
 
+#. CY: orthodox 50
+msgid "Kataklysmos"
+msgstr ""
+
 #. ZM: 04-28 since 2022 and if sunday then next monday
 msgid "Kenneth Kaunda Day"
 msgstr ""
@@ -2538,11 +2654,11 @@ msgid "King Bhumibol Adulyadej Memorial Day"
 msgstr ""
 
 #. TH: 12-05
-msgid "King Bhumibol Adulyadej's Birthday"
+msgid "King Bhumibol Adulyadej’s Birthday"
 msgstr ""
 
 #. GB, GG, GI, IM, JE: 2023-05-08
-msgid "King Charles III's Coronation"
+msgid "King Charles III’s Coronation"
 msgstr ""
 
 #. TH: 10-23
@@ -2550,19 +2666,7 @@ msgid "King Chulalongkorn Day"
 msgstr ""
 
 #. LS: 07-17
-msgid "King Letsie III's Birthday"
-msgstr ""
-
-#. AU, NF, NZ, TH: 2nd monday in June #1
-msgid "King's Birthday"
-msgstr ""
-
-#. NL, SX: 04-27 if sunday then previous saturday since 2014
-msgid "King's Day"
-msgstr ""
-
-#. BE: 11-15
-msgid "King's Feast"
+msgid "King Letsie III’s Birthday"
 msgstr ""
 
 #. BQ, NL: 12-15
@@ -2573,12 +2677,24 @@ msgstr ""
 msgid "Kings Day"
 msgstr ""
 
+#. AU, NF, NZ, TH: 2nd monday in June #1
+msgid "King’s Birthday"
+msgstr ""
+
+#. NL, SX: 04-27 if sunday then previous saturday since 2014
+msgid "King’s Day"
+msgstr ""
+
+#. BE: 11-15
+msgid "King’s Feast"
+msgstr ""
+
 #. GD: 09-01
 msgid "Kirani Day"
 msgstr ""
 
 #. VN: vietnamese 12-0-23
-msgid "Kitchen guardians"
+msgid "Kitchen Gods' Day"
 msgstr ""
 
 #. CH: monday after 2nd saturday in September 13:00
@@ -2610,11 +2726,11 @@ msgid "Krishna Janmashtami"
 msgstr ""
 
 #. TW: chinese 05-0-13
-msgid "Kuan Kung's Birthday"
+msgid "Kuan Kung’s Birthday"
 msgstr ""
 
 #. TW: chinese 02-0-19
-msgid "Kuan Yin's Birthday"
+msgid "Kuan Yin’s Birthday"
 msgstr ""
 
 #. RU: 10 Dhu al-Hijjah
@@ -2637,11 +2753,15 @@ msgstr ""
 msgid "La Paz Day (substitutes)"
 msgstr ""
 
+#. CN: chinese 12-0-08
+msgid "Laba Festival"
+msgstr ""
+
 #. JP: 11-23
 msgid "Labor Thanksgiving Day"
 msgstr ""
 
-#. AD, AG, AI, AL, AM, AO, AR, AS, AU, AW, AX, BA, BE, BF, BG, BH, BI, BJ, BL, BM, BO, BQ, BR, BW, BY, BZ, CA, CC, CD, CF, CG, CH, CI, CL, CM, CN, CO, CR, CU, CV, CW, CX, CY, CZ, DE, DJ, DK, DM, DO, DZ, EC, EE, EG, ER, ES, FI, FR, GA, GD, GF, GH, GM, GN, GP, GQ, GR, GT, GU, GW, GY, HK, HN, HR, HT, HU, IC, ID, IN, IS, IT, JM, KE, KM, KN, LC, LI, LT, LU, LV, LY, MA, MC, MD, ME, MF, MG, MK, ML, MQ, MR, MS, MT, MU, MW, MX, MY, NC, NE, NI, NL, NO, NZ, PA, PE, PF, PH, PK, PL, PM, PR, PT, PY, RE, RO, RS, RW, SC, SE, SG, SI, SJ, SK, SM, SN, SO, SR, ST, SV, SX, SZ, TD, TG, TN, TT, TW, TZ, UA, UG, US, UY, VC, VE, VI, VN, VU, WF, XK, YT, ZM, ZW: 05-01
+#. AD, AG, AI, AL, AM, AO, AR, AS, AU, AW, AX, BA, BE, BF, BG, BH, BI, BJ, BL, BM, BO, BQ, BR, BW, BY, BZ, CA, CC, CD, CF, CG, CH, CI, CL, CM, CN, CO, CR, CU, CV, CW, CX, CY, CZ, DE, DJ, DK, DM, DO, DZ, EC, EE, EG, ER, ES, FI, FR, GA, GD, GF, GH, GM, GN, GP, GQ, GR, GT, GU, GW, GY, HK, HN, HR, HT, HU, IC, ID, IN, IS, IT, JM, KE, KM, KN, KR, LC, LI, LT, LU, LV, LY, MA, MC, MD, ME, MF, MG, MK, ML, MQ, MR, MS, MT, MU, MW, MX, MY, NC, NE, NI, NL, NO, NZ, PA, PE, PF, PH, PK, PL, PM, PR, PT, PY, RE, RO, RS, RW, SC, SE, SG, SI, SJ, SK, SM, SN, SO, SR, ST, SV, SX, SZ, TD, TG, TN, TT, TW, TZ, UA, UG, US, UY, VC, VE, VI, VN, VU, WF, XK, YT, ZM, ZW: 05-01
 msgid "Labour Day"
 msgstr ""
 
@@ -2673,7 +2793,11 @@ msgstr ""
 msgid "Landing of the 33 Orientals"
 msgstr ""
 
-#. PH, TW, VN: chinese 01-0-15
+#. BD: 02-21
+msgid "Language Martyrs’ Day"
+msgstr ""
+
+#. CN, PH, TW, VN: chinese 01-0-15
 msgid "Lantern Festival"
 msgstr ""
 
@@ -2698,11 +2822,11 @@ msgid "Late Summer Bank Holiday"
 msgstr ""
 
 #. ME: 15 Shaban
-msgid "Laylat al-Bara'at"
+msgid "Laylat al-Baraʾat"
 msgstr ""
 
 #. AE, BN, DJ, ID, KM, ME, MY, SO: 27 Rajab
-msgid "Laylat al-Mi'raj"
+msgid "Laylat al-Miʿraj"
 msgstr ""
 
 #. CI, GN, ME, NE: 27 Ramadan
@@ -2745,24 +2869,28 @@ msgstr ""
 msgid "Liberty Day"
 msgstr ""
 
+#. US: 3rd monday in February
+msgid "Lincoln/Washington Presidents’ Day"
+msgstr ""
+
 #. US: 02-12
-msgid "Lincoln's Birthday"
+msgid "Lincoln’s Birthday"
 msgstr ""
 
 #. US: 4th friday in November
-msgid "Lincoln's Day"
+msgid "Lincoln’s Day"
 msgstr ""
 
 #. US: 3rd monday in February
-msgid "Lincoln's and Washington's Birthday"
-msgstr ""
-
-#. US: 3rd monday in February
-msgid "Lincoln/Washington Presidents' Day"
+msgid "Lincoln’s and Washington’s Birthday"
 msgstr ""
 
 #. TW: 05-04
 msgid "Literary Day"
+msgstr ""
+
+#. CN: chinese 12-0-23
+msgid "Little New Year"
 msgstr ""
 
 #. CA: 3rd monday after 02-01
@@ -2770,7 +2898,7 @@ msgid "Louis Riel Day"
 msgstr ""
 
 #. BR: 06-12
-msgid "Lovers' Day"
+msgid "Lovers’ Day"
 msgstr ""
 
 #. HK: chinese 01-0-01 not on Sunday
@@ -2833,6 +2961,18 @@ msgstr ""
 msgid "Mahasivarathri Day"
 msgstr ""
 
+#. CN: chinese 24-01 solarterm
+msgid "Major Cold"
+msgstr ""
+
+#. CN: chinese 12-01 solarterm
+msgid "Major Heat"
+msgstr ""
+
+#. CN: chinese 21-01 solarterm
+msgid "Major Snow"
+msgstr ""
+
 #. BS: 01-10 and if saturday,sunday then next monday
 msgid "Majority Rule Day"
 msgstr ""
@@ -2858,7 +2998,7 @@ msgid "Manihiki Gospel Day"
 msgstr ""
 
 #. AS: 07-16
-msgid "Manu'a Cession Day"
+msgid "Manu’a Cession Day"
 msgstr ""
 
 #. KM: 11-12
@@ -2898,10 +3038,6 @@ msgid "Martin Luther King Jr. Day"
 msgstr ""
 
 #. US: 3rd monday in January
-msgid "Martin Luther King's and Robert E. Lee's Birthdays"
-msgstr ""
-
-#. US: 3rd monday in January
 msgid "Martin Luther King, Jr./ Civil Rights Day"
 msgstr ""
 
@@ -2909,12 +3045,12 @@ msgstr ""
 msgid "Martin Luther King, Jr./ Idaho Human Rights Day"
 msgstr ""
 
-#. AT: 11-11
-msgid "Martinstag"
+#. US: 3rd monday in January
+msgid "Martin Luther King’s and Robert E. Lee’s Birthdays"
 msgstr ""
 
-#. UG: 06-03
-msgid "Martyr's Day"
+#. AT: 11-11
+msgid "Martinstag"
 msgstr ""
 
 #. IN: 07-31
@@ -2949,8 +3085,16 @@ msgstr ""
 msgid "Martyrs Day"
 msgstr ""
 
-#. AZ, ER, LY, MG, ML, MW, PA, ST: 01-20
+#. CN: 09-30
 msgid "Martyrs' Day"
+msgstr ""
+
+#. AZ, ER, LY, MG, ML, MW, PA, ST: 01-20
+msgid "Martyrs’ Day"
+msgstr ""
+
+#. UG: 06-03
+msgid "Martyr’s Day"
 msgstr ""
 
 #. KE: 10-20 and if sunday then next monday
@@ -2962,7 +3106,7 @@ msgid "Matariki"
 msgstr ""
 
 #. TW: chinese 03-0-23
-msgid "Matsu's Birthday"
+msgid "Matsu’s Birthday"
 msgstr ""
 
 #. TZ: 12 Rabi al-awwal
@@ -2985,8 +3129,16 @@ msgstr ""
 msgid "May 20 Revolution"
 msgstr ""
 
-#. AU, BB, GI: 1st monday in May
+#. CN: 05-30
+msgid "May 30th Movement Memorial Day"
+msgstr ""
+
+#. AU, BB, BD, GI: 1st monday in May
 msgid "May Day"
+msgstr ""
+
+#. KE: 10-10 and if sunday then next monday
+msgid "Mazingira Day"
 msgstr ""
 
 #. IN: 01-31
@@ -2994,7 +3146,7 @@ msgid "Me-Dam-Me-Phi"
 msgstr ""
 
 #. MY: 08-24
-msgid "Melaka State Governor's Birthday"
+msgid "Melaka State Governor’s Birthday"
 msgstr ""
 
 #. AU: 1st tuesday in November
@@ -3022,10 +3174,10 @@ msgid "Memorial Day of the Republic"
 msgstr ""
 
 #. PL: 03-10
-msgid "Men's Day"
+msgid "Men’s Day"
 msgstr ""
 
-#. ER: 09-27 in non-leap years
+#. ER: julian 09-14 every 4 years since 1901
 msgid "Meskel"
 msgstr ""
 
@@ -3054,11 +3206,23 @@ msgid "Midsummer Eve"
 msgstr ""
 
 #. LK: 08-26
-msgid "Milad-Un-Nabi (Holy Prophet's Birthday)"
+msgid "Milad-Un-Nabi (Holy Prophet’s Birthday)"
 msgstr ""
 
 #. IL: 21 Nisan
 msgid "Mimouna, Seventh day of Passover"
+msgstr ""
+
+#. CN: chinese 23-01 solarterm
+msgid "Minor Cold"
+msgstr ""
+
+#. CN: chinese 11-01 solarterm
+msgid "Minor Heat"
+msgstr ""
+
+#. CN: chinese 20-01 solarterm
+msgid "Minor Snow"
 msgstr ""
 
 #. PF: 03-05
@@ -3069,7 +3233,7 @@ msgstr ""
 msgid "Mitiaro Gospel Day"
 msgstr ""
 
-#. KE: 10-10 and if sunday then next monday
+#. KE: 10-10 and if sunday then next monday #1
 msgid "Moi Day"
 msgstr ""
 
@@ -3093,16 +3257,20 @@ msgstr ""
 msgid "Mother Teresa Day"
 msgstr ""
 
-#. AL, AM, AO, AS, AT, AU, BE, BL, BO, BQ, BR, BS, BW, CA, CH, CR, CW, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GE, GF, GG, GI, GP, GR, GT, GU, HN, HR, HU, IC, IE, IM, IS, IT, JE, LI, LT, LV, MF, MQ, MW, MX, MZ, NC, NF, NI, NL, NO, PA, PF, PL, PM, PR, PT, RE, RO, SE, SJ, SK, SM, SS, SV, TW, US, VI, WF, YT, ZA, ZW: 03-08
-msgid "Mother's Day"
-msgstr ""
-
 #. AM: 04-07
 msgid "Motherhood and Beauty Day"
 msgstr ""
 
+#. AL, AM, AO, AS, AT, AU, BE, BL, BO, BQ, BR, BS, BW, CA, CH, CR, CW, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GE, GF, GG, GI, GP, GR, GT, GU, HN, HR, HU, IC, IE, IM, IS, IT, JE, LI, LT, LV, MF, MQ, MW, MX, MZ, NC, NF, NI, NL, NO, PA, PF, PL, PM, PR, PT, RE, RO, SE, SJ, SK, SM, SS, SV, TW, US, VI, WF, YT, ZA, ZW: 03-08
+msgid "Mother’s Day"
+msgstr ""
+
 #. JP: substitutes 08-11 and if sunday then next monday
 msgid "Mountain Day"
+msgstr ""
+
+#. BD: bengali-revised 12-3
+msgid "Mujib’s Birthday & Children’s Day"
 msgstr ""
 
 #. BR: 10-03
@@ -3161,6 +3329,10 @@ msgstr ""
 msgid "National Census 2022"
 msgstr ""
 
+#. CN: 12-04
+msgid "National Constitution Day"
+msgstr ""
+
 #. PL: 03-01 since 2011
 msgid "National Cursed Soldiers Remembrance Day"
 msgstr ""
@@ -3169,12 +3341,16 @@ msgstr ""
 msgid "National Day"
 msgstr ""
 
-#. TW: 10-10 and if Sunday then next Monday
+#. TW: 10-10 and if Saturday then previous Friday if Sunday then next Monday
 msgid "National Day / Double Tenth Day"
 msgstr ""
 
 #. IT: 2011-03-17
 msgid "National Day 2011"
+msgstr ""
+
+#. CN: 3rd Sunday in May
+msgid "National Day for Helping the Disabled"
 msgstr ""
 
 #. CA: 09-30 since 2021
@@ -3213,12 +3389,24 @@ msgstr ""
 msgid "National Day of Thanksgiving"
 msgstr ""
 
-#. VN: 12-22
-msgid "National Defence Day"
-msgstr ""
-
 #. HU: 05-21
 msgid "National Defense Day"
+msgstr ""
+
+#. CN: 3rd Saturday in September
+msgid "National Defense Education Day"
+msgstr ""
+
+#. CN: 05-12 #1
+msgid "National Disaster Prevention and Reduction Day"
+msgstr ""
+
+#. CN: 08-15
+msgid "National Ecology Day"
+msgstr ""
+
+#. CN: 08-08
+msgid "National Fitness Day"
 msgstr ""
 
 #. AR, EE, SZ: 06-20 #1
@@ -3257,8 +3445,8 @@ msgstr ""
 msgid "National Heroes and Heroines Day"
 msgstr ""
 
-#. BS, KN, PH, TC: 10-12 and if saturday,sunday then next monday
-msgid "National Heroes' Day"
+#. BS, KN, PH, TC: 2nd monday in October since 2013
+msgid "National Heroes’ Day"
 msgstr ""
 
 #. VC: 03-14 and if Sunday then next Monday
@@ -3281,16 +3469,24 @@ msgstr ""
 msgid "National Indigenous Peoples Day"
 msgstr ""
 
+#. CN: 06-25
+msgid "National Land Day"
+msgstr ""
+
 #. MD: 08-31
 msgid "National Language Day"
 msgstr ""
 
-#. PA: 12-20 and if sunday then next monday
+#. CN: 12-13
+msgid "National Memorial Day for Nanjing Massacre Victims"
+msgstr ""
+
+#. BD, PA: bengali-revised 4-31
 msgid "National Mourning Day"
 msgstr ""
 
 #. CA: monday before 05-25
-msgid "National Patriots' Day"
+msgid "National Patriots’ Day"
 msgstr ""
 
 #. CI: 11-15 since 1996
@@ -3301,6 +3497,10 @@ msgstr ""
 msgid "National Police Day"
 msgstr ""
 
+#. CN: 10-17
+msgid "National Poverty Relief Day"
+msgstr ""
+
 #. AZ: 11-17
 msgid "National Revival Day"
 msgstr ""
@@ -3309,8 +3509,24 @@ msgstr ""
 msgid "National Salvation Day"
 msgstr ""
 
+#. CN: 05-30 #1
+msgid "National Science and Technology Workers' Day"
+msgstr ""
+
+#. CN: 04-15
+msgid "National Security Education Day"
+msgstr ""
+
 #. TR: 04-23
-msgid "National Sovereignty and Children's Day"
+msgid "National Sovereignty and Children’s Day"
+msgstr ""
+
+#. CN: 12-02
+msgid "National Traffic Safety Day"
+msgstr ""
+
+#. CN: 03-12
+msgid "National Tree Planting Day"
 msgstr ""
 
 #. LR: 05-14
@@ -3330,7 +3546,7 @@ msgid "National Warsaw Uprising Remembrance Day"
 msgstr ""
 
 #. ZA: 08-09
-msgid "National Women's Day"
+msgid "National Women’s Day"
 msgstr ""
 
 #. NG, TC: 11-01 since 2020
@@ -3358,7 +3574,7 @@ msgid "Native Language Day"
 msgstr ""
 
 #. CL: 08-20
-msgid "Nativity of Liberator Bernardo O'Higgins"
+msgid "Nativity of Liberator Bernardo O’Higgins"
 msgstr ""
 
 #. NL: 12-15 if sunday then next monday since 2008
@@ -3410,19 +3626,19 @@ msgid "New Year Holiday"
 msgstr ""
 
 #. AD, AE, AG, AI, AL, AM, AO, AR, AS, AT, AU, AW, AX, AZ, BA, BB, BE, BF, BG, BH, BI, BJ, BL, BM, BN, BO, BQ, BR, BS, BW, BY, BZ, CA, CC, CD, CF, CG, CH, CI, CK, CL, CM, CN, CO, CR, CV, CW, CX, CY, CZ, DE, DJ, DK, DM, DO, DZ, EC, EE, ER, ES, ET, FI, FJ, FO, FR, GA, GB, GD, GE, GF, GG, GH, GI, GL, GM, GN, GP, GQ, GR, GT, GU, GW, GY, HN, HR, HU, IC, ID, IE, IM, IN, IS, IT, JE, JM, JP, KE, KM, KN, KR, KY, KZ, LC, LI, LK, LR, LS, LT, LU, LV, MA, MC, MD, ME, MF, MG, MK, ML, MQ, MR, MS, MT, MU, MW, MX, MY, MZ, NA, NE, NF, NG, NI, NL, NO, NZ, PA, PE, PF, PH, PL, PM, PR, PT, PY, RE, RO, RS, RU, RW, SC, SE, SG, SH, SI, SJ, SK, SL, SM, SN, SO, SR, SS, ST, SV, SX, SZ, TC, TD, TG, TH, TN, TO, TR, TT, TZ, UG, US, UY, UZ, VC, VE, VG, VI, VN, VU, WF, XK, YT, ZA, ZM, ZW: 01-01
-msgid "New Year's Day"
+msgid "New Year’s Day"
 msgstr ""
 
 #. BO: substitutes 01-01 if sunday then next monday
-msgid "New Year's Day (substitutes)"
+msgid "New Year’s Day (substitutes)"
 msgstr ""
 
 #. AM, AR, AS, AT, AU, AX, BR, CH, CL, CW, DE, EC, FI, FO, GT, GU, HU, IS, JP, LI, LV, NG, NI, NL, NO, PH, PL, PR, PT, PY, SE, SJ, SM, SS, TH, US, UY, VA, VE, VI: 12-31
-msgid "New Year's Eve"
+msgid "New Year’s Eve"
 msgstr ""
 
 #. BW: 01-02
-msgid "New Year's Holiday"
+msgid "New Year’s Holiday"
 msgstr ""
 
 #. LK: 08-27
@@ -3509,6 +3725,10 @@ msgstr ""
 msgid "Nunavut Day"
 msgstr ""
 
+#. CN: 05-12
+msgid "Nurses' Day"
+msgstr ""
+
 #. BN: 17 Ramadan
 msgid "Nuzul Al-Quran"
 msgstr ""
@@ -3554,7 +3774,7 @@ msgid "Opium Suppression Movement Day"
 msgstr ""
 
 #. CA: 07-12
-msgid "Orangemen's Day"
+msgid "Orangemen’s Day"
 msgstr ""
 
 #. BA, ER, GE, HR, KZ, MD, MK, RS, UA, XK: julian 12-25
@@ -3591,6 +3811,10 @@ msgstr ""
 
 #. BO: substitutes 02-10 if sunday then next monday
 msgid "Oruro Day (substitutes)"
+msgstr ""
+
+#. MA: 08-14
+msgid "Oued Ed-Dahab Day"
 msgstr ""
 
 #. DO: 01-21
@@ -3654,7 +3878,7 @@ msgid "Pando Day (substitutes)"
 msgstr ""
 
 #. CD: 08-01 and if sunday then next monday
-msgid "Parents' Day"
+msgid "Parents’ Day"
 msgstr ""
 
 #. IL: 15 Nisan
@@ -3666,7 +3890,7 @@ msgid "Passover (intermediate days)"
 msgstr ""
 
 #. IN, US: 08-13
-msgid "Patriots' Day"
+msgid "Patriots’ Day"
 msgstr ""
 
 #. SS: 01-09
@@ -3681,7 +3905,7 @@ msgstr ""
 msgid "Peace Day in the Chechen Republic"
 msgstr ""
 
-#. TW: 02-28 and if Sunday then next Monday
+#. TW: 02-28 and if Saturday then previous Friday if Sunday then next Monday
 msgid "Peace Memorial Day"
 msgstr ""
 
@@ -3690,7 +3914,7 @@ msgid "Peace and Reconciliation Day"
 msgstr ""
 
 #. MY: 2nd Saturday in July
-msgid "Penang State Governor's Birthday"
+msgid "Penang State Governor’s Birthday"
 msgstr ""
 
 #. CK: 05-13 and if Saturday, Sunday then next Monday
@@ -3701,12 +3925,12 @@ msgstr ""
 msgid "Pentecost"
 msgstr ""
 
-#. KZ: 05-01 and if saturday,sunday then next monday
-msgid "People's Unity Day"
-msgstr ""
-
 #. BJ: 02-28
 msgid "People’s Sovereignty Day"
+msgstr ""
+
+#. KZ: 05-01 and if saturday,sunday then next monday
+msgid "People’s Unity Day"
 msgstr ""
 
 #. PE: 07-23 since 2023
@@ -3774,11 +3998,7 @@ msgid "Pre-Christmas holidays"
 msgstr ""
 
 #. VN: 05-19
-msgid "President Ho Chi Minh's Birthday"
-msgstr ""
-
-#. GQ, US, VI: 06-05 and if sunday then next monday
-msgid "President's Day"
+msgid "President Ho Chi Minh’s Birthday"
 msgstr ""
 
 #. SG: 2023-09-1
@@ -3794,10 +4014,10 @@ msgid "Presidents Day"
 msgstr ""
 
 #. US: 3rd monday in February
-msgid "Presidents' Day"
+msgid "Presidents’ Day"
 msgstr ""
 
-#. BW: 3rd monday in July
+#. BW, GQ, US, VI: 3rd monday in July
 msgid "President’s Day"
 msgstr ""
 
@@ -3829,12 +4049,16 @@ msgstr ""
 msgid "Prince Jonah Kuhio Kalanianaole Day"
 msgstr ""
 
-#. NL: 3rd tuesday in September
-msgid "Prince's Day"
-msgstr ""
-
 #. NL: 08-31 since 1885 and prior to 1891
 msgid "Princess Day"
+msgstr ""
+
+#. NL: 3rd tuesday in September
+msgid "Prince’s Day"
+msgstr ""
+
+#. MA: 01-11
+msgid "Proclamation of Independence Day"
 msgstr ""
 
 #. BF, TD: 12-11
@@ -3846,7 +4070,7 @@ msgid "Proclamação da República Rio-Grandense"
 msgstr ""
 
 #. RU: 07-12
-msgid "Prokhorovka Field Day - Russia's Third Military Field"
+msgid "Prokhorovka Field Day - Russia’s Third Military Field"
 msgstr ""
 
 #. NZ: 01-29 if tuesday,wednesday,thursday then previous monday if friday,saturday,sunday then next monday
@@ -3866,7 +4090,7 @@ msgid "Pukapuka Gospel Day"
 msgstr ""
 
 #. HN: 06-11
-msgid "Pupil's Day"
+msgid "Pupil’s Day"
 msgstr ""
 
 #. IL: 14 AdarII P2D
@@ -3877,7 +4101,7 @@ msgstr ""
 msgid "Qingming Festival"
 msgstr ""
 
-#. TW: chinese 07-0-07
+#. CN, TW: chinese 07-0-07
 msgid "Qixi Festival"
 msgstr ""
 
@@ -3886,23 +4110,23 @@ msgid "Quaid-e-Azam Day"
 msgstr ""
 
 #. GB, GG, GI, IM, JE: 2022-09-19
-msgid "Queen Elizabeth's Funeral Day"
+msgid "Queen Elizabeth’s Funeral Day"
 msgstr ""
 
 #. TH: 06-03
-msgid "Queen Suthida's Birthday"
+msgid "Queen Suthida’s Birthday"
 msgstr ""
 
 #. AU, CK, GI, KY, NF, NZ, SH, TC: 2nd monday in June
-msgid "Queen's Birthday"
+msgid "Queen’s Birthday"
 msgstr ""
 
 #. MS: 2nd Monday after 06-02
-msgid "Queen's Birthday Celebration"
+msgid "Queen’s Birthday Celebration"
 msgstr ""
 
 #. NL: 04-30 if sunday then next monday since 1949 and prior to 1980
-msgid "Queen's Day"
+msgid "Queen’s Day"
 msgstr ""
 
 #. GB, GG, GI, IM, JE: 2012-06-05
@@ -3937,8 +4161,12 @@ msgstr ""
 msgid "Radonitsa - Day of Special Remembrance of the Departed"
 msgstr ""
 
+#. CN: chinese 2-01 solarterm
+msgid "Rain Water"
+msgstr ""
+
 #. MY: 07-17
-msgid "Raja of Perlis's Birthday"
+msgid "Raja of Perlis’s Birthday"
 msgstr ""
 
 #. CK: 08-15 and if Saturday, Sunday then next Monday
@@ -4066,14 +4294,14 @@ msgid "Return of Primorska to the Motherland"
 msgstr ""
 
 #. BG: 11-01
-msgid "Revival Leaders' Day"
+msgid "Revival Leaders’ Day"
 msgstr ""
 
 #. IR: 15 Khordad
 msgid "Revolt of Khordad 15"
 msgstr ""
 
-#. DZ, EG, ER, GM, GT, LY, MK, MX, NI, SD: 11-01
+#. DZ, EG, ER, GM, GT, LY, MA, MK, MX, NI, SD: 11-01
 msgid "Revolution Day"
 msgstr ""
 
@@ -4097,12 +4325,12 @@ msgstr ""
 msgid "Rizal Day"
 msgstr ""
 
-#. US: friday after 4th thursday in November #1
-msgid "Robert E. Lee's Birthday"
-msgstr ""
-
 #. US: 3rd monday in January
 msgid "Robert E. Lee/Martin Luther King Birthday"
+msgstr ""
+
+#. US: friday after 4th thursday in November #1
+msgid "Robert E. Lee’s Birthday"
 msgstr ""
 
 #. ME: 1 Tishrei
@@ -4150,7 +4378,7 @@ msgid "Saba Saba Day"
 msgstr ""
 
 #. MY: 1st Saturday in October
-msgid "Sabah State Governor's Birthday"
+msgid "Sabah State Governor’s Birthday"
 msgstr ""
 
 #. CO: easter 71
@@ -4182,7 +4410,7 @@ msgid "Saint Clement of Ohrid Day"
 msgstr ""
 
 #. MC: 01-27 and if sunday then next monday
-msgid "Saint Devota's Day"
+msgid "Saint Devota’s Day"
 msgstr ""
 
 #. HR: 05-07
@@ -4194,7 +4422,7 @@ msgid "Saint George - Name day of the Holy Father"
 msgstr ""
 
 #. CA, GE: 04-23
-msgid "Saint George's Day"
+msgid "Saint George’s Day"
 msgstr ""
 
 #. SH: 05-21
@@ -4210,7 +4438,7 @@ msgid "Saint John the Baptist"
 msgstr ""
 
 #. BR: 06-24
-msgid "Saint John's Day"
+msgid "Saint John’s Day"
 msgstr ""
 
 #. AT, CH, CO, ES, IC, LI, MT, VA, VE: 03-19
@@ -4226,7 +4454,7 @@ msgid "Saint Joseph the Worker"
 msgstr ""
 
 #. SE: 01-13
-msgid "Saint Knut's Day"
+msgid "Saint Knut’s Day"
 msgstr ""
 
 #. CL: 08-10
@@ -4234,7 +4462,7 @@ msgid "Saint Lawrence"
 msgstr ""
 
 #. SE: 12-13
-msgid "Saint Lucy's Day"
+msgid "Saint Lucy’s Day"
 msgstr ""
 
 #. DE, NL: 11-11
@@ -4242,11 +4470,11 @@ msgid "Saint Martin"
 msgstr ""
 
 #. SE: 11-11
-msgid "Saint Martin's Day"
+msgid "Saint Martin’s Day"
 msgstr ""
 
 #. GE: 08-28
-msgid "Saint Mary's Day"
+msgid "Saint Mary’s Day"
 msgstr ""
 
 #. BE, HU, PL: 12-06
@@ -4262,7 +4490,7 @@ msgid "Saint Nicholas of Flüe"
 msgstr ""
 
 #. CA, MS: 03-17
-msgid "Saint Patrick's Day"
+msgid "Saint Patrick’s Day"
 msgstr ""
 
 #. WF: 04-28
@@ -4282,7 +4510,7 @@ msgid "Saint Sava Day"
 msgstr ""
 
 #. HU: 08-20
-msgid "Saint Stephen's Day"
+msgid "Saint Stephen’s Day"
 msgstr ""
 
 #. RS: julian 06-15
@@ -4373,6 +4601,10 @@ msgstr ""
 msgid "Santa Rosa de Lima"
 msgstr ""
 
+#. ES: 2019-07-25
+msgid "Santiago Apóstol"
+msgstr ""
+
 #. GT: 08-04
 msgid "Santo Domingo de Guzmán"
 msgstr ""
@@ -4382,7 +4614,7 @@ msgid "Sarawak Independence Day"
 msgstr ""
 
 #. MY: 2nd Saturday in October
-msgid "Sarawak State Governor's Birthday"
+msgid "Sarawak State Governor’s Birthday"
 msgstr ""
 
 #. IN: 10-31
@@ -4394,7 +4626,7 @@ msgid "Saskatchewan Day"
 msgstr ""
 
 #. LC: 01-02
-msgid "Second New Year's Day"
+msgid "Second New Year’s Day"
 msgstr ""
 
 #. NO, SJ: 3rd sunday before 12-25
@@ -4413,6 +4645,10 @@ msgstr ""
 msgid "Separation Day (from Columbia)"
 msgstr ""
 
+#. CN: 09-18
+msgid "September 18th Incident Memorial Day"
+msgstr ""
+
 #. US: friday before 1st monday before 06-01 since 2009 and prior to 2016
 msgid "Service Reduction Day"
 msgstr ""
@@ -4429,8 +4665,12 @@ msgstr ""
 msgid "Seventeenth of Tamuz, fast"
 msgstr ""
 
+#. VN: vietnamese 7-0-15
+msgid "Seventh Lunar Month Full Moon / Vu Lan Festival"
+msgstr ""
+
 #. US: monday before April
-msgid "Seward's Day"
+msgid "Seward’s Day"
 msgstr ""
 
 #. RU: 2024-02-10
@@ -4447,6 +4687,10 @@ msgstr ""
 
 #. EG: orthodox 1
 msgid "Sham El Nessim"
+msgstr ""
+
+#. CN: chinese 03-0-03
+msgid "Shangsi Festival"
 msgstr ""
 
 #. IL: 6 Sivan
@@ -4502,7 +4746,7 @@ msgid "Slovenian Sports Day"
 msgstr ""
 
 #. HN, SV: 10-03
-msgid "Soldier's Day"
+msgid "Soldier’s Day"
 msgstr ""
 
 #. VA: 01-01
@@ -4510,7 +4754,7 @@ msgid "Solemnity of Mary, Mother of God"
 msgstr ""
 
 #. BM: friday before 08-05
-msgid "Somers' Day"
+msgid "Somers’ Day"
 msgstr ""
 
 #. TH: 04-14
@@ -4537,6 +4781,14 @@ msgstr ""
 msgid "Sprengidagur"
 msgstr ""
 
+#. JE: 1st monday before 06-01
+msgid "Spring Bank Holiday"
+msgstr ""
+
+#. CN: chinese 4-01 solarterm
+msgid "Spring Equinox"
+msgstr ""
+
 #. JP: substitutes march equinox in +09:00 and if sunday then next monday
 msgid "Spring Equinox Day"
 msgstr ""
@@ -4549,20 +4801,16 @@ msgstr ""
 msgid "Spring and Labour Day"
 msgstr ""
 
-#. GB, GG, GI, IM, JE: 1st monday before 06-01
+#. GB, GG, GI, IM: 1st monday before 06-01
 msgid "Spring bank holiday"
 msgstr ""
 
-#. RO: 11-30
-msgid "St Andrew's Day"
-msgstr ""
-
-#. GB: 11-30
+#. GB, RO: 11-30
 msgid "St Andrew’s Day"
 msgstr ""
 
 #. NL: 12-05
-msgid "St Nicholas' Eve"
+msgid "St Nicholas’ Eve"
 msgstr ""
 
 #. GB: 03-17
@@ -4570,7 +4818,7 @@ msgid "St Patrick’s Day"
 msgstr ""
 
 #. IS: 12-23
-msgid "St Þorlákur's Day"
+msgid "St Þorlákur’s Day"
 msgstr ""
 
 #. IE: 02-01 if Tuesday,Wednesday,Thursday,Saturday,Sunday then next Monday since 2023
@@ -4578,11 +4826,11 @@ msgid "St. Brigid’s Day"
 msgstr ""
 
 #. BZ: 09-10 if sunday then next monday
-msgid "St. George's Caye Day"
+msgid "St. George’s Caye Day"
 msgstr ""
 
 #. BG, SI: 05-06
-msgid "St. George's Day"
+msgid "St. George’s Day"
 msgstr ""
 
 #. VA: 12-27
@@ -4590,22 +4838,18 @@ msgid "St. John"
 msgstr ""
 
 #. LT: 06-24
-msgid "St. John's Day"
+msgid "St. John’s Day"
 msgstr ""
 
 #. SI: 11-11
-msgid "St. Martin's Day"
+msgid "St. Martin’s Day"
 msgstr ""
 
 #. AW, BQ: 12-05
-msgid "St. Nicholas' Eve"
+msgid "St. Nicholas’ Eve"
 msgstr ""
 
-#. US: 03-17
-msgid "St. Patrick's Day"
-msgstr ""
-
-#. CA, IE: 03-17
+#. CA, IE, US: 03-17
 msgid "St. Patrick’s Day"
 msgstr ""
 
@@ -4630,15 +4874,35 @@ msgid "St. Wenceslas Day (Czech Statehood Day)"
 msgstr ""
 
 #. FO: 07-29
-msgid "St.Olav's Day"
+msgid "St.Olav’s Day"
 msgstr ""
 
 #. FO: 07-28 12:00 if sunday then 00:00
-msgid "St.Olav's Eve"
+msgid "St.Olav’s Eve"
 msgstr ""
 
 #. AT, LI: 05-01
 msgid "Staatsfeiertag"
+msgstr ""
+
+#. CN: chinese 13-01 solarterm
+msgid "Start of Autumn"
+msgstr ""
+
+#. CN: chinese 1-01 solarterm
+msgid "Start of Spring"
+msgstr ""
+
+#. CN: chinese 7-01 solarterm
+msgid "Start of Summer"
+msgstr ""
+
+#. VN: vietnamese 5-01 solarterm
+msgid "Start of Thanh Minh Solar Term"
+msgstr ""
+
+#. CN: chinese 19-01 solarterm
+msgid "Start of Winter"
 msgstr ""
 
 #. IN: 05-16
@@ -4670,43 +4934,43 @@ msgid "Struggle for Freedom and Democracy Day"
 msgstr ""
 
 #. BO: 09-21
-msgid "Student's Day"
+msgid "Student’s Day"
 msgstr ""
 
 #. AL: 03-22 and if saturday,sunday then next monday
-msgid "Sultan Nevruz's Day"
+msgid "Sultan Nevruz’s Day"
 msgstr ""
 
 #. MY: 03-23
-msgid "Sultan of Johor's Birthday"
+msgid "Sultan of Johor’s Birthday"
 msgstr ""
 
 #. MY: 3rd Sunday in June
-msgid "Sultan of Kedah's Birthday"
+msgid "Sultan of Kedah’s Birthday"
 msgstr ""
 
 #. MY: 11-11
-msgid "Sultan of Kelantan's Birthday"
+msgid "Sultan of Kelantan’s Birthday"
 msgstr ""
 
 #. MY: 07-30
-msgid "Sultan of Pahang's Birthday"
+msgid "Sultan of Pahang’s Birthday"
 msgstr ""
 
 #. MY: 1st Friday in November
-msgid "Sultan of Perak's Birthday"
+msgid "Sultan of Perak’s Birthday"
 msgstr ""
 
 #. MY: 12-11
-msgid "Sultan of Selangor's Birthday"
+msgid "Sultan of Selangor’s Birthday"
 msgstr ""
 
 #. MY: 04-26
-msgid "Sultan of Terengganu's Birthday"
+msgid "Sultan of Terengganu’s Birthday"
 msgstr ""
 
 #. BN: 07-15
-msgid "Sultan's Birthday"
+msgid "Sultan’s Birthday"
 msgstr ""
 
 #. JE: 1st monday before 09-01
@@ -4715,6 +4979,10 @@ msgstr ""
 
 #. AL: 03-14 and if saturday,sunday then next monday
 msgid "Summer Day"
+msgstr ""
+
+#. CN: chinese 10-01 solarterm
+msgid "Summer Solstice"
 msgstr ""
 
 #. GB: 1st monday before 09-01
@@ -4726,7 +4994,7 @@ msgid "Summer holiday"
 msgstr ""
 
 #. TW: 11-12
-msgid "Sun Yat-sen's Birthday"
+msgid "Sun Yat-sen’s Birthday"
 msgstr ""
 
 #. US: 02-15
@@ -4769,6 +5037,10 @@ msgstr ""
 msgid "Taiwan Retrocession Day"
 msgstr ""
 
+#. TW: 10-25 and if Saturday then previous Friday if Sunday then next Monday
+msgid "Taiwan Retrocession and Guningtou Victory Day"
+msgstr ""
+
 #. LK: 01-15
 msgid "Tamil Thai Pongal Day"
 msgstr ""
@@ -4789,16 +5061,20 @@ msgstr ""
 msgid "Tax Day"
 msgstr ""
 
-#. AL, BO, GT, HN, PY, VE: 03-07
-msgid "Teacher's Day"
-msgstr ""
-
 #. UZ: 10-01 and if saturday,sunday then next monday
 msgid "Teachers and Mentors Day"
 msgstr ""
 
-#. TW: 09-28
+#. CN: 09-10
 msgid "Teachers' Day"
+msgstr ""
+
+#. TW: 09-28
+msgid "Teachers’ Day"
+msgstr ""
+
+#. AL, BO, GT, HN, PY, VE: 03-07
+msgid "Teacher’s Day"
 msgstr ""
 
 #. IN: 06-02
@@ -4874,11 +5150,11 @@ msgid "The Feast of San Marino and the Republic"
 msgstr ""
 
 #. TH: 08-12
-msgid "The Queen Mother's Birthday"
+msgid "The Queen Mother’s Birthday"
 msgstr ""
 
 #. IS: 1st sunday in June
-msgid "The Seamen's Day"
+msgid "The Seamen’s Day"
 msgstr ""
 
 #. HK: substitutes chinese 04-0-08 if Sunday then next Monday
@@ -4937,10 +5213,6 @@ msgstr ""
 msgid "The first weekday after Christmas Day"
 msgstr ""
 
-#. TW: chinese 01-0-04
-msgid "The forth day of the Chinese New Year"
-msgstr ""
-
 #. HK: substitutes chinese 01-0-03 if Sunday then next Monday
 msgid "The fourth day of Lunar New Year"
 msgstr ""
@@ -4981,15 +5253,19 @@ msgstr ""
 msgid "Three Kings Day"
 msgstr ""
 
+#. MA: 07-30
+msgid "Throne Day"
+msgstr ""
+
 #. BR: 04-21
-msgid "Tiradentes' Day"
+msgid "Tiradentes’ Day"
 msgstr ""
 
 #. IL: 9 Av if Saturday then next Sunday
-msgid "Tisha B'Av, fast"
+msgid "Tisha BʾAv, fast"
 msgstr ""
 
-#. TW: chinese 5-01 solarterm and if Sunday then next Monday
+#. TW: chinese 5-01 solarterm and if Saturday then previous Thursday if Sunday then next Monday
 msgid "Tomb Sweeping Day"
 msgstr ""
 
@@ -5022,7 +5298,7 @@ msgid "Transfer Day"
 msgstr ""
 
 #. AM: 2nd saturday in October
-msgid "Translator's Day"
+msgid "Translator’s Day"
 msgstr ""
 
 #. RU: orthodox 50
@@ -5041,12 +5317,12 @@ msgstr ""
 msgid "Tsagan Sar"
 msgstr ""
 
-#. IL: 15 Av
-msgid "Tu B'Av (Fifteenth of Av)"
-msgstr ""
-
 #. IL: 15 Shvat
 msgid "Tu Bishvat (Arbor Day)"
+msgstr ""
+
+#. IL: 15 Av
+msgid "Tu BʾAv (Fifteenth of Av)"
 msgstr ""
 
 #. HK: chinese 05-0-05 not on Sunday
@@ -5101,7 +5377,7 @@ msgstr ""
 msgid "Union Dissolution Day"
 msgstr ""
 
-#. BI, RU, ZM, ZW: 02-05
+#. BI, MA, RU, ZM, ZW: 02-05
 msgid "Unity Day"
 msgstr ""
 
@@ -5122,7 +5398,7 @@ msgid "Vaisakhi"
 msgstr ""
 
 #. AS, BE, CA, DE, GU, NL, NO, PL, PR, SJ, US, VI: 02-14
-msgid "Valentine's Day"
+msgid "Valentine’s Day"
 msgstr ""
 
 #. LK: 10-25
@@ -5146,7 +5422,7 @@ msgid "Veterans Day"
 msgstr ""
 
 #. NL: 06-29 since 2005 and prior to 2009
-msgid "Veterans' Day"
+msgid "Veterans’ Day"
 msgstr ""
 
 #. FR, GP, MQ: 07-21
@@ -5157,8 +5433,12 @@ msgstr ""
 msgid "Victoria Day"
 msgstr ""
 
-#. BA, BL, BY, EE, FR, GE, GF, GP, KZ, MD, MF, MQ, MT, NC, PF, PM, RE, RS, RU, TR, UA, US, WF, YT: 05-09
+#. BA, BD, BL, BY, EE, FR, GE, GF, GP, KZ, MD, MF, MQ, MT, NC, PF, PM, RE, RS, RU, TR, UA, US, WF, YT: 05-09
 msgid "Victory Day"
+msgstr ""
+
+#. CN: 09-03
+msgid "Victory Day of the Chinese People's War of Resistance Against Japanese Aggression"
 msgstr ""
 
 #. HR: 08-05
@@ -5189,8 +5469,56 @@ msgstr ""
 msgid "Victory of Ngọc Hồi-Đống Đa"
 msgstr ""
 
-#. VN: 04-21
+#. VN: 04-21 prior to 2022
 msgid "Vietnam Book Day"
+msgstr ""
+
+#. VN: 04-21 since 2022
+msgid "Vietnam Book and Reading Culture Day"
+msgstr ""
+
+#. VN: 11-23
+msgid "Vietnam Cultural Heritage Day"
+msgstr ""
+
+#. VN: 11-24 since 2026
+msgid "Vietnam Culture Day"
+msgstr ""
+
+#. VN: 11-09
+msgid "Vietnam Law Day"
+msgstr ""
+
+#. VN: 10-02
+msgid "Vietnam Learning Promotion Day"
+msgstr ""
+
+#. VN: 12-22
+msgid "Vietnam People's Army Foundation Anniversary / National Defence Day"
+msgstr ""
+
+#. VN: 12-26
+msgid "Vietnam Population Day"
+msgstr ""
+
+#. VN: 06-21
+msgid "Vietnam Revolutionary Press Day"
+msgstr ""
+
+#. VN: 03-27
+msgid "Vietnam Sports Day"
+msgstr ""
+
+#. VN: 07-28
+msgid "Vietnam Trade Union Foundation Anniversary"
+msgstr ""
+
+#. VN: 02-27
+msgid "Vietnamese Doctors' Day"
+msgstr ""
+
+#. VN: 10-13
+msgid "Vietnamese Entrepreneurs' Day"
 msgstr ""
 
 #. VN: 06-28
@@ -5205,12 +5533,20 @@ msgstr ""
 msgid "Vietnamese New Year Holidays"
 msgstr ""
 
+#. VN: 1 day before vietnamese 1-0-1
+msgid "Vietnamese New Year's Eve"
+msgstr ""
+
+#. VN: 01-09
+msgid "Vietnamese Students' Day"
+msgstr ""
+
 #. VN: 11-20
-msgid "Vietnamese Teacher's Day"
+msgid "Vietnamese Teacher’s Day"
 msgstr ""
 
 #. VN: 10-20
-msgid "Vietnamese Women's Day"
+msgid "Vietnamese Women’s Day"
 msgstr ""
 
 #. GT: 02-02
@@ -5261,20 +5597,20 @@ msgstr ""
 msgid "Washington and Lincoln Day"
 msgstr ""
 
-#. AS, PR, US: 3rd monday in February
-msgid "Washington's Birthday"
-msgstr ""
-
-#. US: 3rd monday in February
-msgid "Washington's Birthday/President's Day"
-msgstr ""
-
-#. US: 3rd monday in February
-msgid "Washington's and Lincoln's Birthday"
-msgstr ""
-
 #. US: 3rd monday in February
 msgid "Washington-Lincoln Day"
+msgstr ""
+
+#. AS, PR, US: 3rd monday in February
+msgid "Washington’s Birthday"
+msgstr ""
+
+#. US: 3rd monday in February
+msgid "Washington’s Birthday/President’s Day"
+msgstr ""
+
+#. US: 3rd monday in February
+msgid "Washington’s and Lincoln’s Birthday"
 msgstr ""
 
 #. US: 06-20
@@ -5287,6 +5623,10 @@ msgstr ""
 
 #. AD, AG, AI, AT, BB, BE, BJ, BL, BS, CF, CG, CH, CI, DE, DK, DM, ES, FO, FR, GA, GD, GF, GL, GP, GR, HU, IS, IT, KN, LC, LI, LU, MC, MF, MG, MQ, MS, NC, NL, NO, PF, PM, RE, RO, SE, SH, SJ, SN, TG, VC, VG, WF, YT: easter 50
 msgid "Whit Monday"
+msgstr ""
+
+#. CN: chinese 15-01 solarterm
+msgid "White Dew"
 msgstr ""
 
 #. RU: 2026-02-18
@@ -5306,11 +5646,19 @@ msgid "Whitsun Eve"
 msgstr ""
 
 #. LR: 11-29
-msgid "William Tubman's Birthday"
+msgid "William Tubman’s Birthday"
 msgstr ""
 
 #. MD: 1st saturday in October P2D
 msgid "Wine Day"
+msgstr ""
+
+#. CN: chinese 10-0-01
+msgid "Winter Clothing Festival"
+msgstr ""
+
+#. CN: chinese 22-01 solarterm
+msgid "Winter Solstice"
 msgstr ""
 
 #. HU: 2024-01-05
@@ -5318,23 +5666,15 @@ msgid "Winter school holiday"
 msgstr ""
 
 #. IS: 02-18
-msgid "Woman's Day"
+msgid "Woman’s Day"
 msgstr ""
 
 #. DE: easter -52
-msgid "Women's Carnival Day"
+msgid "Women’s Carnival Day"
 msgstr ""
 
-#. GA: 04-17
-msgid "Women's Day"
-msgstr ""
-
-#. MZ, ZM: 04-07
+#. GA, MZ, ZM: 04-17
 msgid "Women’s Day"
-msgstr ""
-
-#. NG: 05-01 and if Saturday then next Monday
-msgid "Worker's Day"
 msgstr ""
 
 #. NA: 05-01
@@ -5346,15 +5686,27 @@ msgid "Workers Memorial Day"
 msgstr ""
 
 #. LS, MZ, ZA: 05-01
-msgid "Workers' Day"
+msgid "Workers’ Day"
+msgstr ""
+
+#. NG: 05-01 and if Saturday then next Monday
+msgid "Worker’s Day"
 msgstr ""
 
 #. NL: 10-04
 msgid "World Animal Day"
 msgstr ""
 
+#. GB: 2026-06-15
+msgid "World Cup bank holiday"
+msgstr ""
+
 #. RS: 10-21
 msgid "World War II Serbian Victims Remembrance Day"
+msgstr ""
+
+#. CN: chinese 10-0-15
+msgid "Xiayuan Festival"
 msgstr ""
 
 #. IN: 06-15
@@ -5362,11 +5714,15 @@ msgid "YMA Day"
 msgstr ""
 
 #. MY: 1st Monday in June
-msgid "Yang di-Pertuan Agong's Birthday"
+msgid "Yang di-Pertuan Agong’s Birthday"
 msgstr ""
 
 #. MY: 01-14
-msgid "Yang di-Pertuan Besar of Negeri Sembilan's Birthday"
+msgid "Yang di-Pertuan Besar of Negeri Sembilan’s Birthday"
+msgstr ""
+
+#. JP: 12-30
+msgid "Year-end Holiday"
 msgstr ""
 
 #. AM: 05-08
@@ -5393,8 +5749,12 @@ msgstr ""
 msgid "Ysyakh National Holiday"
 msgstr ""
 
-#. TZ: 01-02
+#. TZ: 01-12
 msgid "Zanzibar Revolution Day"
+msgstr ""
+
+#. CN: chinese 07-0-15
+msgid "Zhongyuan Festival"
 msgstr ""
 
 #. RU: 2024-12-25

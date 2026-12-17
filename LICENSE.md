@@ -19,8 +19,9 @@ License.
 The compiled holiday data in priv/holidays/ is derived from the
 date-holidays dataset (holidays.yaml),
 https://github.com/commenthol/date-holidays, which is available under
-the Creative Commons Attribution-ShareAlike 3.0 licence,
-http://creativecommons.org/licenses/by-sa/3.0/, as it relies on
-Wikipedia articles. The attributions for its sources are in the
-date-holidays LICENSE file of the release the data is built from. The
-compiled data is redistributed under the same licence.
+the Creative Commons Attribution-ShareAlike 4.0 licence,
+https://creativecommons.org/licenses/by-sa/4.0/, as it relies on
+Wikipedia articles (under 3.0 before date-holidays 3.38.1). The
+attributions for its sources are in the date-holidays LICENSE file of
+the release the data is built from. The compiled data is redistributed
+under the same licence.

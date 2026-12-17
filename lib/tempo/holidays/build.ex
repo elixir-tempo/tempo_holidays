@@ -87,7 +87,7 @@ defmodule Tempo.Holidays.Build do
 
   ### Arguments
 
-  * `version` is a date-holidays release, such as `"3.37.0"`.
+  * `version` is a date-holidays release, such as `"4.0.1"`.
 
   ### Returns
 
@@ -95,8 +95,8 @@ defmodule Tempo.Holidays.Build do
 
   ### Examples
 
-      iex> Tempo.Holidays.Build.source_url("3.37.0")
-      "https://cdn.jsdelivr.net/npm/date-holidays@3.37.0/data/holidays.json"
+      iex> Tempo.Holidays.Build.source_url("4.0.1")
+      "https://cdn.jsdelivr.net/npm/date-holidays@4.0.1/data/holidays.json"
 
   """
   @spec source_url(String.t()) :: String.t()
@@ -173,7 +173,7 @@ defmodule Tempo.Holidays.Build do
   ### Options
 
   * `:version` is the date-holidays release, three numbers such as
-    `"3.38.0"`. The default is `pinned_version/0`.
+    `"4.0.1"`. The default is `pinned_version/0`.
 
   * `:directory` is where the data is written. The default is
     `default_directory/0`.
@@ -184,8 +184,9 @@ defmodule Tempo.Holidays.Build do
   ### Returns
 
   * `{:ok, territory_count, unsupported}`, where `unsupported` lists the
-    rules of the release `Tempo.DateRule` does not read, whose holidays are
-    left out of the data, or
+    rules of the release whose holidays are left out of the data, as
+    `Tempo.DateRule` does not read them with their `active`, `disable` and
+    `enable` dates, or
 
   * `{:error, reason}`: `{:invalid_version, version}`, `{:directory,
     directory, posix}`, `{:download_failed, url, reason}`, or an application
@@ -195,7 +196,7 @@ defmodule Tempo.Holidays.Build do
 
   It downloads a release's bundle, so it is shown rather than run:
 
-      Tempo.Holidays.Build.build(version: "3.38.0", directory: "priv/holidays")
+      Tempo.Holidays.Build.build(version: "4.0.1", directory: "priv/holidays")
       #=> {:ok, 207, []}
 
   """
@@ -217,7 +218,7 @@ defmodule Tempo.Holidays.Build do
         end)
 
       File.write!(Path.join(directory, "VERSION"), Data.marker(version))
-      {:ok, written, unsupported(bundle)}
+      {:ok, written, unread_rules(bundle)}
     end
   end
 
@@ -241,7 +242,7 @@ defmodule Tempo.Holidays.Build do
   """
   @spec message(error()) :: String.t()
   def message({:invalid_version, version}) do
-    "a date-holidays version is three numbers, such as 3.38.0, not #{inspect(version)}"
+    "a date-holidays version is three numbers, such as 4.0.1, not #{inspect(version)}"
   end
 
   def message({:directory, directory, posix}) do
@@ -256,26 +257,62 @@ defmodule Tempo.Holidays.Build do
     "could not build the holiday data: #{inspect(reason)}"
   end
 
-  # The rules of a bundle `Tempo.DateRule` does not read, which its data leaves out. A
-  # rule written `false` disables an inherited one and is no rule.
-  defp unsupported(bundle) do
+  @doc """
+  The rules of a decoded bundle whose holidays its data leaves out.
+
+  Each entry is compiled as the data is, with its `active`, `disable` and
+  `enable` dates, since `Tempo.DateRule` may read a rule alone and not with
+  them. A rule written `false` disables an inherited one and is no rule.
+
+  ### Arguments
+
+  * `bundle` is the decoded `holidays.json` map.
+
+  ### Returns
+
+  * The rules, sorted and without repeats, a list of strings.
+
+  ### Examples
+
+      iex> bundle = %{"holidays" => %{"XX" => %{"days" => %{
+      ...>   "12-25" => %{"name" => %{"en" => "Christmas Day"}},
+      ...>   "2nd sunday after 05-01 if equal easter 49 then 3rd sunday after 05-01" => %{},
+      ...>   "1st monday in May" => false
+      ...> }}}}
+      iex> Tempo.Holidays.Build.unread_rules(bundle)
+      ["2nd sunday after 05-01 if equal easter 49 then 3rd sunday after 05-01"]
+
+  """
+  @spec unread_rules(map()) :: [String.t()]
+  def unread_rules(bundle) when is_map(bundle) do
     bundle
     |> Map.get("holidays", %{})
-    |> rules_in()
+    |> entries_in()
+    |> Enum.filter(&left_out?/1)
+    |> Enum.map(fn {rule, _meta} -> rule end)
     |> Enum.uniq()
-    |> Enum.filter(&match?({:error, _}, Tempo.DateRule.parse(&1)))
     |> Enum.sort()
   end
 
-  defp rules_in(%{} = map) do
+  defp entries_in(%{} = map) do
     Enum.flat_map(map, fn
-      {"days", days} when is_map(days) -> for {rule, meta} <- days, meta != false, do: rule
-      {_key, value} -> rules_in(value)
+      {"days", days} when is_map(days) ->
+        for {rule, meta} <- days, meta != false, do: {rule, meta}
+
+      {_key, value} ->
+        entries_in(value)
     end)
   end
 
-  defp rules_in(_other) do
+  defp entries_in(_other) do
     []
+  end
+
+  defp left_out?({rule, meta}) do
+    case DateHolidays.compile_day(rule, meta, @language) do
+      [] -> true
+      [_ | _] -> false
+    end
   end
 
   @doc """

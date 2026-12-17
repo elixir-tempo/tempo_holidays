@@ -24,11 +24,9 @@ It downloads and caches the pinned date-holidays tarball. Then, for each territo
 
 ## Why divergences are kept
 
-Three kinds of difference are counted as divergent:
+Two kinds of difference are counted as divergent:
 
 * **Islamic dates** — date-holidays derives them from a fixed 1969–2077 lookup table with a day that begins at 18:00; `tempo_holidays` derives them from Calendrical's Umm al-Qura calendar. The two agree in the large majority of cases and differ by a day in a handful, a disagreement between two determinations of the same calendar. Chasing the table would mean vendoring it and abandoning the authoritative source.
-
-* **A rule a region removes** — date-holidays' data removes some holidays of a state from its regions (Timaru and Buller in New Zealand), but the fixtures for those regions list the state's holidays all the same. We follow the data.
 
 * **A fixture for a subdivision the data does not define** — the fixtures for Mauritius' districts were generated from an older release of the data, which the current one no longer holds.
 

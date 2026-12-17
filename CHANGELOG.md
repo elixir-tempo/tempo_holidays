@@ -1,5 +1,23 @@
 # Changelog
 
+## [v0.4.0] — Unreleased
+
+### Breaking changes
+
+* Holiday names use date-holidays' typographic apostrophes (`New Year’s Day`): 146 msgids of `priv/gettext/holidays.pot` changed from `'` to `’` and 19 more were renamed upstream, so translation catalogs need updating.
+
+### Changed
+
+* The data is date-holidays 4.0.1 (1,812 rules, from 1,719), redistributed under CC-BY-SA-4.0 as date-holidays now licenses it.
+
+* New Zealand's Timaru region is `CAN-TIMARU` in a set's metadata, as the data now spells it; a subdivision is still found in any case.
+
+* Korea's New Year (Seollal) begins the day before the lunar new year, as date-holidays now gives its three days.
+
+### Fixed
+
+* `mix tempo.holidays.update` lists a rule left out because `Tempo.DateRule` does not read it with its `active`, `disable` or `enable` dates; it listed only rules unread alone. `Tempo.Holidays.Build.unread_rules/1` gives the list from a bundle.
+
 ## [v0.3.0] — 2026-11-01
 
 ### Added
