@@ -4,7 +4,7 @@
 
 ## Getting a territory's holidays
 
-`Tempo.Holidays.holidays/1` returns a territory's holidays as a `Tempo.RecurrenceSet`: one member per holiday, tagged with its `:id` (the date-holidays rule, unique where names repeat), `:name` and `:type`. `Tempo.to_interval/2` converts them to the holidays in a window — a year, or any interval — as a set of occurrences, earliest first, each tagged the same way.
+`Tempo.Holidays.holidays/1` returns a territory's holidays as a `Tempo.RecurrenceSet`: one member per holiday, tagged with its `:id` (the date-holidays rule, unique where names repeat), `:name` and `:type`. `Tempo.to_interval/2` converts them to the holidays in a window — a year, or any interval — as a set of occurrences, earliest first, each tagged the same way. Where two rules give a holiday of one name on the same day, as NSW's Anzac Day on a weekday, it is given once, as date-holidays gives it: the name is the one in the territory's own language.
 
 ```elixir
 iex> import Tempo.Sigils
@@ -47,7 +47,7 @@ A subdivision is found at whichever level the data holds it: a state, or a regio
 
 ## Names in a locale's language
 
-A holiday's `:name` is in the language of the request's locale: the `:locale` option's, or the process's (`Localize.get_locale/0`). date-holidays names holidays in seventy-one languages, and where it has no name in the locale's language the name comes from the Gettext catalog of holiday names, then English, then the territory's own languages, so a holiday the dataset names only in German reads in German. `Tempo.Holidays.Names` gives the order in full.
+A holiday's `:name` is in the language of the request's locale: the `:locale` option's, or the process's (`Localize.get_locale/0`). date-holidays names holidays in seventy-one languages, and where it has no name in the locale's language the name comes from the Gettext catalog of holiday names, then English, then the territory's own languages (a subdivision's first, where it has its own), so a holiday the dataset names only in German reads in German. `Tempo.Holidays.Names` gives the order in full.
 
 ```elixir
 iex> {:ok, austria} = Tempo.Holidays.holidays(locale: "de-AT")

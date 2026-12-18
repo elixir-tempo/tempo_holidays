@@ -41,8 +41,8 @@ defmodule Tempo.Holidays.Names do
 
   * `locale` is a `t:Localize.LanguageTag.t/0`.
 
-  * `territory_languages` are the territory's own languages, as
-    `Tempo.Holidays.Data.languages/1` gives them.
+  * `territory_languages` are the territory's own languages, a
+    subdivision's first, as `Tempo.Holidays.Data.languages/2` gives them.
 
   ### Returns
 
