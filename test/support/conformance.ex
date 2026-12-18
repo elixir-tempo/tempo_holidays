@@ -20,7 +20,6 @@ defmodule Tempo.Holidays.Conformance do
   @divergence_labels %{
     islamic: "Islamic holidays where Tempo is more correct than date-holidays",
     stale_subdivision_fixture: "Fixtures for subdivisions the data no longer defines",
-    removed_by_subdivision: "Rules a subdivision removes that its fixture still lists",
     start_time_repeat: "Holidays of one name on one day at two start times, given once here",
     substitute_repeat:
       "Substitute days dropped for an own day of their name (until Tempo's drop_when compares them)"
@@ -119,7 +118,6 @@ defmodule Tempo.Holidays.Conformance do
       limit: limit,
       ours: our_occurrences(code, subdivision, year),
       rules: our_rules(code, subdivision),
-      parent_rules: parent_rules(code, subdivision),
       unknown_subdivision: unknown_subdivision?(code, subdivision),
       unrefreshed_subdivision: unrefreshed_subdivision?(subdivision),
       start_time_repeats: start_time_repeats(holidays),
@@ -293,19 +291,6 @@ defmodule Tempo.Holidays.Conformance do
     subdivision != String.upcase(subdivision)
   end
 
-  # The rules of the level a subdivision is in: a region's state, a state's
-  # country, and none for the country itself.
-  defp parent_rules(_code, nil) do
-    MapSet.new()
-  end
-
-  defp parent_rules(code, subdivision) do
-    case String.split(subdivision, "-", parts: 2) do
-      [state, _region] -> our_rules(code, state)
-      [_state] -> our_rules(code, nil)
-    end
-  end
-
   defp check_rule(rule, expected, context, acc) do
     acc = %{acc | rules: acc.rules + 1}
     context = Map.merge(context, %{rule: rule, expected: expected})
@@ -326,16 +311,13 @@ defmodule Tempo.Holidays.Conformance do
 
   # A rule with no occurrence of its own that year: the January half of a
   # period date-holidays splits at the year end, which we hold as one period
-  # begun before its date; a rule a subdivision's data removes (`false`) from
-  # the level above, which date-holidays gives it all the same, an accepted
-  # difference; a rule our data does not hold; or a mismatch.
+  # begun before its date; a rule of a fixture for a subdivision the data no
+  # longer defines, an accepted difference; a rule our data does not hold; or
+  # a mismatch.
   defp check_ours(:error, ours, context, acc) do
     cond do
       Enum.all?(context.expected, &continued?(&1, ours.spans)) ->
         %{acc | matched: acc.matched + 1}
-
-      removed_by_subdivision?(context) ->
-        bump(acc, :divergent, :removed_by_subdivision)
 
       context.unknown_subdivision and not MapSet.member?(context.rules, context.rule) ->
         bump(acc, :divergent, :stale_subdivision_fixture)
@@ -346,11 +328,6 @@ defmodule Tempo.Holidays.Conformance do
       true ->
         record(acc, context, %{expected: context.expected, ours: MapSet.new()})
     end
-  end
-
-  defp removed_by_subdivision?(context) do
-    MapSet.member?(context.parent_rules, context.rule) and
-      not MapSet.member?(context.rules, context.rule)
   end
 
   defp continued?(date, spans) do
