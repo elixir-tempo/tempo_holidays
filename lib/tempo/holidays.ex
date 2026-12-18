@@ -24,7 +24,7 @@ defmodule Tempo.Holidays do
 
   Each holiday's metadata is `:id` (its date-holidays rule, unique within the
   set, where names repeat), `:name` and `:type`; a substitute day adds
-  `substitute: true`, and a holiday whose rule is in another calendar than the
+  `substitute: true` where date-holidays marks its entry a substitute, and a holiday whose rule is in another calendar than the
   Gregorian adds `:calendar`, that calendar's module. The set's own metadata
   names its territory, its subdivision and the `:dates` it gives.
 
@@ -416,7 +416,10 @@ defmodule Tempo.Holidays do
   # every locale.
   # So each holiday is dropped where one of its name ranked before it starts
   # (`Tempo.RecurrenceSet.drop_when/2`), and kept on every other day: NSW's
-  # Anzac Day on a Saturday is given once, and its Monday kept.
+  # Anzac Day on a Saturday is given once, and its Monday kept. date-holidays
+  # names a substitute day apart, so one is dropped only for another
+  # (`matching: [:substitute]`): Kazakhstan's 21 March moved to the 23rd is
+  # kept beside the 23rd's own Nauryz.
   #
   # A set is in its first member's calendar, so a holiday and those it is
   # dropped for are read in it first, as the set would read them. A member
@@ -495,7 +498,11 @@ defmodule Tempo.Holidays do
 
   # A holiday that cannot be read in the set's calendar is given as it is.
   defp dropped_member({:ok, member, falls_on}, _original) do
-    RecurrenceSet.drop_when(member, falls_on: falls_on, metadata: Tempo.metadata(member))
+    RecurrenceSet.drop_when(member,
+      falls_on: falls_on,
+      metadata: Tempo.metadata(member),
+      matching: [:substitute]
+    )
   end
 
   defp dropped_member({:error, _reason}, original) do
@@ -774,13 +781,29 @@ defmodule Tempo.Holidays do
   end
 
   defp read(%Holiday{} = holiday, holidays, dates, options) do
-    dated = [active: holiday.active, disable: holiday.disable, enable: holiday.enable]
+    dated = [
+      active: holiday.active,
+      disable: holiday.disable,
+      enable: holiday.enable,
+      observed_metadata: observed_metadata(holiday)
+    ]
+
     replacing = replaced_by(holiday, holidays, dates)
 
     Tempo.DateRule.parse(
       holiday.rule,
       [observed: observed(dates)] ++ dated ++ replacing ++ options
     )
+  end
+
+  # An observed day of an entry date-holidays does not mark `substitute: true`
+  # is the holiday itself, named as it is, so it carries no tag of its own.
+  defp observed_metadata(%Holiday{substitute_days: true}) do
+    %{substitute: true}
+  end
+
+  defp observed_metadata(%Holiday{substitute_days: false}) do
+    %{}
   end
 
   defp observed(:substitute) do

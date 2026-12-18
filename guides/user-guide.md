@@ -4,7 +4,7 @@
 
 ## Getting a territory's holidays
 
-`Tempo.Holidays.holidays/1` returns a territory's holidays as a `Tempo.RecurrenceSet`: one member per holiday, tagged with its `:id` (the date-holidays rule, unique where names repeat), `:name` and `:type`. `Tempo.to_interval/2` converts them to the holidays in a window — a year, or any interval — as a set of occurrences, earliest first, each tagged the same way. Where two rules give a holiday of one name on the same day, as NSW's Anzac Day on a weekday, it is given once, as date-holidays gives it: the name is the one in the territory's own language. Until Tempo can tell a substitute day from a holiday's own day, one is also dropped where they share a name and a day, where date-holidays keeps both: Kazakhstan's Nauryz of 21 March, moved to Monday the 23rd, is given once that day. The [conformance guide](conformance.html) counts these days.
+`Tempo.Holidays.holidays/1` returns a territory's holidays as a `Tempo.RecurrenceSet`: one member per holiday, tagged with its `:id` (the date-holidays rule, unique where names repeat), `:name` and `:type`. `Tempo.to_interval/2` converts them to the holidays in a window — a year, or any interval — as a set of occurrences, earliest first, each tagged the same way. Where two rules give a holiday of one name on the same day, as NSW's Anzac Day on a weekday, it is given once, as date-holidays gives it: the name is the one in the territory's own language. A substitute day, which date-holidays names apart, is given beside a holiday's own day of its name: Kazakhstan's Nauryz of 21 March, moved to Monday the 23rd, is given with the 23rd's own.
 
 ```elixir
 iex> import Tempo.Sigils
@@ -81,7 +81,7 @@ iex> Tempo.IntervalSet.map(clashes, &Tempo.metadata(&1).name)
 
 > *"The **clashes** are the diary entries that fall on a holiday, each labelled with the holiday it hit."*
 
-A holiday with a substitute day is one nested member holding its own date and its substitute days, each substitute day marked `substitute: true`; a bridge day or a holiday moved off another is a conditional member (`Tempo.RecurrenceSet.keep_when/2`, `move_when/2`), resolved against the rest of the set — Japan's Citizens' Holiday is kept only between two public holidays, as in 2026.
+A holiday with a substitute day is one nested member holding its own date and its substitute days, each substitute day marked `substitute: true` where date-holidays marks its entry a substitute (a day an unmarked entry moves to, as Madrid's Community Day moves off a Sunday, is the holiday itself and carries no mark); a bridge day or a holiday moved off another is a conditional member (`Tempo.RecurrenceSet.keep_when/2`, `move_when/2`), resolved against the rest of the set — Japan's Citizens' Holiday is kept only between two public holidays, as in 2026.
 
 ## Substitute days
 

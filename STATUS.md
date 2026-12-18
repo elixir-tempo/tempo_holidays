@@ -2,4 +2,7 @@
 
 **Status:** active, 2026-12-18
 
-0.5.0 is the current release (2026-12-18), on ex_tempo 2.9, whose `Tempo.RecurrenceSet.drop_when/2` drops a holiday repeating another's name on the same day, as date-holidays drops it; 28 substitute days are still dropped for an own day of their name until Tempo can tell them apart (`TODO.md`). 0.4.0 (2026-12-17) gave the date-holidays 4.0.1 data, on ex_tempo 2.8. 0.3.0 read Bangladesh's national days in the Bengali calendar, so every rule of the dataset is read. 0.2.0 gave holiday names in the request's locale, a Gettext catalog of them, and `day_start/1`. Public holidays as Tempo recurrences for any window, the [date-holidays](https://github.com/commenthol/date-holidays) dataset's rules read by `Tempo.DateRule`. Functional work is tracked in `TODO.md` and designed in `plans/`.
+**Next release:** 0.6.0
+**Blocked on:** ex_tempo ~> 2.10
+
+0.5.0 is the current release (2026-12-18), on ex_tempo 2.9, whose `Tempo.RecurrenceSet.drop_when/2` drops a holiday repeating another's name on the same day, as date-holidays drops it; 28 substitute days are still dropped for an own day of their name. 0.6.0 keeps them, as date-holidays does, with ex_tempo 2.10 (`TODO.md`). 0.4.0 (2026-12-17) gave the date-holidays 4.0.1 data, on ex_tempo 2.8. 0.3.0 read Bangladesh's national days in the Bengali calendar, so every rule of the dataset is read. 0.2.0 gave holiday names in the request's locale, a Gettext catalog of them, and `day_start/1`. Public holidays as Tempo recurrences for any window, the [date-holidays](https://github.com/commenthol/date-holidays) dataset's rules read by `Tempo.DateRule`. Functional work is tracked in `TODO.md` and designed in `plans/`.

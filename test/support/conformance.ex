@@ -20,17 +20,16 @@ defmodule Tempo.Holidays.Conformance do
   @divergence_labels %{
     islamic: "Islamic holidays where Tempo is more correct than date-holidays",
     stale_subdivision_fixture: "Fixtures for subdivisions the data no longer defines",
-    start_time_repeat: "Holidays of one name on one day at two start times, given once here",
-    substitute_repeat:
-      "Substitute days dropped for an own day of their name (until Tempo's drop_when compares them)"
+    start_time_repeat: "Holidays of one name on one day at two start times, given once here"
   }
 
   # What each kind of extra day is, as the summary reports it. The first is a
-  # defect waiting on `Tempo.RecurrenceSet.drop_when/2` (TODO.md); the others
-  # are the accepted divergences above, seen from our side.
+  # defect: a holiday repeating another's name that `without_repeats/2`, with
+  # `Tempo.RecurrenceSet.drop_when/2`, left in; the others are the accepted
+  # divergences above, seen from our side.
   @extra_labels %{
     same_name_same_day:
-      "Holidays repeating another's name on the same day (blocked on drop_when)",
+      "Holidays repeating another's name on the same day, which drop_when should drop",
     islamic: "Islamic holidays where Tempo is more correct than date-holidays",
     stale_subdivision_fixture: "Fixtures for subdivisions the data no longer defines",
     unrefreshed_subdivision_fixture:
@@ -38,7 +37,7 @@ defmodule Tempo.Holidays.Conformance do
   }
 
   # The kinds of extra day the gate does not fail on.
-  @known_extras Map.keys(@extra_labels)
+  @known_extras [:islamic, :stale_subdivision_fixture, :unrefreshed_subdivision_fixture]
 
   @type stats :: %{
           rules: non_neg_integer(),
@@ -120,8 +119,7 @@ defmodule Tempo.Holidays.Conformance do
       rules: our_rules(code, subdivision),
       unknown_subdivision: unknown_subdivision?(code, subdivision),
       unrefreshed_subdivision: unrefreshed_subdivision?(subdivision),
-      start_time_repeats: start_time_repeats(holidays),
-      substitute_repeats: substitute_repeats(holidays)
+      start_time_repeats: start_time_repeats(holidays)
     }
 
     holidays
@@ -153,30 +151,6 @@ defmodule Tempo.Holidays.Conformance do
       [_, _ | _] -> Enum.map(entries, &{&1.rule, date})
       _one -> []
     end
-  end
-
-  # The rules and dates of a fixture's holidays given on a day both as a
-  # substitute day and as an own day of the same name: Kazakhstan's 21 March
-  # moved to the 23rd, Malaysia's Chinese New Year substituted on its second
-  # day. date-holidays names a substitute day apart, so it keeps both; we drop
-  # one until `Tempo.RecurrenceSet.drop_when/2` can compare `:substitute`.
-  defp substitute_repeats(holidays) do
-    holidays
-    |> Enum.filter(&(is_binary(&1.rule) and is_struct(&1.date, Date)))
-    |> Enum.group_by(& &1.date)
-    |> Enum.flat_map(&own_and_substitute/1)
-    |> MapSet.new()
-  end
-
-  defp own_and_substitute({date, entries}) do
-    {substitutes, own_days} = Enum.split_with(entries, & &1.substitute)
-
-    for substitute <- substitutes,
-        own <- own_days,
-        String.starts_with?(substitute.name || "", own.name || "\u0000"),
-        entry <- [substitute, own],
-        uniq: true,
-        do: {entry.rule, date}
   end
 
   # A fixture territory is `<country>[-<state>[-<region>]]`, e.g. `US-CA` or
@@ -348,9 +322,6 @@ defmodule Tempo.Holidays.Conformance do
     cond do
       start_time_repeat?(context, detail) ->
         bump(acc, :divergent, :start_time_repeat)
-
-      repeat_of?(context.substitute_repeats, context, detail) ->
-        bump(acc, :divergent, :substitute_repeat)
 
       accepted_divergence?(feature) ->
         # A known, accepted difference between date-holidays and our

@@ -4,7 +4,7 @@ Work on `tempo_holidays`. Design notes live in `plans/` once a topic needs more 
 
 ## Blocked
 
-* [ ] **Substitute days dropped for an own day of their name** — 28 conformance days, accepted in 0.5.0: Kazakhstan's Nauryz, Malaysia's Chinese New Year, Spain's `substitutes`. Blocked on a `Tempo.RecurrenceSet.drop_when/2` option comparing `:substitute`, on Tempo's TODO for review (2026-12-18); then pass it and remove the conformance divergence, as [plans/repeated-holidays.md](plans/repeated-holidays.md) says.
+* [ ] **ex_tempo 2.10 from hex** — `mix.exs` takes ex_tempo from `../tempo` for `drop_when`'s `:matching` and `Tempo.DateRule.parse/2`'s `:observed_metadata`. Blocked on ex_tempo 2.10.0 being published; then require `{:ex_tempo, "~> 2.10"}` and rerun conformance.
 
 ## Deferred
 
@@ -13,6 +13,8 @@ Work on `tempo_holidays`. Design notes live in `plans/` once a topic needs more 
 * [ ] **Report the date-holidays issues** — defects and gaps found in date-holidays, NSW's Saturday Anzac Day before 2026 and Russia's transferred days off among them, are kept in [plans/date-holidays-issues.md](plans/date-holidays-issues.md). Not reported yet (user, 2026-12-18); add each new one there.
 
 ## Done
+
+* [x] **Substitute days kept beside an own day of their name** — Kazakhstan's Nauryz, Malaysia's Chinese New Year, Spain's `substitutes`, as date-holidays keeps them, with `matching: [:substitute]` and `observed_metadata`. 2026-12-18, unreleased.
 
 * [x] **The same holiday twice on one day** — given once, by its name in the territory's own language, with `drop_when`. 2026-12-18, v0.5.0.
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## [v0.6.0] — Unreleased
+
+### Changed
+
+* Requires ex_tempo 2.10, for `Tempo.RecurrenceSet.drop_when/2`'s `:matching` and `Tempo.DateRule.parse/2`'s `:observed_metadata`.
+
+* A day a holiday is moved to is marked `substitute: true` only where date-holidays marks its entry a substitute; Madrid's Community Day moved to Monday 3 May 2027 is the holiday itself, with no mark.
+
+### Fixed
+
+* A substitute day is no longer dropped for a holiday's own day of its name: Kazakhstan's Nauryz of 21 March, moved to Monday the 23rd, is given beside the 23rd's own, as date-holidays gives both.
+
 ## [v0.5.0] — 2026-12-18
 
 ### Breaking changes

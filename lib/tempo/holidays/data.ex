@@ -21,10 +21,11 @@ defmodule Tempo.Holidays.Data do
   # Hebrew months are traditional month numbers; 4: a dated period carries its
   # length; 5: a holiday holds its rule's text and dataset dates, read by
   # `Tempo.DateRule`; 6: a holiday holds its names in every language, and a
-  # territory its own languages; 7: a subdivision holds its own languages), so
+  # territory its own languages; 7: a subdivision holds its own languages; 8:
+  # a holiday holds whether its observed days are substitute days), so
   # every build regenerates the data instead of loading structs of an older
   # shape.
-  @data_format 7
+  @data_format 8
 
   @doc """
   Return the compiled holidays for a territory, or one of its subdivisions.

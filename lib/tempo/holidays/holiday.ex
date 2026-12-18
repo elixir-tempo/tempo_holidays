@@ -17,7 +17,9 @@ defmodule Tempo.Holidays.Holiday do
   dates the dataset gives beside the rule, which `Tempo.DateRule.parse/2`
   takes as options; and whether it is a `:substitute` entry, a rule that
   begins `substitutes` and stands in for the holiday of its type on the
-  weekdays it names.
+  weekdays it names; and whether its observed days are `:substitute_days`,
+  tagged `substitute: true`, as date-holidays' `substitute: true` marks
+  them (an observed day of an unmarked entry is the holiday itself).
 
   """
 
@@ -38,7 +40,8 @@ defmodule Tempo.Holidays.Holiday do
           active: [{Date.t() | nil, Date.t() | nil}],
           disable: [Date.t()],
           enable: [Date.t()],
-          substitute: boolean()
+          substitute: boolean(),
+          substitute_days: boolean()
         }
 
   @enforce_keys [:name, :rule]
@@ -50,6 +53,7 @@ defmodule Tempo.Holidays.Holiday do
     active: [],
     disable: [],
     enable: [],
-    substitute: false
+    substitute: false,
+    substitute_days: true
   ]
 end

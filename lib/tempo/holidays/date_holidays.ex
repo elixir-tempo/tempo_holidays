@@ -174,7 +174,8 @@ defmodule Tempo.Holidays.DateHolidays do
       rule: rule,
       active: active_ranges(meta),
       disable: iso_dates(Map.get(meta, "disable")),
-      enable: iso_dates(Map.get(meta, "enable"))
+      enable: iso_dates(Map.get(meta, "enable")),
+      substitute_days: Map.get(meta, "substitute") == true
     }
 
     case read(holiday) do
