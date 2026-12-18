@@ -4,7 +4,7 @@
 
 ## Getting a territory's holidays
 
-`Tempo.Holidays.holidays/1` returns a territory's holidays as a `Tempo.RecurrenceSet`: one member per holiday, tagged with its `:id` (the date-holidays rule, unique where names repeat), `:name` and `:type`. `Tempo.to_interval/2` converts them to the holidays in a window — a year, or any interval — as a set of occurrences, earliest first, each tagged the same way. Where two rules give a holiday of one name on the same day, as NSW's Anzac Day on a weekday, it is given once, as date-holidays gives it: the name is the one in the territory's own language.
+`Tempo.Holidays.holidays/1` returns a territory's holidays as a `Tempo.RecurrenceSet`: one member per holiday, tagged with its `:id` (the date-holidays rule, unique where names repeat), `:name` and `:type`. `Tempo.to_interval/2` converts them to the holidays in a window — a year, or any interval — as a set of occurrences, earliest first, each tagged the same way. Where two rules give a holiday of one name on the same day, as NSW's Anzac Day on a weekday, it is given once, as date-holidays gives it: the name is the one in the territory's own language. Until Tempo can tell a substitute day from a holiday's own day, one is also dropped where they share a name and a day, where date-holidays keeps both: Kazakhstan's Nauryz of 21 March, moved to Monday the 23rd, is given once that day. The [conformance guide](conformance.html) counts these days.
 
 ```elixir
 iex> import Tempo.Sigils
