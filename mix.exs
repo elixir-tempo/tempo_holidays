@@ -1,7 +1,7 @@
 defmodule Tempo.Holidays.MixProject do
   use Mix.Project
 
-  @version "0.5.0"
+  @version "0.6.0"
   @source_url "https://github.com/elixir-tempo/tempo_holidays"
 
   def project do
@@ -134,8 +134,10 @@ defmodule Tempo.Holidays.MixProject do
       # Bangla calendar and day_bounds/1 those rest on, Astro 2.10, whose
       # sunsets they are, and Localize 1.12. 2.8 reads date-holidays
       # 4.0.1's Julian year filters, stepped solar terms and "every N years
-      # since" within an `active` window.
-      {:ex_tempo, path: "../tempo"},
+      # since" within an `active` window. 2.10 compares `drop_when`'s
+      # `:matching` keys and takes `Tempo.DateRule.parse/2`'s
+      # `:observed_metadata`, which keep a substitute day apart.
+      {:ex_tempo, "~> 2.10"},
       {:calendrical, "~> 2.6"},
       {:astro, "~> 2.10"},
       # Tz, which Tempo brings and asks where nothing else is configured: an

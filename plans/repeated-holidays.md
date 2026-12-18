@@ -1,6 +1,6 @@
 # Repeated holidays
 
-**Status:** in progress, 2026-12-18
+**Status:** implemented (v0.6.0), 2026-12-18
 
 date-holidays gives a holiday once on a day; `tempo_holidays` gives every rule's occurrence, so where two rules of one name fall on the same day the day comes twice (207 extra days in conformance). ex_tempo 2.9's `Tempo.RecurrenceSet.drop_when/2` can drop a member's occurrence where another's starts. This records what date-holidays counts as a repeat, why dropping wherever a namesake starts is wrong, and the draft.
 
@@ -30,7 +30,7 @@ Wrapping each holiday in `drop_when(member, falls_on: set of its namesakes ranke
 
 `without_repeats/2` in `lib/tempo/holidays.ex` wraps each holiday in `drop_when` against its namesakes ranked before it. Conformance: the 207 repeated days are gone; the 34 start-time checks are an accepted divergence.
 
-The 28 checks where a substitute day is dropped for an own day of its name were accepted in 0.5.0 (user, 2026-12-18). Against ex_tempo 2.10 (`../tempo`, unreleased), `dropped_member/2` passes `matching: [:substitute]`, and the divergence is gone from `test/support/conformance.ex`: conformance has none of them.
+The 28 checks where a substitute day is dropped for an own day of its name were accepted in 0.5.0 (user, 2026-12-18). On ex_tempo 2.10 (0.6.0), `dropped_member/2` passes `matching: [:substitute]`, and the divergence is gone from `test/support/conformance.ex`: conformance has none of them.
 
-`matching` alone left Madrid's Community Day in 2021 and 2027. Its plain `05-02 if Sunday then next Monday` has no `substitute: true`, so date-holidays names that Monday plainly, while `Tempo.DateRule` tagged every observed day substitute. The build now keeps the entry's flag (`Holiday.substitute_days`, data format 8) and parses an unflagged entry with `observed_metadata: %{}` (ex_tempo 2.10), so its moved day carries no mark (user, 2026-12-18). What remains is to require ex_tempo `~> 2.10` once it is published.
+`matching` alone left Madrid's Community Day in 2021 and 2027. Its plain `05-02 if Sunday then next Monday` has no `substitute: true`, so date-holidays names that Monday plainly, while `Tempo.DateRule` tagged every observed day substitute. The build now keeps the entry's flag (`Holiday.substitute_days`, data format 8) and parses an unflagged entry with `observed_metadata: %{}` (ex_tempo 2.10), so its moved day carries no mark (user, 2026-12-18).
 

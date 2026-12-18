@@ -2,10 +2,6 @@
 
 Work on `tempo_holidays`. Design notes live in `plans/` once a topic needs more than a line here. Conformance against the full date-holidays fixture corpus (`mix test --include conformance`) holds every rule `Tempo.DateRule` reads to correct dates (zero mismatched), with the `divergent` differences the Conformance guide lists.
 
-## Blocked
-
-* [ ] **ex_tempo 2.10 from hex** — `mix.exs` takes ex_tempo from `../tempo` for `drop_when`'s `:matching` and `Tempo.DateRule.parse/2`'s `:observed_metadata`. Blocked on ex_tempo 2.10.0 being published; then require `{:ex_tempo, "~> 2.10"}` and rerun conformance.
-
 ## Deferred
 
 * [ ] **NSW Term 1 of 2031** — the 2030 calendar implies Term 1 of 2031 starts after Australia Day, on Tuesday 28 January, where the rules keep the six-week start, Thursday 30 January, with 199 school days. Left as is (user, 2026-09-30): the NSW module is not in good shape for its purpose as a showcase.
@@ -14,7 +10,7 @@ Work on `tempo_holidays`. Design notes live in `plans/` once a topic needs more 
 
 ## Done
 
-* [x] **Substitute days kept beside an own day of their name** — Kazakhstan's Nauryz, Malaysia's Chinese New Year, Spain's `substitutes`, as date-holidays keeps them, with `matching: [:substitute]` and `observed_metadata`. 2026-12-18, unreleased.
+* [x] **Substitute days kept beside an own day of their name** — Kazakhstan's Nauryz, Malaysia's Chinese New Year, Spain's `substitutes`, as date-holidays keeps them, with ex_tempo 2.10's `matching: [:substitute]` and `observed_metadata`. 2026-12-18, v0.6.0.
 
 * [x] **The same holiday twice on one day** — given once, by its name in the territory's own language, with `drop_when`. 2026-12-18, v0.5.0.
 
