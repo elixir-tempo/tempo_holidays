@@ -6,9 +6,7 @@ Work on `tempo_holidays`. Design notes live in `plans/` once a topic needs more 
 
 * [ ] **NSW Term 1 of 2031** — the 2030 calendar implies Term 1 of 2031 starts after Australia Day, on Tuesday 28 January, where the rules keep the six-week start, Thursday 30 January, with 199 school days. Left as is (user, 2026-09-30): the NSW module is not in good shape for its purpose as a showcase.
 
-* [ ] **NSW Anzac Day listed twice** — `holidays(:AU, subdivision: "NSW")` lists Anzac Day twice on 25 April in every year it falls on a weekday: the rules active before and from 2026-04-25 both produce it. Not reported or fixed (user, 2026-09-30).
-
-* [ ] **NSW Anzac Day on a Saturday before 2026** — the date-holidays data gives NSW an additional day for a Saturday Anzac Day before 2026 (Monday 27 April 2020), but Term 2 of 2020 started that Monday. Not reported upstream (user, 2026-09-30).
+* [ ] **Report the date-holidays issues** — defects and gaps found in date-holidays, NSW's Anzac Day and Russia's transferred days off among them, are kept in [plans/date-holidays-issues.md](plans/date-holidays-issues.md). Not reported yet (user, 2026-12-18); add each new one there.
 
 ## Done
 
