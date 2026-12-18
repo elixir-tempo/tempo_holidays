@@ -118,7 +118,9 @@ defmodule Tempo.Holidays.SchoolTerms.NSWTest do
   }
 
   defp school_days do
-    {:ok, public_holidays} = Tempo.Holidays.holidays(:AU, subdivision: "NSW", include: :public)
+    {:ok, public_holidays} =
+      Tempo.Holidays.holidays(territory: :AU, subdivision: "NSW", include: :public)
+
     Tempo.workdays!(:AU, except: public_holidays)
   end
 

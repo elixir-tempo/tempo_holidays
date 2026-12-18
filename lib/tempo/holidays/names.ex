@@ -3,7 +3,7 @@ defmodule Tempo.Holidays.Names do
   A holiday's name in a locale's language.
 
   The dataset names a holiday in the languages its contributors wrote,
-  seventy-seven of them across the territories, and `Tempo.Holidays.holidays/2`
+  seventy-seven of them across the territories, and `Tempo.Holidays.holidays/1`
   gives each holiday the name a locale reads. `name/3` looks for it in this
   order, taking the first it finds:
 

@@ -4,11 +4,11 @@
 
 ## Getting a territory's holidays
 
-`Tempo.Holidays.holidays/2` returns a territory's holidays as a `Tempo.RecurrenceSet`: one member per holiday, tagged with its `:id` (the date-holidays rule, unique where names repeat), `:name` and `:type`. `Tempo.to_interval/2` converts them to the holidays in a window — a year, or any interval — as a set of occurrences, earliest first, each tagged the same way.
+`Tempo.Holidays.holidays/1` returns a territory's holidays as a `Tempo.RecurrenceSet`: one member per holiday, tagged with its `:id` (the date-holidays rule, unique where names repeat), `:name` and `:type`. `Tempo.to_interval/2` converts them to the holidays in a window — a year, or any interval — as a set of occurrences, earliest first, each tagged the same way.
 
 ```elixir
 iex> import Tempo.Sigils
-iex> {:ok, holidays} = Tempo.Holidays.holidays(:AU)
+iex> {:ok, holidays} = Tempo.Holidays.holidays(territory: :AU)
 iex> {:ok, this_year} = Tempo.to_interval(holidays, within: ~o"2026")
 iex> new_year = Tempo.IntervalSet.first(this_year)
 iex> Tempo.metadata(new_year)
@@ -21,13 +21,13 @@ The window keeps every holiday that overlaps it, so a holiday still running when
 
 ## Territories and subdivisions
 
-A target is a CLDR territory code (`:AU`, `"AU"`), given as the first argument or as the `:territory` option, or a BCP 47 locale, given as the `:locale` option or as a `Localize.LanguageTag` in first place; a string in first place is always a territory. A locale carries its subdivision — `"en-US-u-sd-usca"` selects California — and the `:subdivision` option names one directly, with the ISO 3166-2 code after the territory's (`"ENG"`) or the whole code (`"GB-ENG"`).
+The territory is a CLDR territory code (`:AU`, `"AU"`) given as the `:territory` option, or the territory of a BCP 47 locale given as the `:locale` option; `:territory` wins when both are given, and the locale then names the language alone. With neither, it is Tempo's default territory, `Tempo.Territory.resolve(nil)`: the `:ex_tempo` application's `:default_territory`, and failing that the current locale's. A locale carries its subdivision — `"en-US-u-sd-usca"` selects California — and the `:subdivision` option names one directly, with the ISO 3166-2 code after the territory's (`"ENG"`) or the whole code (`"GB-ENG"`).
 
 ```elixir
-iex> {:ok, england} = Tempo.Holidays.holidays(:GB, subdivision: "ENG")
+iex> {:ok, england} = Tempo.Holidays.holidays(territory: :GB, subdivision: "ENG")
 iex> Tempo.metadata(england)
 %{territory: "GB", subdivision: "ENG", dates: :substitute}
-iex> {:ok, los_angeles} = Tempo.Holidays.holidays(:US, subdivision: "CA-LA")
+iex> {:ok, los_angeles} = Tempo.Holidays.holidays(territory: :US, subdivision: "CA-LA")
 iex> Tempo.metadata(los_angeles)
 %{territory: "US", subdivision: "CA-LA", dates: :substitute}
 iex> {:ok, california} = Tempo.Holidays.holidays(locale: "en-US-u-sd-usca")
@@ -62,7 +62,7 @@ Because the holidays are a Tempo value, they meet anything else through set alge
 
 ```elixir
 iex> import Tempo.Sigils
-iex> {:ok, holidays} = Tempo.Holidays.holidays(:AU)
+iex> {:ok, holidays} = Tempo.Holidays.holidays(territory: :AU)
 iex> {:ok, diary} =
 ...>   Tempo.IntervalSet.new([
 ...>     Tempo.to_interval!(~o"2026-04-03T09/2026-04-03T10"),
@@ -89,7 +89,7 @@ A holiday whose own date falls on a weekend is often observed on another day. Th
 
 ```elixir
 iex> import Tempo.Sigils
-iex> {:ok, england} = Tempo.Holidays.holidays(:GB, subdivision: "ENG", exclude: :observance)
+iex> {:ok, england} = Tempo.Holidays.holidays(territory: :GB, subdivision: "ENG", exclude: :observance)
 iex> {:ok, this_year} = Tempo.to_interval(england, within: ~o"2026")
 iex> Tempo.IntervalSet.count(this_year)
 8
@@ -104,9 +104,9 @@ date-holidays writes a substitute day two ways, and both are observed in place o
 A holiday's `:type` is `:public`, `:bank`, `:school`, `:optional` or `:observance`. `:include` keeps the types it names and `:exclude` leaves types out, winning over `:include`; each takes a type or a list of them.
 
 ```elixir
-iex> {:ok, _days_off} = Tempo.Holidays.holidays(:DE, include: [:public, :bank])
-iex> {:ok, _without_observances} = Tempo.Holidays.holidays(:US, exclude: :observance)
-iex> Tempo.Holidays.holidays(:US, include: :festive)
+iex> {:ok, _days_off} = Tempo.Holidays.holidays(territory: :DE, include: [:public, :bank])
+iex> {:ok, _without_observances} = Tempo.Holidays.holidays(territory: :US, exclude: :observance)
+iex> Tempo.Holidays.holidays(territory: :US, include: :festive)
 {:error, {:invalid_holiday_type, :festive}}
 ```
 
@@ -120,7 +120,7 @@ Every occurrence is an interval — a span of days, not an instant — so a mult
 
 ```elixir
 iex> import Tempo.Sigils
-iex> {:ok, saudi} = Tempo.Holidays.holidays(:SA)
+iex> {:ok, saudi} = Tempo.Holidays.holidays(territory: :SA)
 iex> {:ok, this_year} = Tempo.to_interval(saudi, within: ~o"2026")
 iex> eid = Enum.find(Tempo.IntervalSet.members(this_year), &(Tempo.metadata(&1).name =~ "Eid al-Fitr"))
 iex> Tempo.equal?(eid, ~o"2026-03-19/2026-03-22")
@@ -147,18 +147,18 @@ A rule that depends on other holidays, such as a bridge day (`"08-14 if 08-15 is
 
 ## Holidays of your own
 
-`Tempo.Holidays.add/3` adds a holiday of your own to the set `Tempo.Holidays.holidays/2` returns, read from a rule with the options of `Tempo.Holidays.compile/2`, and `Tempo.Holidays.remove/2` removes holidays by id or name.
+`Tempo.Holidays.add/3` adds a holiday of your own to the set `Tempo.Holidays.holidays/1` returns, read from a rule with the options of `Tempo.Holidays.compile/2`, and `Tempo.Holidays.remove/2` removes holidays by id or name.
 
 ```elixir
 iex> import Tempo.Sigils
-iex> {:ok, public} = Tempo.Holidays.holidays(:AU, include: :public)
+iex> {:ok, public} = Tempo.Holidays.holidays(territory: :AU, include: :public)
 iex> {:ok, australia} = Tempo.Holidays.add(public, "1st friday in December", name: "Company Day")
 iex> {:ok, december} = Tempo.to_interval(australia, within: ~o"2026-12")
 iex> Tempo.IntervalSet.map(december, &Tempo.metadata(&1).name)
 ["Company Day", "Christmas Day", "Boxing Day"]
 
 iex> import Tempo.Sigils
-iex> {:ok, brazil} = Tempo.Holidays.holidays(:BR, include: [:public, :bank])
+iex> {:ok, brazil} = Tempo.Holidays.holidays(territory: :BR, include: [:public, :bank])
 iex> {:ok, anbima} = Tempo.Holidays.remove(brazil, "Election Day")
 iex> {:ok, october} = Tempo.to_interval(anbima, within: ~o"2026-10")
 iex> Tempo.IntervalSet.map(october, &Tempo.metadata(&1).name)
@@ -181,7 +181,7 @@ config :tempo_holidays,
   ]
 ```
 
-A configured holiday is one of the territory's, selected by type as the dataset's are: the optional Company Day above is left out of `holidays(:AU, include: :public)`. A territory's apply to its subdivisions too, and a subdivision's come after its territory's; `Tempo.Holidays.add/3` and `Tempo.Holidays.remove/2` then change what they give. The configuration is read at each request, so nothing needs to be started for it.
+A configured holiday is one of the territory's, selected by type as the dataset's are: the optional Company Day above is left out of `holidays(territory: :AU, include: :public)`. A territory's apply to its subdivisions too, and a subdivision's come after its territory's; `Tempo.Holidays.add/3` and `Tempo.Holidays.remove/2` then change what they give. The configuration is read at each request, so nothing needs to be started for it.
 
 ## Business days
 
@@ -189,7 +189,7 @@ A territory's weekend and its holidays are both Tempo values, so its business da
 
 ```elixir
 iex> import Tempo.Sigils
-iex> {:ok, brazil} = Tempo.Holidays.holidays(:BR, include: [:public, :bank])
+iex> {:ok, brazil} = Tempo.Holidays.holidays(territory: :BR, include: [:public, :bank])
 iex> {:ok, anbima} = Tempo.Holidays.remove(brazil, "Election Day")
 iex> {:ok, weekends} = Tempo.weekends(:BR)
 iex> {:ok, business_days} = Tempo.difference(~o"2026-01-02/2026-03-31", [weekends, anbima])
@@ -207,7 +207,7 @@ An Islamic or Hebrew day begins at sunset, not midnight. A day in Tempo is just 
 
 ```elixir
 iex> import Tempo.Sigils
-iex> {:ok, saudi} = Tempo.Holidays.holidays(:SA, include: :public)
+iex> {:ok, saudi} = Tempo.Holidays.holidays(territory: :SA, include: :public)
 iex> {:ok, this_year} = Tempo.to_interval(saudi, within: ~o"2026")
 iex> {:ok, evenings} = Tempo.Holidays.day_start(this_year)
 iex> eid = Enum.find(Tempo.IntervalSet.members(evenings), &(Tempo.metadata(&1).name =~ "Eid al-Fitr"))

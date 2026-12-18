@@ -1,5 +1,15 @@
 # Changelog
 
+## [v0.5.0] — Unreleased
+
+### Breaking changes
+
+* `Tempo.Holidays.holidays/2` is removed for `holidays/1`, which takes the territory by option: `holidays(:AU)` becomes `holidays(territory: :AU)`, and `holidays(:GB, subdivision: "ENG")` becomes `holidays(territory: :GB, subdivision: "ENG")`. With neither `:territory` nor `:locale`, the territory is Tempo's default, `Tempo.Territory.resolve(nil)`.
+
+### Added
+
+* `Tempo.Holidays.holiday/2` gives one holiday by its id or its name in any language, `holiday("Christmas Day", territory: :US)`, with the options of `holidays/1`. One match is the holiday itself, several a set of them; none is `{:error, {:unknown_holiday, name}}`.
+
 ## [v0.4.0] — 2026-12-17
 
 ### Breaking changes

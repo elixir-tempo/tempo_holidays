@@ -37,7 +37,7 @@ defmodule Tempo.Holidays.SchoolTerms.NSW do
     after the Eastern division's.
 
   A school day is a weekday that is not one of New South Wales' public holidays,
-  as `Tempo.Holidays.holidays/2` gives them, and school development days are
+  as `Tempo.Holidays.holidays/1` gives them, and school development days are
   school days. `terms/2`, `holidays/2` and `development_days/2` return interval
   sets, so they compose with the rest of Tempo.
 
@@ -364,7 +364,7 @@ defmodule Tempo.Holidays.SchoolTerms.NSW do
   # A school day is a weekday that is not a New South Wales public holiday.
   defp school_days do
     with {:ok, public_holidays} <-
-           Tempo.Holidays.holidays(:AU, subdivision: "NSW", include: :public),
+           Tempo.Holidays.holidays(territory: :AU, subdivision: "NSW", include: :public),
          do: Tempo.workdays(:AU, except: public_holidays)
   end
 

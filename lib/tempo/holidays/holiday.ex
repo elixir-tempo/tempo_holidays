@@ -4,7 +4,7 @@ defmodule Tempo.Holidays.Holiday do
   rule that places it in any year, and the dataset's dates around the rule.
 
   This is the loader's record (`Tempo.Holidays.Data`), not what the public API
-  returns: `Tempo.Holidays.holidays/2` reads each rule with `Tempo.DateRule`
+  returns: `Tempo.Holidays.holidays/1` reads each rule with `Tempo.DateRule`
   and gives the holiday as a member of a recurrence set (a `t:Tempo.t/0`) —
   its rule's recurrence, tagged with the holiday's `:id` (the rule), `:name`
   and `:type` — and `Tempo.to_interval/2` converts that set to occurrences

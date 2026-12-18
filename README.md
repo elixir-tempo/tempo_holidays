@@ -48,7 +48,7 @@ A territory's holidays are a set of recurrences; the days they fall on in a year
 
 ```elixir
 iex> import Tempo.Sigils
-iex> {:ok, holidays} = Tempo.Holidays.holidays(:AU, include: :public)
+iex> {:ok, holidays} = Tempo.Holidays.holidays(territory: :AU, include: :public)
 iex> {:ok, this_year} = Tempo.to_interval(holidays, within: ~o"2026")
 iex> Tempo.IntervalSet.count(this_year)
 9
@@ -63,7 +63,7 @@ A holiday of your own is a rule in the same grammar, and the business days of a 
 
 ```elixir
 iex> import Tempo.Sigils
-iex> {:ok, brazil} = Tempo.Holidays.holidays(:BR, include: [:public, :bank])
+iex> {:ok, brazil} = Tempo.Holidays.holidays(territory: :BR, include: [:public, :bank])
 iex> {:ok, anbima} = Tempo.Holidays.remove(brazil, "Election Day")
 iex> {:ok, weekends} = Tempo.weekends(:BR)
 iex> {:ok, business_days} = Tempo.difference(~o"2026-01-02/2026-03-31", [weekends, anbima])

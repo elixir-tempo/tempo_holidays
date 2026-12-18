@@ -13,7 +13,7 @@ defmodule Mix.Tasks.Tempo.Holidays.Gettext do
 
   A translation is a `holidays.po` under `priv/gettext/<locale>/LC_MESSAGES`
   (`mix gettext.merge priv/gettext --locale de` starts one from the
-  template). `Tempo.Holidays.holidays/2` reads it through
+  template). `Tempo.Holidays.holidays/1` reads it through
   `Tempo.Holidays.Gettext` where the dataset gives no name in a locale's
   language.
 

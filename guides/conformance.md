@@ -1,6 +1,6 @@
 # Conformance
 
-`tempo_holidays` is validated against [date-holidays](https://github.com/commenthol/date-holidays) itself. The upstream project ships a fixture corpus — the dates it computes for every territory across a range of years — and the conformance test checks that `Tempo.Holidays.holidays/2` gives the same Gregorian dates.
+`tempo_holidays` is validated against [date-holidays](https://github.com/commenthol/date-holidays) itself. The upstream project ships a fixture corpus — the dates it computes for every territory across a range of years — and the conformance test checks that `Tempo.Holidays.holidays/1` gives the same Gregorian dates.
 
 ## Running it
 
@@ -10,7 +10,7 @@ The corpus is large, so the test is opt-in:
 mix test --include conformance
 ```
 
-It downloads and caches the pinned date-holidays tarball. Then, for each territory and year of the fixtures, it asks `Tempo.Holidays.holidays/2` for the territory's holidays with `dates: :both` (a substituted holiday on its own date and on its substitute, as date-holidays lists them) and converts them over the year. For each rule of the fixture, the days our occurrences of that rule start on must hold every date the fixture gives the rule, and lie among the dates the fixture gives the year. A holiday is counted in the year it starts in, as date-holidays counts it, so a period date-holidays splits at the year end, and which we hold as one period, matches its January half by the period begun in December. Results are grouped into four buckets.
+It downloads and caches the pinned date-holidays tarball. Then, for each territory and year of the fixtures, it asks `Tempo.Holidays.holidays/1` for the territory's holidays with `dates: :both` (a substituted holiday on its own date and on its substitute, as date-holidays lists them) and converts them over the year. For each rule of the fixture, the days our occurrences of that rule start on must hold every date the fixture gives the rule, and lie among the dates the fixture gives the year. A holiday is counted in the year it starts in, as date-holidays counts it, so a period date-holidays splits at the year end, and which we hold as one period, matches its January half by the period begun in December. Results are grouped into four buckets.
 
 ## The buckets
 

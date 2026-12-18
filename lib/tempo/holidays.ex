@@ -28,7 +28,7 @@ defmodule Tempo.Holidays do
   Gregorian adds `:calendar`, that calendar's module. The set's own metadata
   names its territory, its subdivision and the `:dates` it gives.
 
-  The primary API is `holidays/2`. `add/3` and `remove/2` change the holidays
+  The primary API is `holidays/1`. `add/3` and `remove/2` change the holidays
   it gives with holidays of your own, and the `:holidays` configuration
   changes a territory's for every request; `compile/2` reads a holiday from a
   rule in the dataset's grammar, and `day_start/2` projects the Islamic and
@@ -36,7 +36,7 @@ defmodule Tempo.Holidays do
 
   ## Example
 
-      {:ok, holidays} = Tempo.Holidays.holidays(:AU)
+      {:ok, holidays} = Tempo.Holidays.holidays(territory: :AU)
       {:ok, this_year} = Tempo.to_interval(holidays, within: ~o"2026")
 
       {:ok, clashes} = Tempo.intersection(my_diary, holidays, metadata: :merge)
@@ -51,13 +51,6 @@ defmodule Tempo.Holidays do
   alias Tempo.Interval
   alias Tempo.IntervalSet
   alias Tempo.RecurrenceSet
-
-  @typedoc """
-  A holiday request's target: a positional CLDR territory code (atom or string,
-  always a territory — never a language), a `t:Localize.LanguageTag.t/0`, or a
-  keyword list carrying a `:territory` or `:locale` option.
-  """
-  @type target :: atom() | String.t() | Localize.LanguageTag.t() | keyword()
 
   @typedoc """
   The dates a holiday observed on another day is given on: `:substitute` the
@@ -125,20 +118,22 @@ defmodule Tempo.Holidays do
 
   ### Arguments
 
-  * `target` names the territory — a positional CLDR territory code (`:AU`,
-    `"AU"`, always a territory, never a language) or a `t:Localize.LanguageTag.t/0`.
-    Omit it and pass the target by option instead. See `Tempo.Holidays.Locale`.
+  * `options` is a keyword list of the options below.
 
   ### Options
 
-  * `:territory` — an explicit CLDR territory code, validated (`territory: :SA`
-    is Saudi Arabia).
+  * `:territory` — a CLDR territory code, validated (`territory: :SA` is Saudi
+    Arabia). It wins over `:locale` when both are given.
 
   * `:locale` — a BCP 47 locale identifier or `t:Localize.LanguageTag.t/0` whose
     territory is derived (`locale: "en-US-u-sd-usca"` selects California), and
     the language holidays are named in (`Tempo.Holidays.Names`). With
     `:territory`, it names the language alone (`territory: :US, locale: "de"`).
     The default is `Localize.get_locale/0`'s language, for the names.
+
+  * With neither `:territory` nor `:locale`, the territory is
+    `Tempo.Territory.resolve(nil)`'s: the `:default_territory` of the
+    `:ex_tempo` application, and failing that the current locale's.
 
   * `:subdivision` — a subdivision code, the ISO 3166-2 part after the
     territory's (`"ENG"`, `"CA"`), or the whole code (`"GB-ENG"`), in place of
@@ -178,11 +173,12 @@ defmodule Tempo.Holidays do
     `{:invalid_dates, value}`, `{:invalid_config, entry}` or
     `{:invalid_option, option}`, or
 
-  * an error `compile/2` returns for a rule the configuration adds.
+  * an error `compile/2` returns for a rule the configuration adds, or
+    `Tempo.Territory.resolve/1` for the default territory.
 
   ### Examples
 
-      iex> {:ok, holidays} = Tempo.Holidays.holidays(:AU)
+      iex> {:ok, holidays} = Tempo.Holidays.holidays(territory: :AU)
       iex> holidays |> Tempo.RecurrenceSet.members() |> Enum.map(&Tempo.metadata(&1).name) |> Enum.take(2)
       ["New Year’s Day", "Australia Day"]
       iex> Tempo.metadata(holidays)
@@ -192,51 +188,184 @@ defmodule Tempo.Holidays do
       iex> austria |> Tempo.RecurrenceSet.members() |> Enum.map(&Tempo.metadata(&1).name) |> Enum.take(2)
       ["Neujahr", "Heilige Drei Könige"]
 
-      iex> {:ok, banking} = Tempo.Holidays.holidays(:AT, include: :bank)
+      iex> {:ok, banking} = Tempo.Holidays.holidays(territory: :AT, include: :bank)
       iex> banking |> Tempo.RecurrenceSet.members() |> Enum.map(&Tempo.metadata(&1).type) |> Enum.uniq()
       [:bank]
 
       iex> import Tempo.Sigils
-      iex> {:ok, england} = Tempo.Holidays.holidays(:GB, subdivision: "ENG", exclude: :observance)
+      iex> {:ok, england} = Tempo.Holidays.holidays(territory: :GB, subdivision: "ENG", exclude: :observance)
       iex> {:ok, this_year} = Tempo.to_interval(england, within: ~o"2026")
       iex> Tempo.IntervalSet.count(this_year)
       8
 
   """
-  @spec holidays(target(), keyword()) ::
+  @spec holidays(keyword()) ::
           {:ok, Tempo.t()} | {:error, {atom(), term()} | Exception.t()}
-  def holidays(target \\ [], options \\ [])
+  def holidays(options \\ [])
 
-  def holidays(options, extra) when is_list(options) and is_list(extra),
-    do: holiday_set(nil, extra ++ options)
+  def holidays(options) when is_list(options) do
+    with {:ok, request} <- requested(options) do
+      members = selected_members(request.holidays, request.types, request.dates)
+      RecurrenceSet.new(members, metadata: request.metadata)
+    end
+  end
 
-  def holidays(target, options), do: holiday_set(target, options)
+  def holidays(options) do
+    {:error, {:invalid_option, options}}
+  end
 
-  defp holiday_set(target, options) do
+  @doc """
+  Returns one holiday of a territory, by its name or id.
+
+  A holiday is returned as `holidays/1` builds it, with its id, name and
+  type in its metadata. A name can belong to more than one holiday —
+  England's Christmas Day is its date and a substitute day of its own — and
+  then the result is a set of every holiday of that name. A holiday decided
+  against others, a bridge day or a holiday moved off another, carries the
+  holidays it depends on, as `holidays/1` does when its type leaves them out.
+
+  ### Arguments
+
+  * `name` is a holiday's id or its name in any language the data or the
+    configuration gives it (`"Christmas Day"`, `"Christtag"`). A holiday's id
+    is its rule, unless `add/3` gave it another.
+
+  * `options` is a keyword list of the options below.
+
+  ### Options
+
+  * `:territory` — the territory whose holiday it is, a CLDR territory code
+    (`:US`, `"GB"`). It wins over `:locale` when both are given.
+
+  * `:locale` — a BCP 47 locale identifier or `t:Localize.LanguageTag.t/0`
+    whose territory is taken (`"de-AT"` is Austria, `"en-US-u-sd-usca"`
+    California) and whose language the holiday is named in. The default is
+    `Localize.get_locale/0`, for the name.
+
+  * With neither `:territory` nor `:locale`, the territory is
+    `Tempo.Territory.resolve(nil)`'s: the `:default_territory` of the
+    `:ex_tempo` application, and failing that the current locale's.
+
+  * The other options of `holidays/1`: `:subdivision`, `:include`,
+    `:exclude` and `:dates`. `:include` and `:exclude` narrow the holidays of
+    the name found.
+
+  ### Returns
+
+  * `{:ok, holiday}` — the holiday (a `t:Tempo.t/0`) when one holiday has
+    that name or id, as it is a member of the set `holidays/1` returns, with
+    its `:id`, `:name` and `:type` in its metadata, or
+
+  * `{:ok, recurrence_set}` — a recurrence set (a `t:Tempo.t/0`) of the
+    holidays when more than one has that name, with the metadata
+    `holidays/1` gives its set, or
+
+  * `{:error, {:unknown_holiday, name}}` when no holiday the request keeps
+    has that name or id, or
+
+  * `{:error, {:invalid_name, name}}` for a name that is not a string, or
+
+  * an error `holidays/1` returns for the same options, or
+    `Tempo.Territory.resolve/1` for the default territory.
+
+  ### Examples
+
+      iex> import Tempo.Sigils
+      iex> {:ok, christmas} = Tempo.Holidays.holiday("Christmas Day", territory: :US)
+      iex> Tempo.metadata(christmas).name
+      "Christmas Day"
+      iex> {:ok, days} = Tempo.to_interval(christmas, within: ~o"2026/2028")
+      iex> Tempo.IntervalSet.map(days, &Tempo.to_iso8601!(Tempo.Interval.from(&1)))
+      ["2026Y12M25D", "2027Y12M24D", "2028Y12M25D"]
+
+      iex> {:ok, christtag} = Tempo.Holidays.holiday("Christmas Day", locale: "de-AT")
+      iex> Tempo.metadata(christtag).name
+      "Christtag"
+
+      iex> Tempo.Holidays.holiday("Christmas", territory: :US)
+      {:error, {:unknown_holiday, "Christmas"}}
+
+  """
+  @spec holiday(String.t(), keyword()) ::
+          {:ok, Tempo.t()} | {:error, {atom(), term()} | Exception.t()}
+  def holiday(name, options \\ [])
+
+  def holiday(name, options) when is_binary(name) and is_list(options) do
+    with {:ok, request} <- requested(options) do
+      members = named_members(request, name)
+      holiday_of(members, name, request.metadata)
+    end
+  end
+
+  def holiday(name, options) when is_binary(name) do
+    {:error, {:invalid_option, options}}
+  end
+
+  def holiday(name, _options) do
+    {:error, {:invalid_name, name}}
+  end
+
+  # The territory a request names by option. With neither `:territory` nor
+  # `:locale`, it is Tempo's default territory; with either, the options name
+  # it (`Tempo.Holidays.Locale.resolve/2`, `:territory` winning).
+  defp requested_territory(options) do
+    if Keyword.has_key?(options, :territory) or Keyword.has_key?(options, :locale) do
+      {:ok, nil}
+    else
+      Tempo.Territory.resolve(nil)
+    end
+  end
+
+  # The members of the holidays of a name, of the types a request keeps, each
+  # carrying the holidays it is decided against: no other holiday is in its set.
+  defp named_members(request, name) do
+    for {holiday, _expression} = named <- request.holidays,
+        holiday.type in request.types,
+        named_in?(named, [name]),
+        member <- holiday_member(holiday, elem(named, 1), request.holidays, [], request.dates),
+        do: member
+  end
+
+  defp holiday_of([], name, _metadata) do
+    {:error, {:unknown_holiday, name}}
+  end
+
+  defp holiday_of([member], _name, _metadata) do
+    {:ok, member}
+  end
+
+  defp holiday_of([_, _ | _] = members, _name, metadata) do
+    RecurrenceSet.new(members, metadata: metadata)
+  end
+
+  # What a request asks for: the territory's holidays, the dataset's and the
+  # configured, each beside its expression and named in the request's locale;
+  # the types it keeps, the dates it gives and the metadata of its set.
+  defp requested(options) do
     with :ok <- known_options(options, @options),
          {:ok, types} <- selected_types(options),
          {:ok, dates} <- selected_dates(options),
+         {:ok, target} <- requested_territory(options),
          {:ok, resolved} <- Locale.resolve(target, options),
          {:ok, subdivision} <- Data.subdivision(resolved.territory, resolved.subdivision),
          {:ok, changes} <- configured_changes(resolved.territory, subdivision),
          {:ok, dataset} <- read_holidays(resolved.territory, subdivision, dates),
          {:ok, territorial} <- with_own(dataset, changes, dates),
-         {:ok, locale} <- names_locale(target, options),
+         {:ok, locale} <- names_locale(options),
          {:ok, languages} <- Data.languages(resolved.territory) do
-      named = in_locale(territorial, locale, languages)
-      members = selected_members(named, types, dates)
-      metadata = set_metadata(resolved.territory, subdivision, dates)
-      RecurrenceSet.new(members, metadata: metadata)
+      {:ok,
+       %{
+         holidays: in_locale(territorial, locale, languages),
+         types: types,
+         dates: dates,
+         metadata: set_metadata(resolved.territory, subdivision, dates)
+       }}
     end
   end
 
-  # The locale a request's holiday names are read in: the target's, when it
-  # is a locale, the `:locale` option's, or the process's.
-  defp names_locale(%Localize.LanguageTag{} = target, _options) do
-    {:ok, target}
-  end
-
-  defp names_locale(_target, options) do
+  # The locale a request's holiday names are read in: the `:locale` option's,
+  # or the process's.
+  defp names_locale(options) do
     case Keyword.fetch(options, :locale) do
       {:ok, locale} -> validated_locale(locale)
       :error -> {:ok, Localize.get_locale()}
@@ -753,7 +882,7 @@ defmodule Tempo.Holidays do
   The rule is written in the date-holidays grammar the dataset's holidays are
   written in, which Tempo reads with `Tempo.DateRule`: `"12-25"`, `"4th
   thursday in November"`, `"01-26 and if saturday, sunday then next monday"`,
-  `"15 Nisan"`. The holiday is tagged as a member of `holidays/2` is, so it
+  `"15 Nisan"`. The holiday is tagged as a member of `holidays/1` is, so it
   sits beside a territory's holidays as one of them.
 
   A rule that depends on other holidays, a bridge day (`"08-14 if 08-15 is
@@ -781,7 +910,7 @@ defmodule Tempo.Holidays do
     type. The default is `%{}`.
 
   * `:dates` — the dates a holiday observed on another day is given on,
-    `:substitute`, `:gazetted` or `:both`, as for `holidays/2`. The default
+    `:substitute`, `:gazetted` or `:both`, as for `holidays/1`. The default
     is `:substitute`.
 
   ### Returns
@@ -869,19 +998,19 @@ defmodule Tempo.Holidays do
 
   The holiday is read from its rule as `compile/2` reads it, with the
   `:dates` the set was read with, and takes the place of a holiday of the
-  same id. It is added whatever its type: a selection by type in `holidays/2`
+  same id. It is added whatever its type: a selection by type in `holidays/1`
   selects the territory's holidays, not yours.
 
   A holiday that depends on others, a bridge day or a holiday moved off
   another, is decided against the holidays in the set when the set converts:
   an added holiday that depends on the set's, and a holiday of the set that
-  depends on yours. The exception is a holiday whose dependency `holidays/2`
+  depends on yours. The exception is a holiday whose dependency `holidays/1`
   left out by type, which carries the holidays it depends on as they were
   read and does not see yours.
 
   ### Arguments
 
-  * `holidays` is a set of holidays as `holidays/2` returns it.
+  * `holidays` is a set of holidays as `holidays/1` returns it.
 
   * `rule` is a holiday rule in the date-holidays grammar. See
     [the grammar](https://hexdocs.pm/ex_tempo/date-rule-grammar.html).
@@ -908,7 +1037,7 @@ defmodule Tempo.Holidays do
   ### Example
 
       iex> import Tempo.Sigils
-      iex> {:ok, holidays} = Tempo.Holidays.holidays(:AU, include: :public)
+      iex> {:ok, holidays} = Tempo.Holidays.holidays(territory: :AU, include: :public)
       iex> {:ok, holidays} = Tempo.Holidays.add(holidays, "1st friday in December", name: "Company Day")
       iex> {:ok, december} = Tempo.to_interval(holidays, within: ~o"2026-12")
       iex> Tempo.IntervalSet.map(december, &Tempo.metadata(&1).name)
@@ -945,12 +1074,12 @@ defmodule Tempo.Holidays do
 
   Names repeat where ids do not, so a name removes every holiday of that
   name. A holiday that depends on one removed, a bridge day or a holiday
-  moved off another, no longer counts it, unless `holidays/2` left out the
+  moved off another, no longer counts it, unless `holidays/1` left out the
   type it depends on and it carries those holidays as they were read.
 
   ### Arguments
 
-  * `holidays` is a set of holidays as `holidays/2` returns it.
+  * `holidays` is a set of holidays as `holidays/1` returns it.
 
   * `names` is a holiday's id or name, or a list of them. A holiday's id is
     its rule, unless `add/3` gave it another.
@@ -967,7 +1096,7 @@ defmodule Tempo.Holidays do
   ### Example
 
       iex> import Tempo.Sigils
-      iex> {:ok, holidays} = Tempo.Holidays.holidays(:AU, include: :public)
+      iex> {:ok, holidays} = Tempo.Holidays.holidays(territory: :AU, include: :public)
       iex> {:ok, holidays} = Tempo.Holidays.remove(holidays, "Boxing Day")
       iex> {:ok, december} = Tempo.to_interval(holidays, within: ~o"2026-12")
       iex> Tempo.IntervalSet.map(december, &Tempo.metadata(&1).name)
@@ -1010,7 +1139,7 @@ defmodule Tempo.Holidays do
   ### Arguments
 
   * `occurrences` is a set (a `t:Tempo.t/0`) of holiday occurrences, as
-    `Tempo.to_interval/2` converts the set `holidays/2` returns.
+    `Tempo.to_interval/2` converts the set `holidays/1` returns.
 
   ### Returns
 
@@ -1026,7 +1155,7 @@ defmodule Tempo.Holidays do
   ### Example
 
       iex> import Tempo.Sigils
-      iex> {:ok, holidays} = Tempo.Holidays.holidays(:SA, include: :public)
+      iex> {:ok, holidays} = Tempo.Holidays.holidays(territory: :SA, include: :public)
       iex> {:ok, this_year} = Tempo.to_interval(holidays, within: ~o"2026")
       iex> {:ok, evenings} = Tempo.Holidays.day_start(this_year)
       iex> eid = Enum.find(Tempo.IntervalSet.members(evenings), &(Tempo.metadata(&1).name =~ "Eid al-Fitr"))

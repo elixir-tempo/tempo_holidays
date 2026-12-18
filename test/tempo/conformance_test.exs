@@ -1,5 +1,5 @@
 defmodule Tempo.Holidays.ConformanceTest do
-  # Holds `Tempo.Holidays.holidays/2` to date-holidays' own output: for each
+  # Holds `Tempo.Holidays.holidays/1` to date-holidays' own output: for each
   # territory and year of its fixtures, the days our occurrences of each rule
   # start on must hold the fixture's dates for that rule and lie among the
   # fixture's dates that year (see `Tempo.Holidays.Conformance`). The gate is

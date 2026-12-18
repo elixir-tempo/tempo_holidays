@@ -7,20 +7,20 @@ defmodule Tempo.Holidays.NamesTest do
   alias Tempo.Holidays
   alias Tempo.Holidays.{Data, Gettext, Holiday, Names}
 
-  defp names(holidays) do
+  defp names(%Tempo{} = holidays) do
     holidays
     |> Tempo.RecurrenceSet.members()
     |> Enum.map(&Tempo.metadata(&1).name)
   end
 
-  defp names(target, options) do
-    {:ok, holidays} = Holidays.holidays(target, options)
+  defp names(options) when is_list(options) do
+    {:ok, holidays} = Holidays.holidays(options)
     names(holidays)
   end
 
   describe "the dataset's name in the locale's language" do
     test "a locale's language and territory, then its language" do
-      austrian = names([], locale: "de-AT")
+      austrian = names(locale: "de-AT")
 
       assert "Neujahr" in austrian
       # Named only `de-at`, as Austria names it.
@@ -28,37 +28,37 @@ defmodule Tempo.Holidays.NamesTest do
     end
 
     test "under CLDR's code where the dataset writes another" do
-      assert "元日" in names([], locale: "ja-JP")
-      assert Enum.any?(names([], locale: "cs-CZ"), &String.starts_with?(&1, "Nový rok"))
+      assert "元日" in names(locale: "ja-JP")
+      assert Enum.any?(names(locale: "cs-CZ"), &String.starts_with?(&1, "Nový rok"))
     end
 
     test "the language of a territory named apart from it" do
-      assert "Neujahr" in names([], territory: :AT, locale: "de")
+      assert "Neujahr" in names(territory: :AT, locale: "de")
     end
 
     test "the process's locale where none is given" do
       # The locale is the test process's own, and ends with it.
       Localize.put_locale("de")
 
-      assert "Neujahr" in names(:AT, [])
+      assert "Neujahr" in names(territory: :AT)
     end
   end
 
   describe "where the dataset has no name in the locale's language" do
     test "the catalog's translation comes first" do
-      us = names([], territory: :US, locale: "eo")
+      us = names(territory: :US, locale: "eo")
 
       assert "Tago de la Liberigo" in us
       refute "Juneteenth" in us
     end
 
     test "then English" do
-      assert "Labour Day" in names([], territory: :US, locale: "eo")
+      assert "Labour Day" in names(territory: :US, locale: "eo")
     end
 
     test "then the territory's own language: Glarus' Näfelser Fahrt, in German" do
-      assert "Näfelser Fahrt" in names([], locale: "en-CH", subdivision: "GL")
-      assert "Bataille de Näfels" in names([], locale: "fr-CH", subdivision: "GL")
+      assert "Näfelser Fahrt" in names(locale: "en-CH", subdivision: "GL")
+      assert "Bataille de Näfels" in names(locale: "fr-CH", subdivision: "GL")
     end
   end
 
@@ -67,8 +67,8 @@ defmodule Tempo.Holidays.NamesTest do
       Application.put_env(:tempo_holidays, :holidays, AT: [remove: ["Neujahr"]])
       on_exit(fn -> Application.delete_env(:tempo_holidays, :holidays) end)
 
-      refute "New Year's Day" in names([], locale: "en-AT")
-      refute "Neujahr" in names([], locale: "de-AT")
+      refute "New Year's Day" in names(locale: "en-AT")
+      refute "Neujahr" in names(locale: "de-AT")
     end
   end
 

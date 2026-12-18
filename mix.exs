@@ -100,6 +100,8 @@ defmodule Tempo.Holidays.MixProject do
       main: "readme",
       source_ref: "v#{@version}",
       formatters: ["html", "markdown"],
+      # The changelog names functions earlier releases removed.
+      skip_undefined_reference_warnings_on: ["CHANGELOG.md"],
       extras: [
         "README.md",
         "guides/user-guide.md",

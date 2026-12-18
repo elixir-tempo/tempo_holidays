@@ -31,8 +31,8 @@ defmodule Tempo.Holidays.ConfiguredHolidaysTest do
         do: Tempo.Interval.from(occurrence)
   end
 
-  defp days_named(target, name, options) do
-    {:ok, holidays} = Holidays.holidays(target, options)
+  defp days_named(territory, name, options) do
+    {:ok, holidays} = Holidays.holidays([territory: territory] ++ options)
     days_named(holidays, name)
   end
 
@@ -78,7 +78,7 @@ defmodule Tempo.Holidays.ConfiguredHolidaysTest do
 
   test "add/3 and remove/2 change the holidays the configuration gives" do
     configure(AU: [add: [{"12-04", id: "company-day", name: "Company Day"}]])
-    {:ok, holidays} = Holidays.holidays(:AU)
+    {:ok, holidays} = Holidays.holidays(territory: :AU)
 
     {:ok, moved} = Holidays.add(holidays, "12-11", id: "company-day", name: "Company Day")
     {:ok, removed} = Holidays.remove(holidays, "Company Day")
@@ -89,21 +89,27 @@ defmodule Tempo.Holidays.ConfiguredHolidaysTest do
 
   test "a configuration that is not well formed is an error" do
     configure(AU: [append: [@company_day]])
-    assert Holidays.holidays(:AU) == {:error, {:invalid_config, {:AU, [append: [@company_day]]}}}
+
+    assert Holidays.holidays(territory: :AU) ==
+             {:error, {:invalid_config, {:AU, [append: [@company_day]]}}}
 
     configure(%{AU: [add: [@company_day]]})
 
-    assert Holidays.holidays(:AU) ==
+    assert Holidays.holidays(territory: :AU) ==
              {:error, {:invalid_config, %{AU: [add: [@company_day]]}}}
 
     configure(AU: [add: 42])
-    assert Holidays.holidays(:AU) == {:error, {:invalid_config, {:AU, [add: 42]}}}
+    assert Holidays.holidays(territory: :AU) == {:error, {:invalid_config, {:AU, [add: 42]}}}
 
     # Types are a request's to select, with `:include` and `:exclude`.
     configure(AU: [remove: :observance])
-    assert Holidays.holidays(:AU) == {:error, {:invalid_config, {:AU, [remove: :observance]}}}
+
+    assert Holidays.holidays(territory: :AU) ==
+             {:error, {:invalid_config, {:AU, [remove: :observance]}}}
 
     configure(AU: [include: [@company_day]])
-    assert Holidays.holidays(:AU) == {:error, {:invalid_config, {:AU, [include: [@company_day]]}}}
+
+    assert Holidays.holidays(territory: :AU) ==
+             {:error, {:invalid_config, {:AU, [include: [@company_day]]}}}
   end
 end

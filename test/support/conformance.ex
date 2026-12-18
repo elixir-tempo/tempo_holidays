@@ -2,7 +2,7 @@ defmodule Tempo.Holidays.Conformance do
   @moduledoc false
 
   # Test-only. Runs date-holidays fixtures through the public path: for each
-  # territory and year, the holidays `Tempo.Holidays.holidays/2` gives with
+  # territory and year, the holidays `Tempo.Holidays.holidays/1` gives with
   # `dates: :both` (the dates as date-holidays gives them, a substituted
   # holiday's own date and its substitute), converted over the year, and
   # checks, rule by rule, that the days our occurrences of a rule start on hold
@@ -158,9 +158,12 @@ defmodule Tempo.Holidays.Conformance do
   # are the country's. The library refuses an unknown subdivision; the harness
   # reads the country's for it, as date-holidays does.
   defp holidays_for(code, subdivision) do
-    case Holidays.holidays(code, subdivision: subdivision, dates: :both) do
-      {:error, {:unknown_subdivision, _subdivision}} -> Holidays.holidays(code, dates: :both)
-      result -> result
+    case Holidays.holidays(territory: code, subdivision: subdivision, dates: :both) do
+      {:error, {:unknown_subdivision, _subdivision}} ->
+        Holidays.holidays(territory: code, dates: :both)
+
+      result ->
+        result
     end
   end
 

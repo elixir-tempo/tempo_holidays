@@ -2,10 +2,11 @@ defmodule Tempo.Holidays.Locale do
   @moduledoc """
   Resolve a holiday request's target territory.
 
-  A request names its target as a positional CLDR territory code (`:US`, `"US"`)
-  or `t:Localize.LanguageTag.t/0`, or through a `:territory` or `:locale` option.
-  `resolve/2` turns any of these into the territory and the subdivision within
-  it:
+  A request names its territory through a `:territory` or `:locale` option;
+  with neither, `Tempo.Holidays.holidays/1` passes Tempo's default territory
+  as a positional CLDR territory code (`:US`, `"US"`) or
+  `t:Localize.LanguageTag.t/0`. `resolve/2` turns any of these into the
+  territory and the subdivision within it:
 
   * `:territory` — the country (`"US"`).
 
@@ -81,9 +82,10 @@ defmodule Tempo.Holidays.Locale do
 
   def resolve(_target, options), do: {:error, {:invalid_option, options}}
 
-  # A bare positional target is a territory (a `LanguageTag` is a locale); this is
-  # the sugar for `holidays(:AU)` / `materialise(:AU, year)`. A territory code
-  # is never parsed as a language, so `:SA` is Saudi Arabia, not Sanskrit.
+  # A bare positional target is a territory (a `LanguageTag` is a locale): the
+  # default territory `Tempo.Holidays.holidays/1` passes when neither option is
+  # given. A territory code is never parsed as a language, so `:SA` is Saudi
+  # Arabia, not Sanskrit.
   defp from_positional(%Localize.LanguageTag{} = tag, options) do
     {:ok, apply_overrides(from_tag(tag), options)}
   end

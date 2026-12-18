@@ -12,6 +12,10 @@ Work on `tempo_holidays`. Design notes live in `plans/` once a topic needs more 
 
 ## Done
 
+* [x] **`holidays/1` and `holiday/2`** — the territory by `:territory` or `:locale` option only, Tempo's default territory with neither; `holidays/2` removed. 2026-12-18.
+
+* [x] **`holiday/2`** — one holiday of a territory by id or name in any language, the holiday itself or a set when several share the name, carrying what a bridge or moved holiday depends on; `{:unknown_holiday, name}` otherwise. 2026-12-17.
+
 * [x] **Release 0.4.0** — the date-holidays 4.0.1 data on ex_tempo 2.8 from hex, with Calendrical 2.6 and Localize 1.12. 2026-12-17, v0.4.0.
 
 * [x] **ex_tempo from hex again** — `{:ex_tempo, "~> 2.8"}` in place of the `../tempo` path dependency; 2.8.0 reads the 4.0.1 rules 2.7.0 did not. Data rebuilt with no rule unread; 255 tests pass and conformance is unchanged. 2026-12-17.
