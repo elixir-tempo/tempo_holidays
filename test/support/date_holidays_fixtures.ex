@@ -110,6 +110,7 @@ defmodule Tempo.Holidays.Fixtures do
       %{
         rule: entry["rule"],
         date: fixture_date(entry["date"]),
+        start: entry["start"],
         name: entry["name"],
         type: entry["type"],
         substitute: entry["substitute"] == true

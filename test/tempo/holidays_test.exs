@@ -572,6 +572,37 @@ defmodule Tempo.HolidaysTest do
     end
   end
 
+  # date-holidays gives a holiday once on a day: of the holidays of one name,
+  # in the territory's own language, that start on the same day, the first in
+  # its order.
+  describe "repeated holidays" do
+    test "a holiday two rules give on one day is given once, and its observed day kept" do
+      {:ok, weekday} = holidays_in(:AU, ~o"2028", subdivision: "NSW")
+      {:ok, saturday} = holidays_in(:AU, ~o"2020", subdivision: "NSW")
+
+      assert dates_of(weekday, "Anzac Day") == [~o"2028Y4M25D"]
+      assert dates_of(saturday, "Anzac Day") == [~o"2020Y4M25D", ~o"2020Y4M27D"]
+    end
+
+    test "a repeat is the same name in the territory's own language" do
+      # Swiss German names both of Switzerland's 26 December rules
+      # Stephanstag; Neuchâtel names them in French, Saint-Etienne and
+      # Lendemain de Noël.
+      {:ok, switzerland} = holidays_in(:CH, ~o"2022-12")
+      {:ok, neuchatel} = holidays_in(:CH, ~o"2022-12", subdivision: "NE")
+
+      assert dates_of(switzerland, "Boxing Day") == [~o"2022Y12M26D"]
+      assert dates_of(neuchatel, "Boxing Day") == [~o"2022Y12M26D", ~o"2022Y12M26D"]
+    end
+
+    test "a holiday decided against the others by type is kept as it is" do
+      # Japan's 22 September bridge shares its name with three other rules.
+      {:ok, japan} = holidays_in(:JP, ~o"2019")
+
+      assert dates_of(japan, "Citizens’ Holiday") == [~o"2019Y4M30D", ~o"2019Y5M2D"]
+    end
+  end
+
   describe "holiday/2" do
     test "one holiday of the name is the holiday itself, on its substitute day when observed" do
       {:ok, christmas} = Holidays.holiday("Christmas Day", territory: :US)
@@ -583,7 +614,9 @@ defmodule Tempo.HolidaysTest do
                type: :public
              }
 
-      assert IntervalSet.map(days, &Tempo.Interval.from/1) == [
+      # Every occurrence carries the holiday's name, the substitute day of 2027
+      # among them.
+      assert dates_of(days, "Christmas Day") == [
                ~o"2026Y12M25D",
                ~o"2027Y12M24D",
                ~o"2028Y12M25D",

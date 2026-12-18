@@ -20,7 +20,8 @@ defmodule Tempo.Holidays.Conformance do
   @divergence_labels %{
     islamic: "Islamic holidays where Tempo is more correct than date-holidays",
     stale_subdivision_fixture: "Fixtures for subdivisions the data no longer defines",
-    removed_by_subdivision: "Rules a subdivision removes that its fixture still lists"
+    removed_by_subdivision: "Rules a subdivision removes that its fixture still lists",
+    start_time_repeat: "Holidays of one name on one day at two start times, given once here"
   }
 
   # What each kind of extra day is, as the summary reports it. The first is a
@@ -118,7 +119,8 @@ defmodule Tempo.Holidays.Conformance do
       rules: our_rules(code, subdivision),
       parent_rules: parent_rules(code, subdivision),
       unknown_subdivision: unknown_subdivision?(code, subdivision),
-      unrefreshed_subdivision: unrefreshed_subdivision?(subdivision)
+      unrefreshed_subdivision: unrefreshed_subdivision?(subdivision),
+      start_time_repeats: start_time_repeats(holidays)
     }
 
     holidays
@@ -128,6 +130,28 @@ defmodule Tempo.Holidays.Conformance do
       check_rule(rule, MapSet.new(dates), context, acc)
     end)
     |> check_extra_days(holidays, context)
+  end
+
+  # The rules and dates of a fixture's holidays that share a name and a day
+  # with another starting at another time: American Samoa's Christmas Eve
+  # from midnight and from noon, Malaysia's 2022 Eid al-Adha from midnight
+  # and from sunset. date-holidays keeps both, as it keeps one holiday per
+  # name and start; a holiday has no start time here, so one is given.
+  defp start_time_repeats(holidays) do
+    holidays
+    |> Enum.filter(&(is_binary(&1.rule) and is_struct(&1.date, Date)))
+    |> Enum.group_by(&{&1.name, &1.date})
+    |> Enum.flat_map(&at_two_starts/1)
+    |> MapSet.new()
+  end
+
+  defp at_two_starts({{_name, date}, entries}) do
+    starts = entries |> Enum.map(& &1.start) |> Enum.uniq()
+
+    case starts do
+      [_, _ | _] -> Enum.map(entries, &{&1.rule, date})
+      _one -> []
+    end
   end
 
   # A fixture territory is `<country>[-<state>[-<region>]]`, e.g. `US-CA` or
@@ -317,18 +341,41 @@ defmodule Tempo.Holidays.Conformance do
   defp record(acc, context, detail) do
     feature = feature(context.rule)
 
-    if accepted_divergence?(feature) do
-      # A known, accepted difference between date-holidays and our upstream —
-      # not a defect — so it is tracked apart from `mismatched` and not sampled.
-      bump(acc, :divergent, feature)
-    else
-      sample =
-        Map.merge(%{territory: context.territory, year: context.year, rule: context.rule}, detail)
+    cond do
+      start_time_repeat?(context, detail) ->
+        bump(acc, :divergent, :start_time_repeat)
 
-      acc
-      |> bump(:mismatched, feature)
-      |> add_sample(sample, context.limit)
+      accepted_divergence?(feature) ->
+        # A known, accepted difference between date-holidays and our
+        # upstream — not a defect — so it is tracked apart from `mismatched`
+        # and not sampled.
+        bump(acc, :divergent, feature)
+
+      true ->
+        sample =
+          Map.merge(
+            %{territory: context.territory, year: context.year, rule: context.rule},
+            detail
+          )
+
+        acc
+        |> bump(:mismatched, feature)
+        |> add_sample(sample, context.limit)
     end
+  end
+
+  # Every day of the rule we do not give is one it shares with a holiday of
+  # its name starting at another time, which we give in its place, and every
+  # day we give is one date-holidays lists.
+  defp start_time_repeat?(context, %{expected: expected, ours: ours}) do
+    missing = MapSet.difference(expected, ours)
+
+    MapSet.size(missing) > 0 and MapSet.subset?(ours, context.all_dates) and
+      Enum.all?(missing, &MapSet.member?(context.start_time_repeats, {context.rule, &1}))
+  end
+
+  defp start_time_repeat?(_context, _detail) do
+    false
   end
 
   # Islamic holidays where Tempo is more correct than date-holidays. Calendrical's

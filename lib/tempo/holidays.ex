@@ -205,7 +205,7 @@ defmodule Tempo.Holidays do
 
   def holidays(options) when is_list(options) do
     with {:ok, request} <- requested(options) do
-      members = selected_members(request.holidays, request.types, request.dates)
+      members = selected_members(request)
       RecurrenceSet.new(members, metadata: request.metadata)
     end
   end
@@ -323,11 +323,14 @@ defmodule Tempo.Holidays do
   # The members of the holidays of a name, of the types a request keeps, each
   # carrying the holidays it is decided against: no other holiday is in its set.
   defp named_members(request, name) do
-    for {holiday, _expression} = named <- request.holidays,
-        holiday.type in request.types,
-        named_in?(named, [name]),
-        member <- holiday_member(holiday, elem(named, 1), request.holidays, [], request.dates),
-        do: member
+    named =
+      for {holiday, _expression} = named <- request.holidays,
+          holiday.type in request.types,
+          named_in?(named, [name]),
+          member <- holiday_member(holiday, elem(named, 1), request.holidays, [], request.dates),
+          do: {holiday, member}
+
+    without_repeats(named, request.languages)
   end
 
   defp holiday_of([], name, _metadata) do
@@ -356,10 +359,11 @@ defmodule Tempo.Holidays do
          {:ok, dataset} <- read_holidays(resolved.territory, subdivision, dates),
          {:ok, territorial} <- with_own(dataset, changes, dates),
          {:ok, locale} <- names_locale(options),
-         {:ok, languages} <- Data.languages(resolved.territory) do
+         {:ok, languages} <- Data.languages(resolved.territory, subdivision) do
       {:ok,
        %{
          holidays: in_locale(territorial, locale, languages),
+         languages: languages,
          types: types,
          dates: dates,
          metadata: set_metadata(resolved.territory, subdivision, dates)
@@ -395,11 +399,107 @@ defmodule Tempo.Holidays do
 
   # A request's members: the territory's holidays, the dataset's and the
   # configured, of the types it keeps.
-  defp selected_members(territorial, types, dates) do
-    for {holiday, expression} <- territorial,
-        holiday.type in types,
-        member <- holiday_member(holiday, expression, territorial, types, dates),
+  defp selected_members(%{holidays: territorial, types: types, dates: dates} = request) do
+    selected =
+      for {holiday, expression} <- territorial,
+          holiday.type in types,
+          member <- holiday_member(holiday, expression, territorial, types, dates),
+          do: {holiday, member}
+
+    without_repeats(selected, request.languages)
+  end
+
+  # date-holidays gives a holiday once on a day: of the holidays of one name
+  # that start on the same day, it keeps the first in its order (`ranked/2`).
+  # The name is the one in the territory's own language (`repeat_name/2`), as
+  # date-holidays names a territory's holidays, so a repeat is the same in
+  # every locale.
+  # So each holiday is dropped where one of its name ranked before it starts
+  # (`Tempo.RecurrenceSet.drop_when/2`), and kept on every other day: NSW's
+  # Anzac Day on a Saturday is given once, and its Monday kept.
+  #
+  # A set is in its first member's calendar, so a holiday and those it is
+  # dropped for are read in it first, as the set would read them. A member
+  # decided against the set by a type (`falls_on: %{type: ...}`) can be
+  # neither dropped nor judged inside another's condition, so it is left as
+  # it is: the only one with a namesake, Japan's 22 September bridge, never
+  # shares a day with it.
+  defp without_repeats([], _languages) do
+    []
+  end
+
+  defp without_repeats([{_holiday, first} | _rest] = pairs, languages) do
+    ranked = Enum.with_index(pairs)
+
+    Enum.map(ranked, fn {{_holiday, member}, _index} = pair ->
+      winners = winners_of(pair, ranked, languages)
+      dropped_where(member, winners, first.calendar)
+    end)
+  end
+
+  defp winners_of({{holiday, _member}, index}, ranked, languages) do
+    name = repeat_name(holiday, languages)
+
+    for {{other, member}, other_index} <- ranked,
+        repeat_name(other, languages) == name,
+        ranked(other, other_index) < ranked(holiday, index),
+        is_nil(conditional_type(member)),
         do: member
+  end
+
+  # A holiday's name in the first of the territory's languages it is named
+  # in, as date-holidays names it; its name as given where it has none.
+  defp repeat_name(%Holiday{names: names, name: name}, languages) do
+    Enum.find_value(languages, name, &Map.get(names, &1))
+  end
+
+  # date-holidays' order of the holidays that start on one day: public before
+  # bank, school, optional and observance; then a rule with no `substitutes`
+  # or `and if`; then the shorter rule; then the earlier in the data.
+  defp ranked(%Holiday{type: type, rule: rule}, index) do
+    substitution = if Regex.match?(~r/substitutes|and if /, rule), do: 1, else: 0
+    type_rank = Enum.find_index(@holiday_types, &(&1 == type))
+    {type_rank, substitution, String.length(rule), index}
+  end
+
+  defp dropped_where(member, [], _calendar) do
+    member
+  end
+
+  defp dropped_where(member, [_ | _] = winners, calendar) do
+    if is_nil(conditional_type(member)) do
+      member
+      |> in_calendar(winners, calendar)
+      |> dropped_member(member)
+    else
+      member
+    end
+  end
+
+  defp in_calendar(member, winners, calendar) do
+    with {:ok, member} <- Tempo.to_calendar(member, calendar),
+         {:ok, winners} <- all_in_calendar(winners, calendar),
+         {:ok, falls_on} <- RecurrenceSet.new(winners) do
+      {:ok, member, falls_on}
+    end
+  end
+
+  defp all_in_calendar(members, calendar) do
+    Enum.reduce_while(members, {:ok, []}, fn member, {:ok, converted} ->
+      case Tempo.to_calendar(member, calendar) do
+        {:ok, in_calendar} -> {:cont, {:ok, converted ++ [in_calendar]}}
+        {:error, _reason} = error -> {:halt, error}
+      end
+    end)
+  end
+
+  # A holiday that cannot be read in the set's calendar is given as it is.
+  defp dropped_member({:ok, member, falls_on}, _original) do
+    RecurrenceSet.drop_when(member, falls_on: falls_on, metadata: Tempo.metadata(member))
+  end
+
+  defp dropped_member({:error, _reason}, original) do
+    original
   end
 
   defp known_options(options, known) when is_list(options) do

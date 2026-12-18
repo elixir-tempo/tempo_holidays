@@ -421,12 +421,25 @@ defmodule Tempo.Holidays.Build do
       |> sub_regions()
       |> Map.new(fn {region, data} ->
         region_days = merged_with(level_days(bundle, data), above_regions)
-        {region, compile_level(region_days, names, language)}
+
+        {region,
+         Map.put(compile_level(region_days, names, language), :languages, own_langs(data))}
       end)
 
     state_days
     |> compile_level(names, language)
     |> Map.put(:regions, regions)
+    |> Map.put(:languages, own_langs(state_data))
+  end
+
+  # The languages a state or a region names its holidays in where the dataset
+  # gives it its own (`langs`), as CLDR codes; none where it has the level
+  # above's.
+  defp own_langs(data) do
+    case is_map(data) && Map.get(data, "langs") do
+      languages when is_list(languages) -> languages_as_cldr(languages)
+      _none -> []
+    end
   end
 
   # A level's entries as date-holidays-parser reads them (`Data._assign`): an

@@ -243,37 +243,61 @@ defmodule Tempo.Holidays.Data do
   The languages a territory's holidays are named in, in the order the
   dataset gives them: its own, the first most used.
 
+  A subdivision the dataset gives languages of its own names its holidays
+  in those, as date-holidays names them (Neuchâtel in French, where
+  Switzerland's first is Swiss German); a region's are its own, else its
+  state's, else its territory's.
+
   ### Arguments
 
   * `territory` is a CLDR territory code, such as `"CH"` or `:CH`.
+
+  * `subdivision` is a subdivision code, as `for_territory/2` takes it, or
+    `nil` (the default) for the territory's own.
 
   ### Returns
 
   * `{:ok, languages}`, a list of language codes such as
     `["de-ch", "de", "fr", "it"]`, empty where the dataset names none, or
 
-  * `{:error, {:unknown_territory, territory}}`.
+  * `{:error, {:unknown_territory, territory}}`, or
+
+  * `{:error, {:unknown_subdivision, subdivision}}`.
 
   ### Examples
 
       iex> Tempo.Holidays.Data.languages("CH")
       {:ok, ["de-ch", "de", "fr", "it"]}
 
+      iex> Tempo.Holidays.Data.languages("CH", "NE")
+      {:ok, ["fr", "de-ch", "de", "it"]}
+
       iex> Tempo.Holidays.Data.languages("ZZ")
       {:error, {:unknown_territory, "ZZ"}}
 
   """
-  @spec languages(String.t() | atom()) ::
-          {:ok, [String.t()]} | {:error, {:unknown_territory, term()}}
-  def languages(territory) when is_binary(territory) or is_atom(territory) do
-    case prepared(upcase(territory)) do
-      {:ok, data} -> {:ok, Map.get(data, :languages, [])}
-      :error -> {:error, {:unknown_territory, territory}}
+  @spec languages(String.t() | atom(), String.t() | atom() | nil) ::
+          {:ok, [String.t()]}
+          | {:error, {:unknown_territory, term()} | {:unknown_subdivision, term()}}
+  def languages(territory, subdivision \\ nil) do
+    with {:ok, data, path} <- locate(territory, subdivision) do
+      {:ok, level_languages(data, path)}
     end
   end
 
-  def languages(territory) do
-    {:error, {:unknown_territory, territory}}
+  defp level_languages(data, {state, region}) do
+    state_data = Map.get(Map.get(data, :states, %{}), state)
+    region_data = Map.get(regions_of(state_data), region)
+
+    own_languages(region_data) || own_languages(state_data) || Map.get(data, :languages, [])
+  end
+
+  defp own_languages(%{languages: [_ | _] = languages}) do
+    languages
+  end
+
+  defp own_languages(_level) do
+    nil
   end
 
   @doc false

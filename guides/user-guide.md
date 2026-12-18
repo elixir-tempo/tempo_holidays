@@ -12,7 +12,13 @@ iex> {:ok, holidays} = Tempo.Holidays.holidays(territory: :AU)
 iex> {:ok, this_year} = Tempo.to_interval(holidays, within: ~o"2026")
 iex> new_year = Tempo.IntervalSet.first(this_year)
 iex> Tempo.metadata(new_year)
-%{id: "01-01 and if saturday,sunday then next monday", name: "New Year’s Day", type: :public}
+%{
+  id: "01-01 and if saturday,sunday then next monday",
+  name: "New Year’s Day",
+  type: :public,
+  territory: "AU",
+  dates: :substitute
+}
 ```
 
 > *"Australia's **holidays** are a set of recurrences; **this year's** are the days they fall on in 2026, the first of them New Year's Day."*

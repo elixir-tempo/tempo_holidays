@@ -135,7 +135,7 @@ defmodule Tempo.Holidays.MixProject do
       # sunsets they are, and Localize 1.12. 2.8 reads date-holidays
       # 4.0.1's Julian year filters, stepped solar terms and "every N years
       # since" within an `active` window.
-      {:ex_tempo, "~> 2.8"},
+      {:ex_tempo, "~> 2.9"},
       {:calendrical, "~> 2.6"},
       {:astro, "~> 2.10"},
       # Tz, which Tempo brings and asks where nothing else is configured: an

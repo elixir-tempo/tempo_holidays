@@ -10,7 +10,15 @@
 
 * `Tempo.Holidays.holiday/2` gives one holiday by its id or its name in any language, `holiday("Christmas Day", territory: :US)`, with the options of `holidays/1`. One match is the holiday itself, several a set of them; none is `{:error, {:unknown_holiday, name}}`.
 
+* `Tempo.Holidays.Data.languages/2` takes a subdivision, whose own languages come first where the dataset gives them (Neuchâtel's French before Switzerland's Swiss German).
+
+### Changed
+
+* Requires ex_tempo 2.9: each occurrence of a converted set of holidays carries the set's `territory`, `subdivision` and `dates` beneath its own metadata.
+
 ### Fixed
+
+* A holiday two rules give on one day is given once, as date-holidays gives it: NSW's Anzac Day on a weekday, US Election Day, Germany's 2017 Reformation Day. A repeat is the same name in the territory's own language.
 
 * A holiday whose type date-holidays does not know (Croatia's Day of the Croatian Parliament, `observence`; Saint Barthélemy's Mardi Gras, `Observance`) is left out, as date-holidays leaves it out, where it was a public holiday.
 

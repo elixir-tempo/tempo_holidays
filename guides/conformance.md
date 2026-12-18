@@ -26,7 +26,7 @@ It downloads and caches the pinned date-holidays tarball. Then, for each territo
 
 Each fixture is also checked day by day: on each day, we must give no more holidays than date-holidays lists for it. Names are not compared, as a fixture names its holidays in its territory's language. An extra day is counted under one of these, and the gate fails on any other:
 
-* **Holidays repeating another's name on the same day** — date-holidays keeps one holiday per name and start; `tempo_holidays` keeps both until Tempo gives a condition, `drop_when`, that lets it drop the repeat.
+* **Holidays repeating another's name on the same day** — date-holidays keeps one holiday per name, in the territory's own language, and start, and so does `tempo_holidays`, with `Tempo.RecurrenceSet.drop_when/2`. A day of this kind is a repeat left in.
 
 * **Islamic holidays where Tempo is more correct than date-holidays** — the other side of the divergence below: our day where date-holidays has another.
 
@@ -37,6 +37,8 @@ Each fixture is also checked day by day: on each day, we must give no more holid
 Two kinds of difference are counted as divergent:
 
 * **Islamic holidays where Tempo is more correct than date-holidays** — `tempo_holidays` reads them in Calendrical's Umm al-Qura calendar, which takes KACST's official month lengths; date-holidays takes its months from moment-hijri's older 1969–2077 table. Across the fixtures' years the two agree except in two pairs of months, Jumada al-awwal and al-thani 1446 and Jumada al-thani and Rajab 1451, whose days each splits the other way, so a holiday in the later month falls a day apart. date-holidays also drops a year's other occurrence of a holiday when its data moves one, as with Guyana's Youman Nabi on 3 January 2015. Chasing the table would mean abandoning the authoritative source.
+
+* **Holidays of one name on one day at two start times, given once here** — date-holidays keeps one holiday per name and start, so it keeps American Samoa's Christmas Eve from midnight and from noon, and Malaysia's 2022 Eid al-Adha from midnight and from sunset the evening before. A holiday has no start time in `tempo_holidays`, so these are one holiday twice on the day, and it gives one.
 
 * **A fixture for a subdivision the data does not define** — the fixtures for Mauritius' districts were generated from an older release of the data, which the current one no longer holds.
 
