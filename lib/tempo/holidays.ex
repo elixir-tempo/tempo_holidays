@@ -278,6 +278,10 @@ defmodule Tempo.Holidays do
       iex> Tempo.IntervalSet.map(days, &Tempo.to_iso8601!(Tempo.Interval.from(&1)))
       ["2026Y12M25D", "2027Y12M24D", "2028Y12M25D"]
 
+      iex> {:ok, christmas} = Tempo.Holidays.holiday("Christmas Day", territory: :US, dates: :gazetted)
+      iex> Tempo.to_iso8601(christmas)
+      {:ok, "R/../P1Y/FL12M25DN"}
+
       iex> {:ok, christtag} = Tempo.Holidays.holiday("Christmas Day", locale: "de-AT")
       iex> Tempo.metadata(christtag).name
       "Christtag"
