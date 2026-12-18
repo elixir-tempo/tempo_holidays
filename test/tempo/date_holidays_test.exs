@@ -127,6 +127,30 @@ defmodule Tempo.Holidays.DateHolidaysTest do
       assert holiday.names == %{"en" => "Bank Holiday"}
     end
 
+    test "a name written without a language is the holiday's name in every language" do
+      meta = %{"name" => "General Election Day"}
+
+      [english] = DateHolidays.compile_day("2017-05-24", meta, "en")
+      [french] = DateHolidays.compile_day("2017-05-24", meta, "fr")
+
+      assert english.name == "General Election Day"
+      assert french.name == "General Election Day"
+      assert english.names == %{"en" => "General Election Day"}
+    end
+
+    test "a type date-holidays does not know leaves the holiday out" do
+      for type <- ["Observance", "observence", "holiday", 42] do
+        assert DateHolidays.compile_day("easter -47", %{"type" => type}, "en") == []
+        refute DateHolidays.known_type?(%{"type" => type})
+      end
+    end
+
+    test "no type, or a nil one, is public" do
+      assert [%{type: :public}] = DateHolidays.compile_day("12-25", %{}, "en")
+      assert [%{type: :public}] = DateHolidays.compile_day("12-25", %{"type" => nil}, "en")
+      assert DateHolidays.known_type?(%{})
+    end
+
     test "resolves a _name reference against the bundle's names table" do
       days = %{"01-01" => %{"_name" => "01-01"}}
       names = %{"01-01" => %{"name" => %{"en" => "New Year's Day", "fr" => "Nouvel An"}}}

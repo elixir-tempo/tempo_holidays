@@ -91,6 +91,25 @@ defmodule Tempo.Holidays.BuildTest do
       assert Data.subdivision(:AD, "07") == {:ok, "07"}
     end
 
+    test "an entry under the level above's key is merged over that entry" do
+      # Appenzell Innerrhoden's `12-26` only makes Boxing Day an observance:
+      # it keeps the country's name.
+      {:ok, appenzell} = Data.for_territory(:CH, "AI")
+      boxing_day = Enum.find(appenzell, &(&1.rule == "12-26"))
+
+      assert {boxing_day.name, boxing_day.type} == {"Boxing Day", :observance}
+    end
+
+    test "a holiday of a type date-holidays does not know is left out" do
+      # Croatia's Day of the Croatian Parliament is written `observence`, and
+      # Saint Barthélemy's Mardi Gras `Observance`.
+      {:ok, croatia} = Data.for_territory(:HR)
+      {:ok, saint_barthelemy} = Data.for_territory(:BL)
+
+      refute Enum.any?(croatia, &(&1.rule == "10-08"))
+      refute Enum.any?(saint_barthelemy, &(&1.rule == "easter -47"))
+    end
+
     test "a region with no days of its own has its state's holidays" do
       assert Data.for_territory(:US, "LA-NO") ==
                Data.for_territory(:US, "LA")
@@ -112,11 +131,15 @@ defmodule Tempo.Holidays.BuildTest do
   end
 
   describe "unread_rules/1" do
-    test "lists a rule Tempo.DateRule does not read, at any level, and no read or disabled one" do
+    test "lists a rule Tempo.DateRule does not read, at any level, and no read, disabled or unknown-type one" do
       bundle = %{
         "holidays" => %{
           "XX" => %{
-            "days" => %{"12-25" => %{}, "1st monday in May" => false},
+            "days" => %{
+              "12-25" => %{},
+              "1st monday in May" => false,
+              "easter -47" => %{"type" => "Observance"}
+            },
             "states" => %{
               "A" => %{
                 "days" => %{

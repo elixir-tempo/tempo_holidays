@@ -308,9 +308,11 @@ defmodule Tempo.Holidays.Build do
     []
   end
 
+  # An entry of a type date-holidays does not know is left out on purpose,
+  # as date-holidays leaves it out, and is no unread rule.
   defp left_out?({rule, meta}) do
     case DateHolidays.compile_day(rule, meta, @language) do
-      [] -> true
+      [] -> DateHolidays.known_type?(meta)
       [_ | _] -> false
     end
   end
@@ -366,12 +368,15 @@ defmodule Tempo.Holidays.Build do
   # disables the country's holiday with the same key.
   defp write_territory(directory, bundle, code, language) do
     names = Map.get(bundle, "names", %{})
-    country = compile_days(resolve_days(bundle, code), names, language)
+    country_days = resolve_days(bundle, code)
+    country = compile_days(country_days, names, language)
 
     states =
       bundle
       |> subdivisions_of(code)
-      |> Map.new(fn {state, data} -> {state, compile_state(bundle, data, names, language)} end)
+      |> Map.new(fn {state, data} ->
+        {state, compile_state(bundle, data, country_days, names, language)}
+      end)
 
     write_country(directory, code, %{
       country: country,
@@ -406,18 +411,53 @@ defmodule Tempo.Holidays.Build do
 
   # A state or a region with no days of its own is kept: date-holidays lists
   # it (New Orleans, `US-LA-NO`), and it has the holidays of the level above.
-  defp compile_state(bundle, state_data, names, language) do
+  # Each level's entries are merged over the level above's (`merged_with/2`).
+  defp compile_state(bundle, state_data, country_days, names, language) do
+    state_days = merged_with(level_days(bundle, state_data), country_days)
+    above_regions = over_level(country_days, state_days)
+
     regions =
       state_data
       |> sub_regions()
       |> Map.new(fn {region, data} ->
-        {region, compile_level(level_days(bundle, data), names, language)}
+        region_days = merged_with(level_days(bundle, data), above_regions)
+        {region, compile_level(region_days, names, language)}
       end)
 
-    bundle
-    |> level_days(state_data)
+    state_days
     |> compile_level(names, language)
     |> Map.put(:regions, regions)
+  end
+
+  # A level's entries as date-holidays-parser reads them (`Data._assign`): an
+  # entry under a key the level above also has is that entry's metadata with
+  # its own over it, so one that only changes a holiday's type (Appenzell
+  # Innerrhoden's `12-26`, an observance) keeps the holiday's name; and an
+  # entry that names no type is `public`.
+  defp merged_with(days, above) do
+    Map.new(days, fn {rule, meta} -> {rule, merged_entry(meta, Map.get(above, rule))} end)
+  end
+
+  defp merged_entry(%{} = meta, %{} = above) do
+    merged = Map.merge(above, meta)
+
+    if Map.has_key?(meta, "type") do
+      merged
+    else
+      Map.put(merged, "type", "public")
+    end
+  end
+
+  defp merged_entry(meta, _above) do
+    meta
+  end
+
+  # The entries in force at a level: the level above's, with the level's own
+  # (already merged) over them and those it writes `false` removed.
+  defp over_level(above, days) do
+    above
+    |> Map.merge(days)
+    |> Map.reject(fn {_rule, meta} -> meta == false end)
   end
 
   # A state's or a region's days: those its `_days` names (Saint Barthélemy

@@ -105,7 +105,8 @@ defmodule Tempo.Holidays.DateHolidays do
 
   * `[]` when `Tempo.DateRule` does not read the rule, when the entry is
     disabled (`meta` is `false`, date-holidays' way of removing an inherited
-    holiday), or when the entry is otherwise malformed.
+    holiday), when its type is none date-holidays knows (see
+    `known_type?/1`), or when the entry is otherwise malformed.
 
   ### Examples
 
@@ -127,10 +128,49 @@ defmodule Tempo.Holidays.DateHolidays do
   def compile_day(rule, meta, language, names \\ %{})
 
   def compile_day(rule, meta, language, names) when is_binary(rule) and is_map(meta) do
+    case type(meta) do
+      {:ok, type} -> compiled_day(rule, meta, type, language, names)
+      :unknown -> []
+    end
+  end
+
+  # `<rule>: false` disables an inherited holiday, and downloaded data may be
+  # malformed; neither yields a holiday.
+  def compile_day(_rule, _meta, _language, _names), do: []
+
+  @doc """
+  Whether date-holidays knows an entry's type: `public`, `bank`, `school`,
+  `optional` or `observance`, or none given, which is `public`. An entry of
+  any other type (a misspelt `observence`) is left out, as date-holidays
+  leaves it out.
+
+  ### Arguments
+
+  * `meta` is the entry's metadata map.
+
+  ### Returns
+
+  * `true` or `false`.
+
+  ### Examples
+
+      iex> Tempo.Holidays.DateHolidays.known_type?(%{"type" => "observance"})
+      true
+
+      iex> Tempo.Holidays.DateHolidays.known_type?(%{"type" => "Observance"})
+      false
+
+  """
+  @spec known_type?(term()) :: boolean()
+  def known_type?(meta) do
+    match?({:ok, _type}, type(meta))
+  end
+
+  defp compiled_day(rule, meta, type, language, names) do
     holiday = %Holiday{
       name: name(meta, language, names, rule),
       names: translations(meta, names),
-      type: type(meta),
+      type: type,
       rule: rule,
       active: active_ranges(meta),
       disable: iso_dates(Map.get(meta, "disable")),
@@ -143,10 +183,6 @@ defmodule Tempo.Holidays.DateHolidays do
     end
   end
 
-  # `<rule>: false` disables an inherited holiday, and downloaded data may be
-  # malformed; neither yields a holiday.
-  def compile_day(_rule, _meta, _language, _names), do: []
-
   # Prefer the requested language on an inline name, then the `_name`
   # reference resolved against the bundle's shared names table (by language,
   # then English), then the reference or rule string — so a name always
@@ -157,6 +193,10 @@ defmodule Tempo.Holidays.DateHolidays do
 
   defp inline_name(%{"name" => translations}, language) when is_map(translations) do
     Map.get(translations, language) || Map.get(translations, "en")
+  end
+
+  defp inline_name(%{"name" => name}, _language) when is_binary(name) do
+    name
   end
 
   defp inline_name(_meta, _language), do: nil
@@ -229,6 +269,13 @@ defmodule Tempo.Holidays.DateHolidays do
     translations
   end
 
+  # A name written without a language is the holiday's name in every one, as
+  # date-holidays reads it; it is kept under English, which every locale
+  # falls back to (`Tempo.Holidays.Names`).
+  defp inline_translations(%{"name" => name}) when is_binary(name) do
+    %{"en" => name}
+  end
+
   defp inline_translations(_meta) do
     %{}
   end
@@ -244,8 +291,26 @@ defmodule Tempo.Holidays.DateHolidays do
     %{}
   end
 
-  defp type(%{"type" => type}) when is_binary(type), do: Map.get(@types, type, :public)
-  defp type(_meta), do: :public
+  # date-holidays takes an entry with no type as `public`, and leaves out one
+  # whose type it does not know.
+  defp type(%{"type" => type}) when is_binary(type) do
+    case Map.fetch(@types, type) do
+      {:ok, known} -> {:ok, known}
+      :error -> :unknown
+    end
+  end
+
+  defp type(%{"type" => nil}) do
+    {:ok, :public}
+  end
+
+  defp type(%{"type" => _other}) do
+    :unknown
+  end
+
+  defp type(_meta) do
+    {:ok, :public}
+  end
 
   # A holiday whose rule `Tempo.DateRule` reads, with its dataset dates; a
   # `substitutes` entry, only observed days, reads to no date with

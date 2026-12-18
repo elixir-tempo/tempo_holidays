@@ -22,6 +22,16 @@ It downloads and caches the pinned date-holidays tarball. Then, for each territo
 
 * **divergent** — an *accepted* reference difference, not a defect, excluded from `mismatched`. See below.
 
+## Extra days
+
+Each fixture is also checked day by day: on each day, we must give no more holidays than date-holidays lists for it. Names are not compared, as a fixture names its holidays in its territory's language. An extra day is counted under one of these, and the gate fails on any other:
+
+* **Holidays repeating another's name on the same day** — date-holidays keeps one holiday per name and start; `tempo_holidays` keeps both until Tempo gives a condition, `drop_when`, that lets it drop the repeat.
+
+* **Islamic holidays where Tempo is more correct than date-holidays** — the other side of the divergence below: our day where date-holidays has another.
+
+* **Fixtures for subdivisions the data no longer defines**, and **fixtures written before the data's subdivision keys were upper-cased** — the Cook Islands' islands, whose fixtures hold the country's holidays without each island's own.
+
 ## Why divergences are kept
 
 Two kinds of difference are counted as divergent:

@@ -2,13 +2,23 @@
 
 Work on `tempo_holidays`. Design notes live in `plans/` once a topic needs more than a line here. Conformance against the full date-holidays fixture corpus (`mix test --include conformance`) holds every rule `Tempo.DateRule` reads to correct dates (zero mismatched), with the `divergent` differences the Conformance guide lists.
 
+## Blocked
+
+* [ ] **The same holiday twice on one day** — date-holidays keeps one holiday per name and start (`getHolidays` in date-holidays-parser, preferring a rule with no `and if` clause, then the shorter rule); we keep both. Over the fixtures' 9,875 territory-years that is 112 duplicated days under `dates: :substitute` (123 under `:both`; conformance counts 207 extra days of this kind): US Election Day in eight states, Malaysia's Chinese New Year, Germany's Reformation Day 2017, NSW's Anzac Day on a weekday, North Carolina's Christmas Eve and a few in Spain, Switzerland and Chile. Blocked on `Tempo.RecurrenceSet.drop_when/2`, asked of Tempo 2026-12-18 (user's choice over rewriting rules here): then wrap each losing member in date-holidays' order; conformance then fails on any such day left.
+
 ## Deferred
 
 * [ ] **NSW Term 1 of 2031** — the 2030 calendar implies Term 1 of 2031 starts after Australia Day, on Tuesday 28 January, where the rules keep the six-week start, Thursday 30 January, with 199 school days. Left as is (user, 2026-09-30): the NSW module is not in good shape for its purpose as a showcase.
 
-* [ ] **Report the date-holidays issues** — defects and gaps found in date-holidays, NSW's Anzac Day and Russia's transferred days off among them, are kept in [plans/date-holidays-issues.md](plans/date-holidays-issues.md). Not reported yet (user, 2026-12-18); add each new one there.
+* [ ] **Report the date-holidays issues** — defects and gaps found in date-holidays, NSW's Saturday Anzac Day before 2026 and Russia's transferred days off among them, are kept in [plans/date-holidays-issues.md](plans/date-holidays-issues.md). Not reported yet (user, 2026-12-18); add each new one there.
 
 ## Done
+
+* [x] **Conformance counts extra days** — on each day we must give no more holidays than date-holidays lists; it found the two defects below. 2026-12-18.
+
+* [x] **Unknown holiday types left out** — a type date-holidays does not know (`observence`, `Observance`) leaves the holiday out, as date-holidays does, where it was public. 2026-12-18.
+
+* [x] **Holidays named by their rule** — 42 named: a `name` without a language is read, and a subdivision's entry under the level above's key is merged over it. 2026-12-18.
 
 * [x] **`holidays/1` and `holiday/2`** — the territory by `:territory` or `:locale` option only, Tempo's default territory with neither; `holidays/2` removed. 2026-12-18.
 

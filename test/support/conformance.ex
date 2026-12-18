@@ -7,8 +7,9 @@ defmodule Tempo.Holidays.Conformance do
   # holiday's own date and its substitute), converted over the year, and
   # checks, rule by rule, that the days our occurrences of a rule start on hold
   # every date date-holidays gives that rule and lie among the dates it gives
-  # the year. Reports totals and per-feature breakdowns so the gaps can be
-  # driven to zero.
+  # the year; and, day by day, that we give no more holidays on a day than
+  # date-holidays lists for it. Reports totals and per-feature breakdowns so
+  # the gaps can be driven to zero.
 
   alias Tempo.Holidays
   alias Tempo.Holidays.Data
@@ -22,12 +23,28 @@ defmodule Tempo.Holidays.Conformance do
     removed_by_subdivision: "Rules a subdivision removes that its fixture still lists"
   }
 
+  # What each kind of extra day is, as the summary reports it. The first is a
+  # defect waiting on `Tempo.RecurrenceSet.drop_when/2` (TODO.md); the others
+  # are the accepted divergences above, seen from our side.
+  @extra_labels %{
+    same_name_same_day:
+      "Holidays repeating another's name on the same day (blocked on drop_when)",
+    islamic: "Islamic holidays where Tempo is more correct than date-holidays",
+    stale_subdivision_fixture: "Fixtures for subdivisions the data no longer defines",
+    unrefreshed_subdivision_fixture:
+      "Fixtures written before the data's subdivision keys were upper-cased (Cook Islands)"
+  }
+
+  # The kinds of extra day the gate does not fail on.
+  @known_extras Map.keys(@extra_labels)
+
   @type stats :: %{
           rules: non_neg_integer(),
           matched: non_neg_integer(),
           unsupported: %{atom() => non_neg_integer()},
           mismatched: %{atom() => non_neg_integer()},
           divergent: %{atom() => non_neg_integer()},
+          extra: %{atom() => non_neg_integer()},
           samples: [map()]
         }
 
@@ -63,6 +80,7 @@ defmodule Tempo.Holidays.Conformance do
       unsupported: summed(acc.unsupported, stats.unsupported),
       mismatched: summed(acc.mismatched, stats.mismatched),
       divergent: summed(acc.divergent, stats.divergent),
+      extra: summed(acc.extra, stats.extra),
       samples: samples
     }
   end
@@ -78,6 +96,7 @@ defmodule Tempo.Holidays.Conformance do
       unsupported: %{},
       mismatched: %{},
       divergent: %{},
+      extra: %{},
       samples: []
     }
   end
@@ -98,7 +117,8 @@ defmodule Tempo.Holidays.Conformance do
       ours: our_occurrences(code, subdivision, year),
       rules: our_rules(code, subdivision),
       parent_rules: parent_rules(code, subdivision),
-      unknown_subdivision: unknown_subdivision?(code, subdivision)
+      unknown_subdivision: unknown_subdivision?(code, subdivision),
+      unrefreshed_subdivision: unrefreshed_subdivision?(subdivision)
     }
 
     holidays
@@ -107,6 +127,7 @@ defmodule Tempo.Holidays.Conformance do
     |> Enum.reduce(acc, fn {rule, dates}, acc ->
       check_rule(rule, MapSet.new(dates), context, acc)
     end)
+    |> check_extra_days(holidays, context)
   end
 
   # A fixture territory is `<country>[-<state>[-<region>]]`, e.g. `US-CA` or
@@ -126,7 +147,24 @@ defmodule Tempo.Holidays.Conformance do
          {:ok, window} <- Tempo.new(year: year),
          {:ok, occurrences} <- Tempo.to_interval(holidays, within: window) do
       members = IntervalSet.members(occurrences)
-      {:ok, %{starts: starts_by_rule(members, year), spans: spans(members)}}
+
+      {:ok,
+       %{
+         starts: starts_by_rule(members, year),
+         spans: spans(members),
+         days: days_in(members, year)
+       }}
+    end
+  end
+
+  # Our occurrences that start in the year: the day each starts on, with its
+  # rule and its name.
+  defp days_in(occurrences, year) do
+    for occurrence <- occurrences,
+        {:ok, date} <- [date_of(Interval.from(occurrence))],
+        date.year == year do
+      metadata = Tempo.metadata(occurrence)
+      %{date: date, rule: metadata[:id], name: metadata[:name]}
     end
   end
 
@@ -190,6 +228,18 @@ defmodule Tempo.Holidays.Conformance do
 
   defp unknown_subdivision?(code, subdivision) do
     match?({:error, {:unknown_subdivision, _subdivision}}, Data.subdivision(code, subdivision))
+  end
+
+  # A fixture named for a subdivision in lower case (`CK-Rarotonga`) was
+  # written before date-holidays upper-cased its subdivision keys "so their
+  # rules apply" (4.0), and was not written again: it holds the country's
+  # holidays without the subdivision's own.
+  defp unrefreshed_subdivision?(nil) do
+    false
+  end
+
+  defp unrefreshed_subdivision?(subdivision) do
+    subdivision != String.upcase(subdivision)
   end
 
   # The rules of the level a subdivision is in: a region's state, a state's
@@ -298,6 +348,87 @@ defmodule Tempo.Holidays.Conformance do
     with {:ok, date} <- Tempo.to_date(day), do: Date.convert(date, Calendar.ISO)
   end
 
+  # ── extra days ──────────────────────────────────────────────────────
+
+  # The days we give that date-holidays does not: on each day, our holidays
+  # beyond the number the fixture lists for it. Names are not compared, as a
+  # fixture names its holidays in its territory's language; an extra is taken
+  # from ours whose rule the fixture does not list for the day, first.
+  defp check_extra_days(acc, holidays, %{ours: {:ok, ours}} = context) do
+    listed = Enum.group_by(fixture_days(holidays), &elem(&1, 0), &elem(&1, 1))
+
+    ours.days
+    |> Enum.group_by(& &1.date)
+    |> Enum.reduce(acc, fn {date, days}, acc ->
+      extra_on(days, Map.get(listed, date, []), context, acc)
+    end)
+  end
+
+  defp check_extra_days(acc, _holidays, _context) do
+    acc
+  end
+
+  defp fixture_days(holidays) do
+    for %{date: %Date{} = date, rule: rule} <- holidays, do: {date, rule}
+  end
+
+  defp extra_on(days, listed_rules, context, acc) do
+    extra = length(days) - length(listed_rules)
+
+    if extra > 0 do
+      days
+      |> unlisted_first(listed_rules)
+      |> Enum.take(extra)
+      |> Enum.reduce(acc, &record_extra(&1, days, context, &2))
+    else
+      acc
+    end
+  end
+
+  defp unlisted_first(days, listed_rules) do
+    {unlisted, listed} = Enum.split_with(days, &(&1.rule not in listed_rules))
+    unlisted ++ listed
+  end
+
+  defp record_extra(day, days, context, acc) do
+    category = extra_category(day, days, context)
+    acc = bump(acc, :extra, category)
+
+    if category in @known_extras do
+      acc
+    else
+      sample = %{
+        territory: context.territory,
+        year: context.year,
+        rule: day.rule,
+        extra: day.date
+      }
+
+      add_sample(acc, sample, context.limit)
+    end
+  end
+
+  # Why a day is extra: another of ours has its name that day, which
+  # date-holidays keeps once; the far side of an accepted Islamic divergence;
+  # a fixture of a subdivision the data no longer defines; or, unexplained,
+  # the feature of its rule.
+  defp extra_category(day, days, context) do
+    cond do
+      Enum.count(days, &(&1.name == day.name)) > 1 -> :same_name_same_day
+      context.unknown_subdivision -> :stale_subdivision_fixture
+      context.unrefreshed_subdivision -> :unrefreshed_subdivision_fixture
+      true -> extra_feature(day.rule)
+    end
+  end
+
+  defp extra_feature(rule) when is_binary(rule) do
+    feature(rule)
+  end
+
+  defp extra_feature(_rule) do
+    :other
+  end
+
   # ── bookkeeping ─────────────────────────────────────────────────────
 
   defp bump(acc, key, category) do
@@ -351,7 +482,28 @@ defmodule Tempo.Holidays.Conformance do
     mismatched:        #{mismatched}  #{inspect(sorted(stats.mismatched))}
     divergent:         #{divergent}  (accepted reference differences)
     #{divergent_lines(stats.divergent)}
+    extra days:        #{stats.extra |> Map.values() |> Enum.sum()}  (days we give that date-holidays does not)
+    #{extra_lines(stats.extra)}
     """
+  end
+
+  @doc "The extra days the gate fails on: those of no known kind."
+  @spec unexplained_extra(stats()) :: %{atom() => non_neg_integer()}
+  def unexplained_extra(stats) do
+    Map.drop(stats.extra, @known_extras)
+  end
+
+  # One line a kind of extra day, largest first.
+  defp extra_lines(extra) do
+    extra
+    |> sorted()
+    |> Enum.map_join("\n", fn {category, count} ->
+      "  " <> String.pad_trailing(Integer.to_string(count), 7) <> extra_label(category)
+    end)
+  end
+
+  defp extra_label(category) do
+    Map.get(@extra_labels, category, "Unexplained: #{inspect(category)}")
   end
 
   # One line a divergent category, largest first: its count and what it is.

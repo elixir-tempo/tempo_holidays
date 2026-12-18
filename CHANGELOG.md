@@ -10,6 +10,12 @@
 
 * `Tempo.Holidays.holiday/2` gives one holiday by its id or its name in any language, `holiday("Christmas Day", territory: :US)`, with the options of `holidays/1`. One match is the holiday itself, several a set of them; none is `{:error, {:unknown_holiday, name}}`.
 
+### Fixed
+
+* A holiday whose type date-holidays does not know (Croatia's Day of the Croatian Parliament, `observence`; Saint Barthélemy's Mardi Gras, `Observance`) is left out, as date-holidays leaves it out, where it was a public holiday.
+
+* 42 holidays named by their rule string now have their names: a `name` written without a language is read, and a subdivision's entry under the key of the level above is merged over that entry, as date-holidays merges it. `holidays.pot` gains their 22 names.
+
 ## [v0.4.0] — 2026-12-17
 
 ### Breaking changes

@@ -2,7 +2,7 @@
 
 **Status:** reference, 2026-12-18
 
-Defects and gaps in [date-holidays](https://github.com/commenthol/date-holidays) and its parser, found while building `tempo_holidays` on it. None has been reported upstream yet; that is decided later, issue by issue. Each entry says where the issue is, what it does, what it means for `tempo_holidays`, and how we handle it meanwhile. Add new ones here as they are found.
+Defects and gaps in [date-holidays](https://github.com/commenthol/date-holidays) and its parser, found while building `tempo_holidays` on it. None has been reported upstream yet; that is decided later, issue by issue. Each entry says where the issue is, what it does, what it means for `tempo_holidays`, and how we handle it meanwhile. Add new ones here as they are found. A difference that turns out to be ours belongs in `TODO.md` instead: NSW's doubled Anzac Day was first thought to be date-holidays', but date-holidays drops a holiday that repeats another's name on the same day, and `tempo_holidays` does not.
 
 ## Russia's transferred days off are listed for 2022 only
 
@@ -16,23 +16,11 @@ Defects and gaps in [date-holidays](https://github.com/commenthol/date-holidays)
 
 * **Seen in** — 4.0.1, 2026-12-18.
 
-## NSW lists Anzac Day twice
-
-* **Where** — New South Wales' data defines Anzac Day under rules of its own, `04-25 and if saturday then next monday` until 25 April 2026 and `04-25 and if saturday,sunday then next monday` from then, while Australia's `04-25` stays in force for it.
-
-* **What** — in every year Anzac Day falls on a weekday, both rules give 25 April, so NSW has Anzac Day twice. In a weekend year NSW has 25 April and the Monday after it.
-
-* **Effect here** — `holidays(territory: :AU, subdivision: "NSW")` gives both, as the data defines them (2028: 25 April twice).
-
-* **Handling** — none: not fixed here (user, 2026-09-30). date-holidays' own output for NSW has not been checked against this.
-
-* **Seen in** — 4.0.1, 2026-12-18; first noted 2026-09-30.
-
 ## NSW's Saturday Anzac Day before 2026 has a Monday it did not have
 
 * **Where** — New South Wales' `04-25 and if saturday then next monday`, active until 25 April 2026.
 
-* **What** — before 2026 a Saturday Anzac Day gave NSW no additional day: Anzac Day 2020 was a Saturday, and Term 2 of 2020 started on Monday 27 April, the day the data gives as a holiday.
+* **What** — before 2026 a Saturday Anzac Day gave NSW no additional day: Anzac Day 2020 was a Saturday, and Term 2 of 2020 started on Monday 27 April, the day the data gives as a holiday. date-holidays' own fixture for NSW in 2020 lists it, as "Anzac Day (substitute day)".
 
 * **Effect here** — NSW has a holiday on 27 April 2020, and the NSW school terms read it against the term dates.
 
@@ -76,13 +64,37 @@ Defects and gaps in [date-holidays](https://github.com/commenthol/date-holidays)
 
 * **Seen in** — 3.38.0 and 4.0.1.
 
+## Holiday types written wrongly
+
+* **Where** — Saint Barthélemy's `easter -47` (Mardi Gras), `type: Observance`, which France's data shares, and Croatia's `10-08` (Day of the Croatian Parliament, from 2020), `type: observence`.
+
+* **What** — the types are `observance` miswritten, in capitals and misspelt. date-holidays does not recognise them and leaves the holidays out.
+
+* **Effect here** — until 2026-12-18 we read a type we did not recognise as `:public`, so both were public holidays here: 60 conformance days date-holidays does not give.
+
+* **Handling** — a holiday of a type date-holidays does not know is left out, as date-holidays leaves it out (`Tempo.Holidays.DateHolidays.known_type?/1`).
+
+* **Seen in** — 4.0.1, 2026-12-18.
+
+## Cook Islands fixtures written before the subdivision keys were upper-cased
+
+* **Where** — date-holidays' test fixtures for the Cook Islands' islands, `CK-Rarotonga-2016.json` and the rest, named in mixed case.
+
+* **What** — 4.0 upper-cased the Cook Islands' and New Zealand's subdivision keys "so their rules apply" and rebased the fixtures, but the islands' fixtures were not written again: they hold the country's holidays without each island's Gospel Day.
+
+* **Effect here** — 116 conformance days we give that the fixtures do not, counted apart ("Fixtures written before the data's subdivision keys were upper-cased").
+
+* **Handling** — the conformance harness counts a fixture named in lower case in that category.
+
+* **Seen in** — 4.0.1, 2026-12-18.
+
 ## Fixtures for subdivisions the data no longer defines
 
 * **Where** — date-holidays' test fixtures for Mauritius' districts.
 
 * **What** — the fixtures were generated from an older release of the data, which the current one no longer holds, so they list holidays for subdivisions that no longer exist.
 
-* **Effect here** — 850 conformance checks are counted as divergent ("Fixtures for subdivisions the data no longer defines").
+* **Effect here** — 850 conformance checks are counted as divergent, and 96 days we give that the fixtures do not are counted apart ("Fixtures for subdivisions the data no longer defines").
 
 * **Handling** — the conformance harness reads the country's holidays for such a subdivision, as date-holidays does.
 

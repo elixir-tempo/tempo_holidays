@@ -757,10 +757,6 @@ msgstr ""
 msgid "Caribana"
 msgstr ""
 
-#. BR: easter -47
-msgid "Carnaval"
-msgstr ""
-
 #. BR, EC, LC, NL, NO, SI, SJ, SX, UY, VE: easter -46 PT14H
 msgid "Carnival"
 msgstr ""
@@ -1285,10 +1281,6 @@ msgstr ""
 msgid "Day of the Chuvash Republic"
 msgstr ""
 
-#. HR: 10-08
-msgid "Day of the Croatian Parliament"
-msgstr ""
-
 #. BA: 03-08
 msgid "Day of the Establishment of the District"
 msgstr ""
@@ -1593,6 +1585,14 @@ msgstr ""
 msgid "Duruthu Full Moon Poya Day"
 msgstr ""
 
+#. ES: 07-25
+msgid "Día Nacional de Galicia"
+msgstr ""
+
+#. CL: 01-02 on monday since 2017
+msgid "Día adicional"
+msgstr ""
+
 #. ES: 02-28
 msgid "Día de Andalucía"
 msgstr ""
@@ -1601,8 +1601,24 @@ msgstr ""
 msgid "Día de Aragón"
 msgstr ""
 
+#. ES: 09-08
+msgid "Día de Asturias"
+msgstr ""
+
 #. VE: 09-14
 msgid "Día de Barquisimeto"
+msgstr ""
+
+#. ES: 05-31 since 2020
+msgid "Día de Castilla-La Mancha"
+msgstr ""
+
+#. ES: 09-02
+msgid "Día de Ceuta"
+msgstr ""
+
+#. ES: 09-08
+msgid "Día de Extremadura"
 msgstr ""
 
 #. VE: 01-14
@@ -1649,6 +1665,14 @@ msgstr ""
 msgid "Día de las Américas"
 msgstr ""
 
+#. ES: 07-28
+msgid "Día de las Instituciones de Cantabria"
+msgstr ""
+
+#. ES: 05-17
+msgid "Día de las Letras Gallegas"
+msgstr ""
+
 #. ES: 03-01
 msgid "Día de les Illes Balears"
 msgstr ""
@@ -1687,6 +1711,10 @@ msgstr ""
 
 #. AD, AG, AI, AO, AS, AT, AU, AW, AX, BA, BB, BE, BF, BG, BJ, BL, BQ, BR, BS, BW, BY, BZ, CH, CL, CO, CR, CV, CW, CY, CZ, DE, DK, DM, EC, EE, ES, ET, FI, FJ, FO, FR, GB, GD, GE, GG, GH, GI, GL, GM, GR, GT, GU, HN, HR, HT, HU, IC, ID, IE, IM, IS, IT, JE, JM, KE, KN, KY, LI, LT, LU, LV, MC, MD, ME, MG, MW, NA, NG, NL, NO, NZ, PE, PH, PL, PR, PT, RO, RS, SC, SE, SH, SI, SJ, SK, SM, SR, SV, SX, SZ, TC, TT, TZ, UG, US, UY, VA, VC, VE, VG, VI, XK, ZA, ZW: easter
 msgid "Easter Sunday"
+msgstr ""
+
+#. AU: easter +2
+msgid "Easter Tuesday"
 msgstr ""
 
 #. GY: 10 Dhu al-Hijjah
@@ -1913,6 +1941,10 @@ msgstr ""
 msgid "Fiesta Nacional de España"
 msgstr ""
 
+#. ES: 04-23
+msgid "Fiesta de Castilla y León"
+msgstr ""
+
 #. SV: 08-03
 msgid "Fiestas Agostinas"
 msgstr ""
@@ -2057,8 +2089,16 @@ msgstr ""
 msgid "Fundação de Brasília"
 msgstr ""
 
+#. VU: 12-26
+msgid "Fête de Famille"
+msgstr ""
+
 #. CG: 06-10
 msgid "Fête de la commémoration de la conférence nationale souveraine"
+msgstr ""
+
+#. VU: 03-05
+msgid "Fête des chefs coutumiers"
 msgstr ""
 
 #. IN: 10-02
@@ -2081,7 +2121,7 @@ msgstr ""
 msgid "Geez New Year"
 msgstr ""
 
-#. US: tuesday after 1st monday in November in even years
+#. KY, US: 2017-05-24
 msgid "General Election Day"
 msgstr ""
 
@@ -2569,6 +2609,14 @@ msgstr ""
 msgid "José Rizal’s birthday"
 msgstr ""
 
+#. ML: 05-25
+msgid "Jour de l'Afrique"
+msgstr ""
+
+#. VU: 10-29
+msgid "Jour de l'Unité"
+msgstr ""
+
 #. NC: 01-01
 msgid "Jour de l'an"
 msgstr ""
@@ -2579,6 +2627,10 @@ msgstr ""
 
 #. TW: 09-01
 msgid "Journalist’ Day"
+msgstr ""
+
+#. VU: 07-24
+msgid "Journée Mondiale des Enfants"
 msgstr ""
 
 #. CG: 11-28
@@ -2669,6 +2721,10 @@ msgstr ""
 msgid "King Letsie III’s Birthday"
 msgstr ""
 
+#. AU: 1st monday in October #1
+msgid "King's Birthday"
+msgstr ""
+
 #. BQ, NL: 12-15
 msgid "Kingdom Day"
 msgstr ""
@@ -2743,6 +2799,10 @@ msgstr ""
 
 #. ES, IC: 09-07
 msgid "La Bajada de la Virgen del Socorro"
+msgstr ""
+
+#. ES: 09-15
+msgid "La Bien Aparecida"
 msgstr ""
 
 #. BO: 07-16
@@ -2935,6 +2995,10 @@ msgstr ""
 
 #. LK: 03-02
 msgid "Madin Full Moon Poya Day"
+msgstr ""
+
+#. SN: 18 Safar
+msgid "Magal de Touba"
 msgstr ""
 
 #. MU: 03-01 since 2020 prior to 2050
@@ -3275,6 +3339,10 @@ msgstr ""
 
 #. BR: 10-03
 msgid "Mártires de Cunhaú e Uruaçu"
+msgstr ""
+
+#. VU: 02-21
+msgid "Mémoire du père de l'indépendance Rév. Dr. W.H. Lini"
 msgstr ""
 
 #. RU: 2024-07-19
@@ -3717,6 +3785,10 @@ msgstr ""
 msgid "Nuestra Señora de los Reyes"
 msgstr ""
 
+#. ES: 08-05
+msgid "Nuestra Señora de África"
+msgstr ""
+
 #. ES, IC: 09-08
 msgid "Nuestra Señora del Pino"
 msgstr ""
@@ -4057,6 +4129,10 @@ msgstr ""
 msgid "Prince’s Day"
 msgstr ""
 
+#. AU: 12-26 and if saturday then next monday if sunday then next tuesday
+msgid "Proclamation Day"
+msgstr ""
+
 #. MA: 01-11
 msgid "Proclamation of Independence Day"
 msgstr ""
@@ -4077,7 +4153,7 @@ msgstr ""
 msgid "Provincial anniversary day"
 msgstr ""
 
-#. BB, BI, BW, CD, MZ, RW, VU, ZA: substitutes 12-25 if sunday then next tuesday
+#. BB, BI, BW, CD, MZ, NA, RW, VU, ZA: substitutes 12-25 if sunday then next tuesday
 msgid "Public Holiday"
 msgstr ""
 
@@ -4705,7 +4781,7 @@ msgstr ""
 msgid "Shrove Monday"
 msgstr ""
 
-#. AD, AO, AR, BL, BO, CV, DE, EC, FR, HR, LI, PA, PL, PT, UY, VE: 02-20 since 2024 and prior to 2025
+#. AD, AO, AR, BO, CV, DE, EC, HR, LI, PA, PL, PT, UY, VE: 02-20 since 2024 and prior to 2025
 msgid "Shrove Tuesday"
 msgstr ""
 
@@ -5387,6 +5463,10 @@ msgstr ""
 
 #. RU: 1 Shawwal
 msgid "Uraza-Bayram"
+msgstr ""
+
+#. ES: 2022-09-06
+msgid "V Centenario Vuelta al Mundo"
 msgstr ""
 
 #. AG: 12-09

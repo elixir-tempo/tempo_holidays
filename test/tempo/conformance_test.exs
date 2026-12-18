@@ -2,8 +2,10 @@ defmodule Tempo.Holidays.ConformanceTest do
   # Holds `Tempo.Holidays.holidays/1` to date-holidays' own output: for each
   # territory and year of its fixtures, the days our occurrences of each rule
   # start on must hold the fixture's dates for that rule and lie among the
-  # fixture's dates that year (see `Tempo.Holidays.Conformance`). The gate is
-  # zero unsupported and zero mismatched rules across the whole corpus.
+  # fixture's dates that year (see `Tempo.Holidays.Conformance`), and on each
+  # day we must give no more holidays than the fixture lists. The gate is zero
+  # unsupported and zero mismatched rules, and no extra day of an unexplained
+  # kind, across the whole corpus.
   #
   # One bucket holds *accepted* non-defects, excluded from the gate:
   #
@@ -38,5 +40,10 @@ defmodule Tempo.Holidays.ConformanceTest do
 
     assert unsupported == 0,
            "#{unsupported} rules are not yet supported: #{inspect(stats.unsupported)}"
+
+    unexplained = Conformance.unexplained_extra(stats)
+
+    assert map_size(unexplained) == 0,
+           "we give days date-holidays does not: #{inspect(unexplained)}, samples #{inspect(stats.samples)}"
   end
 end
