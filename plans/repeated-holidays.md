@@ -1,6 +1,6 @@
 # Repeated holidays
 
-**Status:** planning, 2026-12-18
+**Status:** in progress, 2026-12-18
 
 date-holidays gives a holiday once on a day; `tempo_holidays` gives every rule's occurrence, so where two rules of one name fall on the same day the day comes twice (207 extra days in conformance). ex_tempo 2.9's `Tempo.RecurrenceSet.drop_when/2` can drop a member's occurrence where another's starts. This records what date-holidays counts as a repeat, why dropping wherever a namesake starts is wrong, and the draft.
 
@@ -28,5 +28,7 @@ Wrapping each holiday in `drop_when(member, falls_on: set of its namesakes ranke
 
 ## Where it stands
 
-`without_repeats/2` in `lib/tempo/holidays.ex` wraps each holiday in `drop_when` against its namesakes ranked before it. Conformance: the 207 repeated days are gone, and 28 checks lose a substitute day date-holidays keeps, until Tempo's `drop_when` can compare `:substitute`; the 34 start-time checks are an accepted divergence.
+`without_repeats/2` in `lib/tempo/holidays.ex` wraps each holiday in `drop_when` against its namesakes ranked before it. Conformance: the 207 repeated days are gone; the 34 start-time checks are an accepted divergence.
+
+The 28 checks where a substitute day is dropped for an own day of its name are accepted in 0.5.0 (user, 2026-12-18), as the divergence "Substitute days dropped for an own day of their name". A `drop_when` option comparing `:substitute` is on Tempo's TODO for review, with no name, meaning or release promised. When Tempo has it, move to that release, pass the option in `dropped_member/2`, and remove the divergence from `test/support/conformance.ex`. As asked of Tempo (`matching: [:substitute]`, equal `:substitute` values), it would leave Madrid's Community Day in 2021 and 2027: its plain `05-02 if Sunday then next Monday` has no `substitute: true`, so date-holidays names that Monday plainly, while Tempo tags it substitute.
 

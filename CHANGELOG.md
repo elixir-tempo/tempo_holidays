@@ -1,6 +1,6 @@
 # Changelog
 
-## [v0.5.0] — Unreleased
+## [v0.5.0] — 2026-12-18
 
 ### Breaking changes
 
@@ -18,7 +18,7 @@
 
 ### Fixed
 
-* A holiday two rules give on one day is given once, as date-holidays gives it: NSW's Anzac Day on a weekday, US Election Day, Germany's 2017 Reformation Day. A repeat is the same name in the territory's own language.
+* A holiday two rules give on one day, by its name in the territory's own language, is given once, as date-holidays gives it: NSW's Anzac Day on a weekday, US Election Day, Germany's 2017 Reformation Day. A substitute day is still dropped for an own day of its name (Kazakhstan's Nauryz, 28 conformance days) until Tempo can tell them apart.
 
 * A holiday whose type date-holidays does not know (Croatia's Day of the Croatian Parliament, `observence`; Saint Barthélemy's Mardi Gras, `Observance`) is left out, as date-holidays leaves it out, where it was a public holiday.
 

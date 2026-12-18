@@ -40,6 +40,8 @@ Two kinds of difference are counted as divergent:
 
 * **Holidays of one name on one day at two start times, given once here** — date-holidays keeps one holiday per name and start, so it keeps American Samoa's Christmas Eve from midnight and from noon, and Malaysia's 2022 Eid al-Adha from midnight and from sunset the evening before. A holiday has no start time in `tempo_holidays`, so these are one holiday twice on the day, and it gives one.
 
+* **Substitute days dropped for an own day of their name** — date-holidays names a substitute day apart, `… (substitute day)`, so it keeps Kazakhstan's 21 March moved to Monday the 23rd beside the 23rd's own Nauryz, and Malaysia's Chinese New Year substituted on its second day beside that day. `Tempo.RecurrenceSet.drop_when/2` does not yet compare a day's `:substitute` tag, so `tempo_holidays` drops one. These 28 checks are accepted until Tempo can, and will then match.
+
 * **A fixture for a subdivision the data does not define** — the fixtures for Mauritius' districts were generated from an older release of the data, which the current one no longer holds.
 
 The figures for each bucket are printed when the test runs.
