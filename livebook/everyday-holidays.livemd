@@ -3,7 +3,7 @@
 ```elixir
 Mix.install(
   [
-    {:tempo_holidays, "~> 0.6"},
+    {:tempo_holidays, "~> 0.7"},
     {:kino, "~> 0.14"}
   ],
   config: [elixir: [time_zone_database: Tz.TimeZoneDatabase]]

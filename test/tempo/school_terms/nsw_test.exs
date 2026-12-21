@@ -117,11 +117,11 @@ defmodule Tempo.Holidays.SchoolTerms.NSWTest do
     {2030, :western} => ["2031Y2M4D", "2031Y2M5D"]
   }
 
-  defp school_days do
+  defp public_holidays do
     {:ok, public_holidays} =
       Tempo.Holidays.holidays(territory: :AU, subdivision: "NSW", include: :public)
 
-    Tempo.workdays!(:AU, except: public_holidays)
+    public_holidays
   end
 
   defp day(iso), do: Tempo.from_iso8601!(iso)
@@ -143,15 +143,19 @@ defmodule Tempo.Holidays.SchoolTerms.NSWTest do
     end
   end
 
-  defp school_days_in(span, school_days) do
-    {:ok, days} = Tempo.select(span, school_days)
+  # The school days of a span: its weekdays less the public holidays.
+  defp school_days_in(span, public_holidays) do
+    {:ok, weekdays} = Tempo.select(span, Tempo.workdays(:AU))
+    {:ok, days} = Tempo.difference(weekdays, public_holidays)
     days(days)
   end
 
   defp days(set), do: set |> IntervalSet.members() |> Enum.map(&Tempo.to_iso8601!/1)
 
-  defp summer_days(year, division, summer, school_days),
-    do: school_days_in(run(summer), school_days) ++ Map.get(@projected_days, {year, division}, [])
+  defp summer_days(year, division, summer, public_holidays),
+    do:
+      school_days_in(run(summer), public_holidays) ++
+        Map.get(@projected_days, {year, division}, [])
 
   describe "terms/2" do
     test "gives every term the Department has published, 2016–2030" do
@@ -181,21 +185,21 @@ defmodule Tempo.Holidays.SchoolTerms.NSWTest do
 
   describe "holidays/2" do
     test "are the breaks the Department has published, 2016–2030" do
-      school_days = school_days()
+      public_holidays = public_holidays()
 
       for {year, autumn, winter, spring, summer, western_summer} <- @holidays do
         {:ok, eastern} = NSW.holidays(year)
         {:ok, western} = NSW.holidays(year, division: :western)
 
         published_breaks =
-          Enum.map([autumn, winter, spring], &school_days_in(run(&1), school_days))
+          Enum.map([autumn, winter, spring], &school_days_in(run(&1), public_holidays))
 
-        assert Enum.map(IntervalSet.members(eastern), &school_days_in(&1, school_days)) ==
-                 published_breaks ++ [summer_days(year, :eastern, summer, school_days)],
+        assert Enum.map(IntervalSet.members(eastern), &school_days_in(&1, public_holidays)) ==
+                 published_breaks ++ [summer_days(year, :eastern, summer, public_holidays)],
                "#{year}"
 
-        assert western |> IntervalSet.members() |> List.last() |> school_days_in(school_days) ==
-                 summer_days(year, :western, western_summer, school_days),
+        assert western |> IntervalSet.members() |> List.last() |> school_days_in(public_holidays) ==
+                 summer_days(year, :western, western_summer, public_holidays),
                "#{year} Western"
       end
     end
@@ -213,7 +217,7 @@ defmodule Tempo.Holidays.SchoolTerms.NSWTest do
 
   describe "development_days/2" do
     test "are the days the Department has published, 2023–2027" do
-      school_days = school_days()
+      public_holidays = public_holidays()
 
       for {year, term_1, western_term_1, term_2, term_3, term_4} <- @development_days do
         {:ok, eastern} = NSW.development_days(year)
@@ -222,14 +226,14 @@ defmodule Tempo.Holidays.SchoolTerms.NSWTest do
         assert days(eastern) ==
                  Enum.flat_map(
                    [term_1, term_2, term_3, term_4],
-                   &school_days_in(run(&1), school_days)
+                   &school_days_in(run(&1), public_holidays)
                  ),
                "#{year}"
 
         assert days(western) ==
                  Enum.flat_map(
                    [western_term_1, term_2, term_3, term_4],
-                   &school_days_in(run(&1), school_days)
+                   &school_days_in(run(&1), public_holidays)
                  ),
                "#{year} Western"
       end
@@ -245,9 +249,9 @@ defmodule Tempo.Holidays.SchoolTerms.NSWTest do
 
   describe "the rules' thinnest fits" do
     test "the 199-day threshold: 2027 keeps the six-week start with 199, 2029 would have 198" do
-      school_days = school_days()
+      public_holidays = public_holidays()
       {:ok, terms_2027} = NSW.terms(2027)
-      assert Tempo.count_workdays(terms_2027, school_days) == {:ok, 199}
+      assert Tempo.count_workdays(terms_2027, :AU, except: public_holidays) == {:ok, 199}
 
       # Six weeks after Term 4 of 2028 ended is Thursday 1 February 2029, which
       # would leave the year 198 school days: Term 1 starts after Australia Day.
@@ -256,7 +260,7 @@ defmodule Tempo.Holidays.SchoolTerms.NSWTest do
       six_weeks_start = Interval.new!(from: ~o"2029-02-01", to: Interval.to(term_1))
 
       {:ok, six_weeks_year} = IntervalSet.new([six_weeks_start | later_terms])
-      assert Tempo.count_workdays(six_weeks_year, school_days) == {:ok, 198}
+      assert Tempo.count_workdays(six_weeks_year, :AU, except: public_holidays) == {:ok, 198}
       assert Interval.from(term_1) == ~o"2029Y1M29D"
     end
 

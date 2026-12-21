@@ -205,7 +205,7 @@ iex> Tempo.count(business_days, :day)
 
 > *"Brazil's public and bank holidays **without Election Day** are ANBIMA's calendar. The **business days** from the 2nd of January to the 31st of March are those days **less** the weekends and **less** those holidays: 61 of them."*
 
-A period written to dates holds both its first day and its last, so the count above includes the 31st of March. `Tempo.workdays/2` takes the holidays as its `:except`, for the business day five days after another (`Tempo.add_workdays/3`) or whether a day is one (`Tempo.workday?/2`).
+A period written to dates holds both its first day and its last, so the count above includes the 31st of March. `Tempo.workdays/1` gives a territory's working week, and the workday functions take the holidays as their `:except`, for the business day five days after another (`Tempo.add_workdays/4`) or whether a day is one (`Tempo.workday?/3`).
 
 ## Free weeks
 

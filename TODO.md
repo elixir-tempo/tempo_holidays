@@ -10,6 +10,8 @@ Work on `tempo_holidays`. Design notes live in `plans/` once a topic needs more 
 
 ## Done
 
+* [x] **Free weeks in the user guide** — the first two holiday-free weeks of a month in a locale's weeks, with ex_tempo 2.11's `to_week_start/2` and `members_within/3`; NSW school days moved to ex_tempo 2.12's `workdays/1` and `:except`. 2026-12-21, v0.7.0.
+
 * [x] **Substitute days kept beside an own day of their name** — Kazakhstan's Nauryz, Malaysia's Chinese New Year, Spain's `substitutes`, as date-holidays keeps them, with ex_tempo 2.10's `matching: [:substitute]` and `observed_metadata`. 2026-12-18, v0.6.0.
 
 * [x] **The same holiday twice on one day** — given once, by its name in the territory's own language, with `drop_when`. 2026-12-18, v0.5.0.

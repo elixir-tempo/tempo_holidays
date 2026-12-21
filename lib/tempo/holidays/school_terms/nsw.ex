@@ -123,8 +123,8 @@ defmodule Tempo.Holidays.SchoolTerms.NSW do
   def terms(year, options \\ []) do
     with {:ok, year} <- school_year(year),
          {:ok, division} <- division(options),
-         {:ok, school_days} <- school_days() do
-      year_terms(year, division, school_days)
+         {:ok, public_holidays} <- public_holidays() do
+      year_terms(year, division, public_holidays)
     end
   end
 
@@ -163,9 +163,9 @@ defmodule Tempo.Holidays.SchoolTerms.NSW do
   def holidays(year, options \\ []) do
     with {:ok, year} <- school_year(year),
          {:ok, division} <- division(options),
-         {:ok, school_days} <- school_days(),
-         {:ok, terms} <- year_terms(year, division, school_days),
-         {:ok, next_terms} <- year_terms(year + 1, division, school_days),
+         {:ok, public_holidays} <- public_holidays(),
+         {:ok, terms} <- year_terms(year, division, public_holidays),
+         {:ok, next_terms} <- year_terms(year + 1, division, public_holidays),
          {:ok, first_day} <- first_day(terms),
          {:ok, next_first_day} <- first_day(next_terms),
          {:ok, last_day} <- Tempo.shift(next_first_day, ~o"-P1D"),
@@ -217,9 +217,9 @@ defmodule Tempo.Holidays.SchoolTerms.NSW do
     with {:ok, year} <- school_year(year),
          {:ok, division} <- division(options),
          {:ok, pattern} <- development_day_pattern(year),
-         {:ok, school_days} <- school_days(),
-         {:ok, terms} <- year_terms(year, division, school_days),
-         {:ok, days_of_school} <- Tempo.select(terms, school_days) do
+         {:ok, public_holidays} <- public_holidays(),
+         {:ok, terms} <- year_terms(year, division, public_holidays),
+         {:ok, days_of_school} <- school_days(terms, public_holidays) do
       days_of_school
       |> IntervalSet.members()
       |> Enum.chunk_by(&Tempo.metadata(&1).term)
@@ -246,18 +246,18 @@ defmodule Tempo.Holidays.SchoolTerms.NSW do
   # one's inputs known: Easter places Term 1's end, the holidays and Term 3
   # follow, December places Term 4's end, and Term 1's start comes last,
   # because the six-week rule counts the whole year's school days.
-  defp year_terms(year, division, school_days) do
+  defp year_terms(year, division, public_holidays) do
     with {:ok, term_1_end} <- term_1_end(year),
-         {:ok, term_2_start} <- after_the_holidays(term_1_end, school_days),
-         {:ok, {term_2_end, term_3_start}} <- terms_2_and_3(year, term_2_start, school_days),
+         {:ok, term_2_start} <- after_the_holidays(term_1_end, public_holidays),
+         {:ok, {term_2_end, term_3_start}} <- terms_2_and_3(year, term_2_start, public_holidays),
          {:ok, term_3_end} <- ten_weeks_on(term_3_start),
-         {:ok, term_4_start} <- after_the_holidays(term_3_end, school_days),
+         {:ok, term_4_start} <- after_the_holidays(term_3_end, public_holidays),
          {:ok, term_4_end} <- term_4_end(year),
          {:ok, term_2} <- term(2, term_2_start, term_2_end),
          {:ok, term_3} <- term(3, term_3_start, term_3_end),
          {:ok, term_4} <- term(4, term_4_start, term_4_end),
          {:ok, term_1_start} <-
-           term_1_start(year, term_1_end, [term_2, term_3, term_4], school_days),
+           term_1_start(year, term_1_end, [term_2, term_3, term_4], public_holidays),
          {:ok, first_day} <- in_division(term_1_start, division),
          {:ok, term_1} <- term(1, first_day, term_1_end) do
       IntervalSet.new([term_1, term_2, term_3, term_4])
@@ -279,30 +279,31 @@ defmodule Tempo.Holidays.SchoolTerms.NSW do
   # The autumn, winter and spring holidays are two weeks: each runs from the
   # Monday after a term's last day, and the next term starts on the Monday two
   # weeks later, or on the next school day when that Monday is a public holiday.
-  defp after_the_holidays(last_day, school_days) do
+  defp after_the_holidays(last_day, public_holidays) do
     with {:ok, its_monday} <- monday_of(last_day),
          {:ok, holidays_start} <- Tempo.shift(its_monday, ~o"P1W"),
          {:ok, two_weeks_later} <- Tempo.shift(holidays_start, ~o"P2W") do
-      if Tempo.workday?(two_weeks_later, school_days),
+      if Tempo.workday?(two_weeks_later, :AU, except: public_holidays),
         do: {:ok, two_weeks_later},
-        else: Tempo.next_workday(two_weeks_later, school_days)
+        else: Tempo.next_workday(two_weeks_later, :AU, except: public_holidays)
     end
   end
 
   # Term 2 runs to Term 3. Up to 2025 Term 2 is ten weeks, and Term 3 starts
   # after the winter holidays that follow it.
-  defp terms_2_and_3(year, term_2_start, school_days) when year <= 2025 do
+  defp terms_2_and_3(year, term_2_start, public_holidays) when year <= 2025 do
     with {:ok, term_2_end} <- ten_weeks_on(term_2_start),
-         {:ok, term_3_start} <- after_the_holidays(term_2_end, school_days),
+         {:ok, term_3_start} <- after_the_holidays(term_2_end, public_holidays),
          do: {:ok, {term_2_end, term_3_start}}
   end
 
   # From 2026 Term 3 starts on the Monday on or after 18 July, and Term 2 ends
   # on the school day before the winter holidays, the two weeks before it.
-  defp terms_2_and_3(year, _term_2_start, school_days) do
+  defp terms_2_and_3(year, _term_2_start, public_holidays) do
     with {:ok, term_3_start} <- day_in(year, @monday_on_or_after_18_july),
          {:ok, winter_holidays_start} <- Tempo.shift(term_3_start, ~o"-P2W"),
-         {:ok, term_2_end} <- Tempo.previous_workday(winter_holidays_start, school_days),
+         {:ok, term_2_end} <-
+           Tempo.previous_workday(winter_holidays_start, :AU, except: public_holidays),
          do: {:ok, {term_2_end, term_3_start}}
   end
 
@@ -334,21 +335,21 @@ defmodule Tempo.Holidays.SchoolTerms.NSW do
 
   # Term 1 starts after Australia Day. Up to 2021 it starts on the school day
   # after Australia Day.
-  defp term_1_start(year, _term_1_end, _later_terms, school_days) when year <= 2021,
-    do: school_day_after(@australia_day, year, school_days)
+  defp term_1_start(year, _term_1_end, _later_terms, public_holidays) when year <= 2021,
+    do: school_day_after(@australia_day, year, public_holidays)
 
   # From 2022 it starts six weeks after the previous Term 4 ended, on the same
   # weekday, unless the year would then have fewer than 199 school days, when it
   # starts on the school day after Australia Day.
-  defp term_1_start(year, term_1_end, later_terms, school_days) do
+  defp term_1_start(year, term_1_end, later_terms, public_holidays) do
     with {:ok, last_term_4_end} <- term_4_end(year - 1),
          {:ok, six_weeks_later} <- Tempo.shift(last_term_4_end, ~o"P6W"),
          {:ok, term_1} <- term(1, six_weeks_later, term_1_end),
          {:ok, terms} <- IntervalSet.new([term_1 | later_terms]),
-         {:ok, days_of_school} <- Tempo.select(terms, school_days) do
+         {:ok, days_of_school} <- school_days(terms, public_holidays) do
       if Tempo.at_least?(days_of_school, ~o"P199D"),
         do: {:ok, six_weeks_later},
-        else: school_day_after(@australia_day, year, school_days)
+        else: school_day_after(@australia_day, year, public_holidays)
     end
   end
 
@@ -362,14 +363,20 @@ defmodule Tempo.Holidays.SchoolTerms.NSW do
     do: Interval.new(from: first_day, to: last_day, metadata: %{term: number})
 
   # A school day is a weekday that is not a New South Wales public holiday.
-  defp school_days do
-    with {:ok, public_holidays} <-
-           Tempo.Holidays.holidays(territory: :AU, subdivision: "NSW", include: :public),
-         do: Tempo.workdays(:AU, except: public_holidays)
+  defp public_holidays do
+    Tempo.Holidays.holidays(territory: :AU, subdivision: "NSW", include: :public)
   end
 
-  defp school_day_after(rule, year, school_days) do
-    with {:ok, day} <- day_in(year, rule), do: Tempo.next_workday(day, school_days)
+  # The school days of the terms: their weekdays less the public holidays.
+  defp school_days(terms, public_holidays) do
+    with {:ok, weekdays} <- Tempo.select(terms, Tempo.workdays(:AU)) do
+      Tempo.difference(weekdays, public_holidays)
+    end
+  end
+
+  defp school_day_after(rule, year, public_holidays) do
+    with {:ok, day} <- day_in(year, rule),
+         do: Tempo.next_workday(day, :AU, except: public_holidays)
   end
 
   # The given weekday of the week a day falls in: that week's Tuesday.

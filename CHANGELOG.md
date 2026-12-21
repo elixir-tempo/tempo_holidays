@@ -1,10 +1,12 @@
 # Changelog
 
-## [v0.7.0] — Unreleased
+## [v0.7.0] — 2026-12-21
 
 ### Changed
 
-* Requires ex_tempo 2.11, whose `Tempo.to_week_start/2` takes a locale's weeks and whose `Tempo.members_within/3` keeps the weeks inside a period's free time. The user guide's new "Free weeks" section finds the first two holiday-free weeks of a month.
+* Requires ex_tempo 2.12, whose `Tempo.to_week_start/2` takes a locale's weeks and whose `Tempo.members_within/3` keeps the weeks inside a period's free time. The user guide's new "Free weeks" section finds the first two holiday-free weeks of a month.
+
+* The New South Wales school terms take the public holidays as `:except` where they use the working week, as ex_tempo 2.12's `Tempo.workdays/1` gives the week alone.
 
 ## [v0.6.0] — 2026-12-18
 

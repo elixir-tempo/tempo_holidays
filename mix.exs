@@ -1,7 +1,7 @@
 defmodule Tempo.Holidays.MixProject do
   use Mix.Project
 
-  @version "0.6.0"
+  @version "0.7.0"
   @source_url "https://github.com/elixir-tempo/tempo_holidays"
 
   def project do
@@ -138,8 +138,10 @@ defmodule Tempo.Holidays.MixProject do
       # `:matching` keys and takes `Tempo.DateRule.parse/2`'s
       # `:observed_metadata`, which keep a substitute day apart. 2.11 takes
       # a locale's weeks in `to_week_start/2` and adds `members_within/3`,
-      # which the user guide's free weeks use.
-      {:ex_tempo, "~> 2.11"},
+      # which the user guide's free weeks use. 2.12 gives the working week
+      # alone (`workdays/1`), and the school terms take the public holidays
+      # as `:except` where they are used.
+      {:ex_tempo, "~> 2.12"},
       {:calendrical, "~> 2.6"},
       {:astro, "~> 2.10"},
       # Tz, which Tempo brings and asks where nothing else is configured: an
