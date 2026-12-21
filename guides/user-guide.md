@@ -207,6 +207,36 @@ iex> Tempo.count(business_days, :day)
 
 A period written to dates holds both its first day and its last, so the count above includes the 31st of March. `Tempo.workdays/2` takes the holidays as its `:except`, for the business day five days after another (`Tempo.add_workdays/3`) or whether a day is one (`Tempo.workday?/2`).
 
+## Free weeks
+
+The free time in a period is the period less its holidays, and the weeks of the period that lie wholly within that free time are the free weeks, counted in the weeks a locale keeps.
+
+```elixir
+iex> import Tempo.Sigils
+iex> # Australia's holidays, every year of them.
+iex> {:ok, holidays} = Tempo.Holidays.holidays(territory: :AU)
+iex> # April 2027, with its weeks starting on the day en-AU starts them.
+iex> {:ok, april} = Tempo.to_week_start(~o"2027-04", locale: "en-AU")
+iex> # The free time: April less the holidays.
+iex> {:ok, free} = Tempo.difference(april, holidays)
+iex> # The weeks of April, the partial first and last included.
+iex> {:ok, weeks} = Tempo.select(april, ~o"{1..-1}W")
+iex> # The weeks lying wholly within the free time.
+iex> {:ok, free_weeks} = Tempo.members_within(weeks, free)
+iex> # Adjacent free weeks joined, then cut into two-week slots.
+iex> {:ok, fortnights} =
+...>   free_weeks
+...>   |> Tempo.IntervalSet.coalesce!()
+...>   |> Tempo.IntervalSet.slots(~o"P2W")
+iex> # The first of them: Monday 5 to Sunday 18 April, 14 days.
+iex> Tempo.IntervalSet.first(fortnights)
+~o"2027Y4M5D/18D"
+```
+
+> *"April's **free time** is April **less** Australia's holidays. The weeks of April lying **wholly within** it are joined and cut into **two-week** slots, and the first runs from Monday the 5th to Sunday the 18th."*
+
+Anzac Day, Sunday the 25th, takes the fourth week, and the weeks running into March and May are not wholly within April. A locale's weeks start on its own first day: under `locale: "en-US"` they run Sunday to Saturday, and the first two free weeks are the 4th to the 17th. With no `:locale` or `:territory`, `Tempo.to_week_start/2` takes the weeks of the locale in force. `Tempo.IntervalSet.first/1` gives `nil` when no two free weeks meet, as in April 2025, whose Easter and Anzac Day leave one.
+
 ## Day starts
 
 An Islamic or Hebrew day begins at sunset, not midnight. A day in Tempo is just a day; `Tempo.Holidays.day_start/1` places the occurrences of a holiday of those calendars, which it tells by the `:calendar` in their metadata, from the sunset their day begins at to the sunset it ends at.

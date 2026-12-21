@@ -136,8 +136,10 @@ defmodule Tempo.Holidays.MixProject do
       # 4.0.1's Julian year filters, stepped solar terms and "every N years
       # since" within an `active` window. 2.10 compares `drop_when`'s
       # `:matching` keys and takes `Tempo.DateRule.parse/2`'s
-      # `:observed_metadata`, which keep a substitute day apart.
-      {:ex_tempo, "~> 2.10"},
+      # `:observed_metadata`, which keep a substitute day apart. 2.11 takes
+      # a locale's weeks in `to_week_start/2` and adds `members_within/3`,
+      # which the user guide's free weeks use.
+      {:ex_tempo, "~> 2.11"},
       {:calendrical, "~> 2.6"},
       {:astro, "~> 2.10"},
       # Tz, which Tempo brings and asks where nothing else is configured: an

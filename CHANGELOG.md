@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.7.0] — Unreleased
+
+### Changed
+
+* Requires ex_tempo 2.11, whose `Tempo.to_week_start/2` takes a locale's weeks and whose `Tempo.members_within/3` keeps the weeks inside a period's free time. The user guide's new "Free weeks" section finds the first two holiday-free weeks of a month.
+
 ## [v0.6.0] — 2026-12-18
 
 ### Changed
