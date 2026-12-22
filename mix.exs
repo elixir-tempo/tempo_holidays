@@ -141,7 +141,7 @@ defmodule Tempo.Holidays.MixProject do
       # which the user guide's free weeks use. 2.12 gives the working week
       # alone (`workdays/1`), and the school terms take the public holidays
       # as `:except` where they are used.
-      {:ex_tempo, "~> 2.12"},
+      {:ex_tempo, path: "../tempo", override: true},
       {:calendrical, "~> 2.6"},
       {:astro, "~> 2.10"},
       # Tz, which Tempo brings and asks where nothing else is configured: an
@@ -151,7 +151,7 @@ defmodule Tempo.Holidays.MixProject do
       {:tz, "~> 0.28"},
       # LanguageTag resolution (territory + language in one tag), locale-aware
       # date/time formatting, and MF2 for any templated holiday notes.
-      {:localize, "~> 1.12"},
+      {:localize, path: "../../localize/localize", override: true},
       # Holiday names the data lacks in a language come from a Gettext
       # catalog of MF2 messages, read through Localize's interpolator.
       {:gettext, "~> 1.0"},

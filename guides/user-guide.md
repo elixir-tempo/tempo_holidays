@@ -228,14 +228,14 @@ iex> {:ok, fortnights} =
 ...>   free_weeks
 ...>   |> Tempo.IntervalSet.coalesce!()
 ...>   |> Tempo.IntervalSet.slots(~o"P2W")
-iex> # The first of them: Monday 5 to Sunday 18 April, 14 days.
+iex> # The first of them: Monday of week 14 to Sunday of week 15, the 5th to the 18th of April.
 iex> Tempo.IntervalSet.first(fortnights)
-~o"2027Y4M5D/18D"
+~o"2027Y14W1K/15W7K"
 ```
 
-> *"April's **free time** is April **less** Australia's holidays. The weeks of April lying **wholly within** it are joined and cut into **two-week** slots, and the first runs from Monday the 5th to Sunday the 18th."*
+> *"April's **free time** is April **less** Australia's holidays. The weeks of April lying **wholly within** it are joined and cut into **two-week** slots, and the first runs from Monday of week 14 to Sunday of week 15, the 5th to the 18th of April."*
 
-Anzac Day, Sunday the 25th, takes the fourth week, and the weeks running into March and May are not wholly within April. A locale's weeks start on its own first day: under `locale: "en-US"` they run Sunday to Saturday, and the first two free weeks are the 4th to the 17th. With no `:locale` or `:territory`, `Tempo.to_week_start/2` takes the weeks of the locale in force. `Tempo.IntervalSet.first/1` gives `nil` when no two free weeks meet, as in April 2025, whose Easter and Anzac Day leave one.
+The joined weeks are written as weeks of the year, so the fortnights cut from them are written as week dates. Anzac Day, Sunday the 25th, takes the fourth week, and the weeks running into March and May are not wholly within April. A locale's weeks start on its own first day: under `locale: "en-US"` they run Sunday to Saturday, and the first two free weeks are the 4th to the 17th. With no `:locale` or `:territory`, `Tempo.to_week_start/2` takes the weeks of the locale in force. `Tempo.IntervalSet.first/1` gives `nil` when no two free weeks meet, as in April 2025, whose Easter and Anzac Day leave one.
 
 ## Day starts
 
