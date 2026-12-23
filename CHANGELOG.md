@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.7.1] — 2026-12-23
+
+### Changed
+
+* Requires ex_tempo 2.13, which writes a span cut from weeks in week dates; the user guide's first free fortnight is now `~o"2027Y14W1K/15W7K"`, the same 5 to 18 April.
+
 ## [v0.7.0] — 2026-12-21
 
 ### Changed

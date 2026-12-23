@@ -20,7 +20,7 @@ Public holidays for every territory as [Tempo](https://hexdocs.pm/ex_tempo) recu
 
 * **Day starts** — `Tempo.Holidays.day_start/1` places an Islamic or Hebrew holiday from the sunset of the evening before to its own, at its calendar's place (Mecca, Jerusalem), through `Tempo.day_start/1`.
 
-* **Conformance** — 173,349 of the 174,218 checks of date-holidays' own fixture corpus agree, none disagree, and the rest are accepted reference differences; every rule of the dataset is read.
+* **Conformance** — 173,315 of the 174,218 checks of date-holidays' own fixture corpus agree, none disagree, and the rest are accepted reference differences; every rule of the dataset is read.
 
 * **Data you can update** — the data of date-holidays 4.0.1 ships in the package, and `mix tempo.holidays.update` builds a newer release into an application.
 
@@ -87,4 +87,4 @@ Full API documentation is available on [HexDocs](https://hexdocs.pm/tempo_holida
 
 ## License
 
-The code is licensed under the Apache License 2.0, and the holiday data, which derives from [date-holidays](https://github.com/commenthol/date-holidays), is redistributed under CC-BY-SA-4.0; [LICENSE.md](https://github.com/elixir-tempo/tempo_holidays/blob/v0.7.0/LICENSE.md) gives both.
+The code is licensed under the Apache License 2.0, and the holiday data, which derives from [date-holidays](https://github.com/commenthol/date-holidays), is redistributed under CC-BY-SA-4.0; [LICENSE.md](https://github.com/elixir-tempo/tempo_holidays/blob/v0.7.1/LICENSE.md) gives both.

@@ -1,7 +1,7 @@
 defmodule Tempo.Holidays.MixProject do
   use Mix.Project
 
-  @version "0.7.0"
+  @version "0.7.1"
   @source_url "https://github.com/elixir-tempo/tempo_holidays"
 
   def project do
@@ -140,8 +140,9 @@ defmodule Tempo.Holidays.MixProject do
       # a locale's weeks in `to_week_start/2` and adds `members_within/3`,
       # which the user guide's free weeks use. 2.12 gives the working week
       # alone (`workdays/1`), and the school terms take the public holidays
-      # as `:except` where they are used.
-      {:ex_tempo, path: "../tempo", override: true},
+      # as `:except` where they are used. 2.13 writes a day in a span cut
+      # from weeks as a week date, as the user guide's free weeks show it.
+      {:ex_tempo, "~> 2.13"},
       {:calendrical, "~> 2.6"},
       {:astro, "~> 2.10"},
       # Tz, which Tempo brings and asks where nothing else is configured: an
@@ -151,7 +152,7 @@ defmodule Tempo.Holidays.MixProject do
       {:tz, "~> 0.28"},
       # LanguageTag resolution (territory + language in one tag), locale-aware
       # date/time formatting, and MF2 for any templated holiday notes.
-      {:localize, path: "../../localize/localize", override: true},
+      {:localize, "~> 1.12"},
       # Holiday names the data lacks in a language come from a Gettext
       # catalog of MF2 messages, read through Localize's interpolator.
       {:gettext, "~> 1.0"},
