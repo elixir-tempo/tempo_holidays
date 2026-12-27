@@ -1,8 +1,22 @@
 # date-holidays issues
 
-**Status:** reference, 2026-12-18
+**Status:** reference, 2026-12-28
 
 Defects and gaps in [date-holidays](https://github.com/commenthol/date-holidays) and its parser, found while building `tempo_holidays` on it. None has been reported upstream yet; that is decided later, issue by issue. Each entry says where the issue is, what it does, what it means for `tempo_holidays`, and how we handle it meanwhile. Add new ones here as they are found. A difference that turns out to be ours belongs in `TODO.md` instead: NSW's doubled Anzac Day was first thought to be date-holidays', but date-holidays drops a holiday that repeats another's name on the same day, and `tempo_holidays` does not.
+
+## France's Mother's Day is on Pentecost in some years
+
+* **Where** — France's `sunday before 06-01`, and the territories that take France's holidays (`BL`, `GF`, `GP`, `MF`, `MQ`, `NC`, `PF`, `PM`, `RE`, `WF`, `YT`).
+
+* **What** — article 2 of the law of 24 May 1950 (no. 50-577) puts the *fête des Mères* on the last Sunday of May, or on the first Sunday of June where that Sunday is Pentecost. The data has the last Sunday of May in every year, so it is a week early where Easter is from 6 to 12 April: since 2000, in 2004, 2007, 2009, 2012, 2020 and 2023, and next in 2034.
+
+* **Effect here** — `tempo_holidays` gives the same day, a week early in those years.
+
+* **Handling** — none. The data is used as it comes, and is right here when it is right upstream. Sweden's entry has the same rule and no such law, so the fix belongs in France's alone.
+
+* **Fix to suggest** — `sunday before 06-01 if is observance holiday then next sunday`, as Pentecost is an observance in France's data. Read by Tempo, it gives the right day in every year from 2000 to 2050 for France and each territory but Guadeloupe, whose data removes Pentecost (`easter 49: false`) and so needs the date another way. Not run in date-holidays' own parser.
+
+* **Seen in** — 4.0.1, 2026-12-27. No issue or pull request for it upstream on 2026-12-28.
 
 ## Russia's transferred days off are listed for 2022 only
 
